@@ -83,3 +83,54 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
 @keyframes paneMove{from{transform:translateY(18px)}to{transform:none}}
 .tabpane:not([hidden]){animation-name:paneMove}
 #mesh{transition:opacity .6s var(--ease)}
+
+/* ============================================================
+   OLOGRAMMI — scheda giocatore e confronto
+   Il palco resta scuro anche col tema giorno: è uno schermo, la luce si vede solo al buio.
+   ============================================================ */
+.olo{position:relative;overflow:hidden;border-radius:var(--r-md);isolation:isolate;
+  background:
+    radial-gradient(90% 55% at 50% 92%, rgba(90,150,255,.20), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg,#04060c,#0a0f1c 70%,#0c1324);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07), 0 14px 40px rgba(0,0,0,.42)}
+.olo-tela{position:absolute;inset:0;width:100%;height:100%;display:block}
+.olo-num{position:absolute;left:12px;top:10px;z-index:1;font-family:var(--font-display);font-stretch:88%;
+  font-weight:700;font-size:13px;letter-spacing:.14em;color:rgba(170,205,255,.75)}
+.ply-hero.con-olo{align-items:stretch}
+.ply-hero.con-olo .olo-scheda{width:220px;height:286px;flex:0 0 220px}
+.ply-hero.con-olo .ply-id{align-self:center}
+@media(max-width:560px){
+  .ply-hero.con-olo .olo-scheda{width:100%;flex:1 1 100%;height:300px}
+}
+
+.cf-olo{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--s3);align-items:center;margin-bottom:var(--s5)}
+.olo-slot{position:relative;min-width:0}
+.olo-slot .olo{height:clamp(300px,34vw,400px)}
+.olo-slot.a .olo{box-shadow:inset 0 3px 0 var(--red),inset 0 0 0 1px rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.42)}
+.olo-slot.b .olo{box-shadow:inset 0 3px 0 var(--blue),inset 0 0 0 1px rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.42)}
+.olo-freccia{position:absolute;top:calc(50% - 22px);z-index:2;width:44px;height:44px;border-radius:99px;
+  display:grid;place-items:center;color:#fff;cursor:pointer;
+  background:rgba(12,16,28,.55);border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:background .25s var(--ease),border-color .25s var(--ease),transform .18s var(--ease)}
+.olo-freccia:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32)}
+.olo-freccia:active{transform:scale(.92)}
+.olo-freccia:focus-visible{outline:2px solid var(--red-l);outline-offset:2px}
+.olo-freccia svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.olo-freccia.prec{left:10px} .olo-freccia.succ{right:10px}
+.olo-nome{margin-top:12px;text-align:center;min-height:44px}
+.olo-nome b{display:block;font-family:var(--font-display);font-stretch:88%;font-size:20px;font-weight:700;letter-spacing:.02em;color:var(--ink-strong)}
+.olo-nome span{display:block;margin-top:3px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.olo-slot.a .olo-nome span{color:var(--red-l)} .olo-slot.b .olo-nome span{color:var(--blue-l)}
+.olo-nome.in{animation:riseIn .55s var(--ease-out) both}
+.olo-vs{font-family:var(--font-display);font-stretch:88%;font-weight:700;font-size:15px;letter-spacing:.24em;color:var(--ink-4);text-indent:.24em}
+@media(max-width:700px){
+  .cf-olo{grid-template-columns:1fr 1fr;gap:10px}
+  .olo-vs{display:none}
+  .olo-slot .olo{height:250px}
+  .olo-freccia{width:36px;height:36px;top:auto;bottom:8px}
+  .olo-freccia.prec{left:6px} .olo-freccia.succ{right:6px}
+  .olo-nome b{font-size:16px}
+  .olo-nome span{font-size:10px;letter-spacing:.12em}
+}

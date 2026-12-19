@@ -18,6 +18,7 @@ RADICE = QUI.parent.parent
 src = (RADICE / "index.html").read_text(encoding="utf-8")
 css = (QUI / "tre.css").read_text(encoding="utf-8")
 js = (QUI / "tre.js").read_text(encoding="utf-8")
+js += (QUI / "olo.js").read_text(encoding="utf-8")
 logo = (QUI / "logo-particelle.b64").read_text(encoding="utf-8").strip()
 
 def sostituisci(testo, vecchio, nuovo, conta=1):
@@ -103,9 +104,36 @@ out = sostituisci(out, '<span class="nota cap-tocca">Passa il cursore su una ste
     '<span class="nota cap-tocca">Passa il cursore su una stella per leggerne il nome</span>\n'
     '    <script>if(matchMedia("(hover:none)").matches){document.currentScript.previousElementSibling.textContent="Tocca una stella per leggerne il nome";}</script>')
 
-# 7 · dati del logo e scena, in fondo alla pagina
+# 7 · ologrammi: palco del confronto, aggancio alla scheda giocatore e al confronto
+freccia = lambda lato, d, et: (f'<button class="olo-freccia {"prec" if d<0 else "succ"}" type="button" data-lato="{lato}" data-dir="{d}" aria-label="{et}">'
+    + ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' if d<0 else '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>') + '</button>')
+palco = ('<div class="cf-olo" id="cfOlo" hidden>\n'
+  '        <div class="olo-slot a"><div class="olo" id="oloA">' + freccia("a",-1,"Riferimento: giocatore precedente") + freccia("a",1,"Riferimento: giocatore successivo")
+  + '</div><div class="olo-nome" id="oloNomeA" aria-live="polite"></div></div>\n'
+  '        <div class="olo-vs" aria-hidden="true">VS</div>\n'
+  '        <div class="olo-slot b"><div class="olo" id="oloB">' + freccia("b",-1,"Confronto: giocatore precedente") + freccia("b",1,"Confronto: giocatore successivo")
+  + '</div><div class="olo-nome" id="oloNomeB" aria-live="polite"></div></div>\n'
+  '      </div>\n      <div class="cf-pick">')
+out = sostituisci(out, '<div class="cf-pick">', palco)
+out = sostituisci(out, 'openModal("Scheda giocatore", "Stagione "+S.id+" · "+(p.pres ? nPartite(p.pres)+" con referto" : "nessuna partita con referto"), schedaGiocatore(p));',
+    'openModal("Scheda giocatore", "Stagione "+S.id+" · "+(p.pres ? nPartite(p.pres)+" con referto" : "nessuna partita con referto"), schedaGiocatore(p));\n'
+    '  if(window.__olo) window.__olo.scheda(p, fotoDi(p));')
+out = sostituisci(out, '  cfSelect($("#cfA"), cfA, cfB); cfSelect($("#cfB"), cfB, cfA);\n',
+    '  cfSelect($("#cfA"), cfA, cfB); cfSelect($("#cfB"), cfB, cfA);\n  if(window.__olo) window.__olo.confronto(cfA, cfB);\n')
+out = sostituisci(out, 'else $("#cfFiltri").hidden = true;\n',
+    'else $("#cfFiltri").hidden = true;\n'
+    '/* versione 3D: quello che serve agli ologrammi (ordine della rotella = ordine del menu) */\n'
+    'window.__pegaso = { fotoDi, cfImposta, A:()=>cfA, B:()=>cfB, aperto:()=>apertoOra,\n'
+    '  giocatori: RUOLI_ORD.flatMap(r=>CF_GIOC.filter(p=>cfR(p.ruolo)===r)) };\n')
+import json, base64
+ritagli = {}
+for f in sorted((QUI.parent / "ologrammi").glob("*.webp")):
+    ritagli[f.name] = "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode()
+
+# 8 · dati del logo e scena, in fondo alla pagina
 out = sostituisci(out, "</body>\n</html>",
     '<script type="text/plain" id="logoDati">' + logo + "</script>\n"
+    '<script type="application/json" id="ologrammiDati">' + json.dumps(ritagli) + "</script>\n"
     '<script type="module">\n' + js + "</script>\n</body>\n</html>")
 
 (RADICE / "3d" / "index.html").write_text(out, encoding="utf-8")
