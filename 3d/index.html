@@ -991,34 +991,33 @@ nav.links.has-pill a{position:relative}
 
 /* ============================================================
    VERSIONE 3D — racconto a scorrimento sopra una scena WebGL
-   Tutto vale solo con html.tre: senza WebGL o con movimento ridotto
-   il sito resta quello di sempre.
+   Tutto vale solo con html.tre e nella pagina Stagione: nelle altre schede,
+   senza WebGL o con movimento ridotto il sito resta quello di sempre.
    ============================================================ */
 #cielo,.cap,.scorri,.stella-tip{display:none}
-html.tre #cielo{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
+html.tre[data-scheda="stagione"] #cielo{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
   opacity:0;transition:opacity 1.2s var(--ease-out)}
-html.tre.tre-pronto #cielo{opacity:1}
-html.tre #mesh{opacity:.62}
-:root[data-theme="light"].tre #mesh{opacity:.8}
+html.tre.tre-pronto[data-scheda="stagione"] #cielo{opacity:1}
+html.tre[data-scheda="stagione"] #mesh{opacity:.62}
+:root[data-theme="light"][data-scheda="stagione"].tre #mesh{opacity:.8}
 
 /* la traccia è lunga quattro schermate e mezza: la prima resta ferma mentre si scorre */
-html.tre #traccia{position:relative;height:450vh;height:450svh}
-html.tre .hero,
-html.tre:not([data-scheda="stagione"]) .hero{
+html.tre[data-scheda="stagione"] #traccia{position:relative;height:450vh;height:450svh}
+html.tre[data-scheda="stagione"] .hero{
   position:sticky;top:0;width:auto;height:100vh;height:100svh;margin:0;padding:0;
   clip:auto;overflow:hidden;white-space:normal;display:flex;align-items:center}
-html.tre .hero>.wrap{width:100%}
-html.tre .hero-card{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+html.tre[data-scheda="stagione"] .hero>.wrap{width:100%}
+html.tre[data-scheda="stagione"] .hero-card{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
   text-align:left;max-width:540px;padding:0;margin:0;will-change:opacity,transform}
-html.tre .hero-lock{justify-content:flex-start}
-html.tre .peg-hero{display:none}
-html.tre .wordmark .w1{font-size:clamp(48px,7.2vw,104px);letter-spacing:.03em}
-html.tre .wordmark .w2{font-size:clamp(14px,1.7vw,22px)}
-html.tre .hero-sub{margin:26px 0 0;max-width:44ch;font-size:16px}
-html.tre .badges{justify-content:flex-start}
+html.tre[data-scheda="stagione"] .hero-lock{justify-content:flex-start}
+html.tre[data-scheda="stagione"] .peg-hero{display:none}
+html.tre[data-scheda="stagione"] .wordmark .w1{font-size:clamp(48px,7.2vw,104px);letter-spacing:.03em}
+html.tre[data-scheda="stagione"] .wordmark .w2{font-size:clamp(14px,1.7vw,22px)}
+html.tre[data-scheda="stagione"] .hero-sub{margin:26px 0 0;max-width:44ch;font-size:16px}
+html.tre[data-scheda="stagione"] .badges{justify-content:flex-start}
 
 /* capitoli del racconto */
-html.tre .cap{display:block;position:absolute;z-index:3;top:50%;margin-top:-120px;
+html.tre[data-scheda="stagione"] .cap{display:block;position:absolute;z-index:3;top:50%;margin-top:-120px;
   left:max(22px, calc((100vw - var(--maxw)) / 2 + 22px));width:min(420px, calc(100vw - 44px));
   padding:26px 28px;border-radius:var(--r-lg);opacity:0;visibility:hidden;will-change:opacity,transform}
 .cap .eyebrow{color:var(--red-t)}
@@ -1029,7 +1028,7 @@ html.tre .cap{display:block;position:absolute;z-index:3;top:50%;margin-top:-120p
 .cap .nota::before{content:"";display:inline-block;width:18px;height:1px;background:var(--hair);vertical-align:middle;margin-right:8px}
 
 /* invito a scorrere */
-html.tre .scorri{display:flex;position:absolute;left:50%;bottom:clamp(22px,5vh,44px);transform:translateX(-50%);
+html.tre[data-scheda="stagione"] .scorri{display:flex;position:absolute;left:50%;bottom:clamp(22px,5vh,44px);transform:translateX(-50%);
   flex-direction:column;align-items:center;gap:10px;font-size:10.5px;font-weight:700;letter-spacing:.32em;
   text-transform:uppercase;color:var(--ink-3);text-indent:.32em;pointer-events:none}
 .scorri i{display:block;width:1px;height:42px;background:linear-gradient(var(--ink-3),transparent);
@@ -1037,9 +1036,9 @@ html.tre .scorri{display:flex;position:absolute;left:50%;bottom:clamp(22px,5vh,4
 @keyframes scorriLinea{0%{transform:scaleY(0);opacity:1}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 
 /* etichetta della stella sotto il cursore */
-html.tre .stella-tip{display:block;position:fixed;left:0;top:0;z-index:70;pointer-events:none;opacity:0;
+html.tre[data-scheda="stagione"] .stella-tip{display:block;position:fixed;left:0;top:0;z-index:70;pointer-events:none;opacity:0;
   transition:opacity .25s var(--ease)}
-html.tre .stella-tip.on{opacity:1}
+html.tre[data-scheda="stagione"] .stella-tip.on{opacity:1}
 .stella-tip>div{position:absolute;left:18px;top:-14px;white-space:nowrap;padding:8px 12px;border-radius:var(--r-sm);
   background:var(--panel-bg);border:1px solid var(--stroke);box-shadow:var(--sh);
   transform:translateY(4px);transition:transform .3s var(--ease-out)}
@@ -1048,25 +1047,25 @@ html.tre .stella-tip.on{opacity:1}
 .stella-tip span{display:block;margin-top:2px;font-size:11.5px;color:var(--ink-3)}
 
 /* i contenuti scorrono sopra la scena */
-html.tre .shell>main>section.tabpane{position:relative;z-index:2}
+html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z-index:2}
 
 /* schermi stretti o verticali: logo e costellazione in alto, testo in basso */
 @media (max-aspect-ratio:9/10){
-  html.tre .hero{align-items:flex-end}
-  html.tre .hero>.wrap{padding-bottom:calc(clamp(86px,13vh,130px) + env(safe-area-inset-bottom,0px))}
-  html.tre .hero-card{max-width:none;text-align:center;margin:0 auto}
-  html.tre .hero-lock,html.tre .badges{justify-content:center}
-  html.tre .wordmark{text-align:center}
-  html.tre .hero-sub{margin:18px auto 0;font-size:14.5px}
-  html.tre .wordmark .w1{font-size:clamp(40px,11vw,64px)}
-  html.tre .cap{top:auto;margin-top:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:16px;width:auto;right:16px;padding:20px 20px}
+  html.tre[data-scheda="stagione"] .hero{align-items:flex-end}
+  html.tre[data-scheda="stagione"] .hero>.wrap{padding-bottom:calc(clamp(86px,13vh,130px) + env(safe-area-inset-bottom,0px))}
+  html.tre[data-scheda="stagione"] .hero-card{max-width:none;text-align:center;margin:0 auto}
+  html.tre[data-scheda="stagione"] .hero-lock,html.tre[data-scheda="stagione"] .badges{justify-content:center}
+  html.tre[data-scheda="stagione"] .wordmark{text-align:center}
+  html.tre[data-scheda="stagione"] .hero-sub{margin:18px auto 0;font-size:14.5px}
+  html.tre[data-scheda="stagione"] .wordmark .w1{font-size:clamp(40px,11vw,64px)}
+  html.tre[data-scheda="stagione"] .cap{top:auto;margin-top:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:16px;width:auto;right:16px;padding:20px 20px}
   .cap p{font-size:14px}
   /* sul telefono basta la linea: la scritta finirebbe sopra i badge */
-  html.tre .scorri{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  html.tre[data-scheda="stagione"] .scorri{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
   .scorri span{display:none}
   .scorri i{height:30px}
 }
-@media print{#cielo,.cap,.scorri,.stella-tip{display:none!important}html.tre #traccia{height:auto}}
+@media print{#cielo,.cap,.scorri,.stella-tip{display:none!important}html.tre[data-scheda="stagione"] #traccia{height:auto}}
 </style>
 </head>
 <body>
@@ -5708,7 +5707,8 @@ const navA  = $$("nav.links a");
 let schedaAperta = null;
 function inizioContenuti(){
   const t = document.getElementById("traccia");
-  if(!document.documentElement.classList.contains("tre") || !t) return 0;
+  const r = document.documentElement;
+  if(!r.classList.contains("tre") || r.getAttribute("data-scheda")!=="stagione" || !t) return 0;
   return Math.max(0, Math.round(t.getBoundingClientRect().bottom + scrollY - 70));
 }
 function apriScheda(id, animato){
@@ -6085,7 +6085,8 @@ function avvia(THREE){
   const U = {
     uTime:{value:0}, uP:{value:0}, uIn:{value:0}, uPR:{value:1}, uSize:{value:2.5},
     uMouse:{value:new THREE.Vector2(9,9)}, uMS:{value:0}, uAspect:{value:1}, uRad:{value:0.24},
-    uLight:{value:0}, uFade:{value:1}, uScale:{value:1}
+    uLight:{value:0}, uFade:{value:1}, uScale:{value:1},
+    uWind:{value:null}, uTanH:{value:Math.tan(THREE.MathUtils.degToRad(35/2))}
   };
 
   const COLORI = /* glsl */`
@@ -6101,8 +6102,8 @@ function avvia(THREE){
   const matP = new THREE.ShaderMaterial({
     uniforms:U, transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending,
     vertexShader:/* glsl */`
-      uniform float uTime,uP,uIn,uPR,uSize,uMS,uAspect,uRad,uLight,uScale;
-      uniform vec2 uMouse;
+      uniform float uTime,uP,uIn,uPR,uSize,uLight,uScale,uTanH;
+      uniform sampler2D uWind;
       attribute vec3 aB; attribute vec3 aC; attribute vec4 aR; attribute vec2 aL;
       varying vec3 vCol; varying float vA;
       ${COLORI}
@@ -6124,24 +6125,24 @@ function avvia(THREE){
 
         vec4 mv = modelViewMatrix*vec4(p,1.);
         vec4 cl = projectionMatrix*mv;
-        vec2 d = cl.xy/cl.w - uMouse; d.x *= uAspect;
-        float dist = length(d);
-        float f = smoothstep(uRad, 0., dist) * uMS;
-        vec2 dir = dist > 1e-4 ? d/dist : vec2(0.);
-        /* il cursore scosta le particelle con un leggero vortice; ognuna risponde
-           con forza un po' diversa, così il bordo resta morbido e non diventa un cerchio */
-        float forza = .55 + .9*aR.w;
-        vec2 spinta = (dir*.8 + vec2(-dir.y, dir.x)*.45) * f * forza;
-        mv.xy += spinta * (-mv.z) * .042;
-        mv.z  += f * (aR.z-.5) * 1.2;
+        /* corrente d'aria: il cursore lascia una scia di vento nella direzione in cui si muove;
+           le particelle la seguono, ognuna con peso diverso, e tornano a posto quando si calma */
+        vec2 uv = cl.xy/cl.w*.5 + .5;
+        vec2 w = (texture2D(uWind, uv).xy*255. - 128.)/127. * .08;
+        float wm = length(w);
+        float forza = .45 + 1.1*aR.w;
+        vec2 laterale = vec2(-w.y, w.x) * (aR.z-.5) * .8;
+        mv.xy += (w*forza + laterale) * (-mv.z) * 2. * uTanH;
+        mv.z  += wm * (aR.y-.5) * 9.;
+        float f = clamp(wm/.05, 0., 1.);
         gl_Position = projectionMatrix*mv;
 
-        float sz = uSize * (.55 + aR.w*.9) * mix(1., .85, k1) * mix(1., 1.25, k2) * (1. + f*.9);
+        float sz = uSize * (.55 + aR.w*.9) * mix(1., .85, k1) * mix(1., 1.25, k2) * (1. + f*.35);
         gl_PointSize = sz * uPR * (11./-mv.z);
 
         float tint = mix(aL.y, aL.y*.35, k1);
         vec3 c = colore(mix(aL.x, .75, k1), tint, uLight);
-        vCol = c + f*mix(.45, -.15, uLight);
+        vCol = c + f*mix(.22, -.08, uLight);
         float tw = .72 + .28*sin(uTime*(.8+aR.z*2.2) + aR.y*30.);
         vA = mix(.9, tw*.9, max(k1*.6, k2)) * mix(1., .78, k2) * (.4 + .6*kin);
       }`,
@@ -6293,6 +6294,70 @@ function avvia(THREE){
   document.addEventListener("pointerleave", ()=>{ msTgt = 0; px = -1; }, {passive:true});
   addEventListener("blur", ()=>{ msTgt = 0; });
 
+  /* ---------- vento: campo di spostamento in coordinate di schermo ----------
+     Ogni movimento del cursore soffia lungo il suo tragitto; il campo si smorza da solo
+     e le particelle, che ne leggono il valore, rientrano con dolcezza. */
+  const GW = 96, GH = 56;
+  const campo = new Float32Array(GW*GH*2);
+  const ventoDati = new Uint8Array(GW*GH*4).fill(128);
+  const vento = new THREE.DataTexture(ventoDati, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
+  vento.magFilter = vento.minFilter = THREE.LinearFilter;
+  vento.needsUpdate = true;
+  U.uWind.value = vento;
+  let ventoVivo = false, mPrec = null;
+  const MAXW = 0.075;
+  function soffia(dt){
+    let vivo = false;
+    if(ventoVivo){
+      const dec = Math.exp(-dt*1.9);
+      for(let i=0;i<campo.length;i++){
+        let v = campo[i]*dec; if(Math.abs(v) < 2e-4) v = 0; else vivo = true;
+        campo[i] = v;
+      }
+    }
+    if(px >= 0 && mPrec && !(st.stars < .02 && st.p > 1.9)){
+      const ddx = px-mPrec[0], ddy = py-mPrec[1];
+      const lung = Math.hypot(ddx, ddy);
+      if(lung > 0.5 && lung < H*0.5){
+        /* spinta proporzionale alla velocità (non ai frame al secondo), con un tetto:
+           un colpo secco non sfonda la figura, un passaggio lento è solo una brezza */
+        const vel = lung/Math.max(dt, 1/240);
+        const A = MAXW*0.85*Math.min(1, vel/1300);
+        const vx = ddx/lung*A, vy = -ddy/lung*A;
+        const passi = Math.max(1, Math.ceil(lung/6));
+        const rad = (tocco ? 0.10 : 0.085)*H, rad2 = rad*rad;
+        const cw = W/GW, ch = H/GH, k = Math.min(1, (lung/passi)/(0.94*rad));
+        for(let sI=1; sI<=passi; sI++){
+          const t = sI/passi, cx = mPrec[0]+ddx*t, cy = mPrec[1]+ddy*t;
+          const x0 = Math.max(0, Math.floor((cx-rad)/cw)), x1 = Math.min(GW-1, Math.ceil((cx+rad)/cw));
+          const y0 = Math.max(0, Math.floor((H-cy-rad)/ch)), y1 = Math.min(GH-1, Math.ceil((H-cy+rad)/ch));
+          for(let gy=y0; gy<=y1; gy++){
+            const qy = H-(gy+.5)*ch;
+            for(let gx=x0; gx<=x1; gx++){
+              const qx = (gx+.5)*cw, d2 = (qx-cx)*(qx-cx)+(qy-cy)*(qy-cy);
+              if(d2 > rad2) continue;
+              /* il campo si piega verso il vento nuovo invece di sommarsi all'infinito */
+              const g = Math.min(1, Math.exp(-d2/(rad2*0.28))*k), o = (gy*GW+gx)*2;
+              let a = campo[o]+(vx-campo[o])*g, b = campo[o+1]+(vy-campo[o+1])*g;
+              const m = Math.hypot(a,b); if(m > MAXW){ a *= MAXW/m; b *= MAXW/m; }
+              campo[o] = a; campo[o+1] = b;
+            }
+          }
+        }
+        vivo = true;
+      }
+    }
+    mPrec = px >= 0 ? [px, py] : null;
+    if(vivo || ventoVivo){
+      for(let i=0, j=0; i<campo.length; i+=2, j+=4){
+        ventoDati[j]   = Math.max(0, Math.min(255, Math.round(128 + campo[i]/MAXW*127)));
+        ventoDati[j+1] = Math.max(0, Math.min(255, Math.round(128 + campo[i+1]/MAXW*127)));
+      }
+      vento.needsUpdate = true;
+    }
+    ventoVivo = vivo;
+  }
+
   /* ---------- scorrimento ---------- */
   const clamp01 = x=> x<0?0:x>1?1:x;
   const tra = (x,a,b)=> clamp01((x-a)/(b-a));
@@ -6335,7 +6400,10 @@ function avvia(THREE){
   const tempi = []; let verificato = false;
   const avvioIn = t0;
 
+  /* la scena vive solo nella pagina Stagione: altrove si ferma del tutto */
+  const suStagione = ()=> R.getAttribute("data-scheda")==="stagione";
   function ciclo(now){
+    if(!suStagione()){ ferma(); return; }
     raf = requestAnimationFrame(ciclo);
     const dt = Math.min(.05, (now-ultimo)/1000); ultimo = now;
     const s = progresso();
@@ -6384,7 +6452,7 @@ function avvia(THREE){
     U.uTime.value = tempo;
     U.uP.value = st.p;
     U.uIn.value = Math.min(1, (now-avvioIn)/2600);
-    U.uMouse.value.copy(mCur); U.uMS.value = st.ms;
+    soffia(dt);
     U.uFade.value = 1 - 0.35*clamp01(st.p-1);
 
     cosmo.scale.setScalar(scala);
@@ -6438,12 +6506,17 @@ function avvia(THREE){
     if(frame === 2) R.classList.add("tre-pronto");
   }
 
-  function riprendi(){ if(attivo) return; attivo = true; ultimo = performance.now(); raf = requestAnimationFrame(ciclo); }
+  function riprendi(){
+    if(attivo || document.hidden || !suStagione()) return;
+    attivo = true; ultimo = performance.now(); mPrec = null; raf = requestAnimationFrame(ciclo);
+  }
+  new MutationObserver(riprendi).observe(R, {attributes:true, attributeFilter:["data-scheda"]});
   function ferma(){ attivo = false; cancelAnimationFrame(raf); }
   document.addEventListener("visibilitychange", ()=> document.hidden ? ferma() : riprendi());
   renderer.domElement.addEventListener("webglcontextlost", e=>{ e.preventDefault(); ferma(); });
   renderer.domElement.addEventListener("webglcontextrestored", ()=>{ riprendi(); });
   raf = requestAnimationFrame(ciclo);
+  if(!suStagione()) R.classList.add("tre-pronto");
 }
 </script>
 </body>

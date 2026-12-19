@@ -153,7 +153,8 @@ function avvia(THREE){
   const U = {
     uTime:{value:0}, uP:{value:0}, uIn:{value:0}, uPR:{value:1}, uSize:{value:2.5},
     uMouse:{value:new THREE.Vector2(9,9)}, uMS:{value:0}, uAspect:{value:1}, uRad:{value:0.24},
-    uLight:{value:0}, uFade:{value:1}, uScale:{value:1}
+    uLight:{value:0}, uFade:{value:1}, uScale:{value:1},
+    uWind:{value:null}, uTanH:{value:Math.tan(THREE.MathUtils.degToRad(35/2))}
   };
 
   const COLORI = /* glsl */`
@@ -169,8 +170,8 @@ function avvia(THREE){
   const matP = new THREE.ShaderMaterial({
     uniforms:U, transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending,
     vertexShader:/* glsl */`
-      uniform float uTime,uP,uIn,uPR,uSize,uMS,uAspect,uRad,uLight,uScale;
-      uniform vec2 uMouse;
+      uniform float uTime,uP,uIn,uPR,uSize,uLight,uScale,uTanH;
+      uniform sampler2D uWind;
       attribute vec3 aB; attribute vec3 aC; attribute vec4 aR; attribute vec2 aL;
       varying vec3 vCol; varying float vA;
       ${COLORI}
@@ -192,24 +193,24 @@ function avvia(THREE){
 
         vec4 mv = modelViewMatrix*vec4(p,1.);
         vec4 cl = projectionMatrix*mv;
-        vec2 d = cl.xy/cl.w - uMouse; d.x *= uAspect;
-        float dist = length(d);
-        float f = smoothstep(uRad, 0., dist) * uMS;
-        vec2 dir = dist > 1e-4 ? d/dist : vec2(0.);
-        /* il cursore scosta le particelle con un leggero vortice; ognuna risponde
-           con forza un po' diversa, così il bordo resta morbido e non diventa un cerchio */
-        float forza = .55 + .9*aR.w;
-        vec2 spinta = (dir*.8 + vec2(-dir.y, dir.x)*.45) * f * forza;
-        mv.xy += spinta * (-mv.z) * .042;
-        mv.z  += f * (aR.z-.5) * 1.2;
+        /* corrente d'aria: il cursore lascia una scia di vento nella direzione in cui si muove;
+           le particelle la seguono, ognuna con peso diverso, e tornano a posto quando si calma */
+        vec2 uv = cl.xy/cl.w*.5 + .5;
+        vec2 w = (texture2D(uWind, uv).xy*255. - 128.)/127. * .08;
+        float wm = length(w);
+        float forza = .45 + 1.1*aR.w;
+        vec2 laterale = vec2(-w.y, w.x) * (aR.z-.5) * .8;
+        mv.xy += (w*forza + laterale) * (-mv.z) * 2. * uTanH;
+        mv.z  += wm * (aR.y-.5) * 9.;
+        float f = clamp(wm/.05, 0., 1.);
         gl_Position = projectionMatrix*mv;
 
-        float sz = uSize * (.55 + aR.w*.9) * mix(1., .85, k1) * mix(1., 1.25, k2) * (1. + f*.9);
+        float sz = uSize * (.55 + aR.w*.9) * mix(1., .85, k1) * mix(1., 1.25, k2) * (1. + f*.35);
         gl_PointSize = sz * uPR * (11./-mv.z);
 
         float tint = mix(aL.y, aL.y*.35, k1);
         vec3 c = colore(mix(aL.x, .75, k1), tint, uLight);
-        vCol = c + f*mix(.45, -.15, uLight);
+        vCol = c + f*mix(.22, -.08, uLight);
         float tw = .72 + .28*sin(uTime*(.8+aR.z*2.2) + aR.y*30.);
         vA = mix(.9, tw*.9, max(k1*.6, k2)) * mix(1., .78, k2) * (.4 + .6*kin);
       }`,
@@ -361,6 +362,70 @@ function avvia(THREE){
   document.addEventListener("pointerleave", ()=>{ msTgt = 0; px = -1; }, {passive:true});
   addEventListener("blur", ()=>{ msTgt = 0; });
 
+  /* ---------- vento: campo di spostamento in coordinate di schermo ----------
+     Ogni movimento del cursore soffia lungo il suo tragitto; il campo si smorza da solo
+     e le particelle, che ne leggono il valore, rientrano con dolcezza. */
+  const GW = 96, GH = 56;
+  const campo = new Float32Array(GW*GH*2);
+  const ventoDati = new Uint8Array(GW*GH*4).fill(128);
+  const vento = new THREE.DataTexture(ventoDati, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
+  vento.magFilter = vento.minFilter = THREE.LinearFilter;
+  vento.needsUpdate = true;
+  U.uWind.value = vento;
+  let ventoVivo = false, mPrec = null;
+  const MAXW = 0.075;
+  function soffia(dt){
+    let vivo = false;
+    if(ventoVivo){
+      const dec = Math.exp(-dt*1.9);
+      for(let i=0;i<campo.length;i++){
+        let v = campo[i]*dec; if(Math.abs(v) < 2e-4) v = 0; else vivo = true;
+        campo[i] = v;
+      }
+    }
+    if(px >= 0 && mPrec && !(st.stars < .02 && st.p > 1.9)){
+      const ddx = px-mPrec[0], ddy = py-mPrec[1];
+      const lung = Math.hypot(ddx, ddy);
+      if(lung > 0.5 && lung < H*0.5){
+        /* spinta proporzionale alla velocità (non ai frame al secondo), con un tetto:
+           un colpo secco non sfonda la figura, un passaggio lento è solo una brezza */
+        const vel = lung/Math.max(dt, 1/240);
+        const A = MAXW*0.85*Math.min(1, vel/1300);
+        const vx = ddx/lung*A, vy = -ddy/lung*A;
+        const passi = Math.max(1, Math.ceil(lung/6));
+        const rad = (tocco ? 0.10 : 0.085)*H, rad2 = rad*rad;
+        const cw = W/GW, ch = H/GH, k = Math.min(1, (lung/passi)/(0.94*rad));
+        for(let sI=1; sI<=passi; sI++){
+          const t = sI/passi, cx = mPrec[0]+ddx*t, cy = mPrec[1]+ddy*t;
+          const x0 = Math.max(0, Math.floor((cx-rad)/cw)), x1 = Math.min(GW-1, Math.ceil((cx+rad)/cw));
+          const y0 = Math.max(0, Math.floor((H-cy-rad)/ch)), y1 = Math.min(GH-1, Math.ceil((H-cy+rad)/ch));
+          for(let gy=y0; gy<=y1; gy++){
+            const qy = H-(gy+.5)*ch;
+            for(let gx=x0; gx<=x1; gx++){
+              const qx = (gx+.5)*cw, d2 = (qx-cx)*(qx-cx)+(qy-cy)*(qy-cy);
+              if(d2 > rad2) continue;
+              /* il campo si piega verso il vento nuovo invece di sommarsi all'infinito */
+              const g = Math.min(1, Math.exp(-d2/(rad2*0.28))*k), o = (gy*GW+gx)*2;
+              let a = campo[o]+(vx-campo[o])*g, b = campo[o+1]+(vy-campo[o+1])*g;
+              const m = Math.hypot(a,b); if(m > MAXW){ a *= MAXW/m; b *= MAXW/m; }
+              campo[o] = a; campo[o+1] = b;
+            }
+          }
+        }
+        vivo = true;
+      }
+    }
+    mPrec = px >= 0 ? [px, py] : null;
+    if(vivo || ventoVivo){
+      for(let i=0, j=0; i<campo.length; i+=2, j+=4){
+        ventoDati[j]   = Math.max(0, Math.min(255, Math.round(128 + campo[i]/MAXW*127)));
+        ventoDati[j+1] = Math.max(0, Math.min(255, Math.round(128 + campo[i+1]/MAXW*127)));
+      }
+      vento.needsUpdate = true;
+    }
+    ventoVivo = vivo;
+  }
+
   /* ---------- scorrimento ---------- */
   const clamp01 = x=> x<0?0:x>1?1:x;
   const tra = (x,a,b)=> clamp01((x-a)/(b-a));
@@ -403,7 +468,10 @@ function avvia(THREE){
   const tempi = []; let verificato = false;
   const avvioIn = t0;
 
+  /* la scena vive solo nella pagina Stagione: altrove si ferma del tutto */
+  const suStagione = ()=> R.getAttribute("data-scheda")==="stagione";
   function ciclo(now){
+    if(!suStagione()){ ferma(); return; }
     raf = requestAnimationFrame(ciclo);
     const dt = Math.min(.05, (now-ultimo)/1000); ultimo = now;
     const s = progresso();
@@ -452,7 +520,7 @@ function avvia(THREE){
     U.uTime.value = tempo;
     U.uP.value = st.p;
     U.uIn.value = Math.min(1, (now-avvioIn)/2600);
-    U.uMouse.value.copy(mCur); U.uMS.value = st.ms;
+    soffia(dt);
     U.uFade.value = 1 - 0.35*clamp01(st.p-1);
 
     cosmo.scale.setScalar(scala);
@@ -506,10 +574,15 @@ function avvia(THREE){
     if(frame === 2) R.classList.add("tre-pronto");
   }
 
-  function riprendi(){ if(attivo) return; attivo = true; ultimo = performance.now(); raf = requestAnimationFrame(ciclo); }
+  function riprendi(){
+    if(attivo || document.hidden || !suStagione()) return;
+    attivo = true; ultimo = performance.now(); mPrec = null; raf = requestAnimationFrame(ciclo);
+  }
+  new MutationObserver(riprendi).observe(R, {attributes:true, attributeFilter:["data-scheda"]});
   function ferma(){ attivo = false; cancelAnimationFrame(raf); }
   document.addEventListener("visibilitychange", ()=> document.hidden ? ferma() : riprendi());
   renderer.domElement.addEventListener("webglcontextlost", e=>{ e.preventDefault(); ferma(); });
   renderer.domElement.addEventListener("webglcontextrestored", ()=>{ riprendi(); });
   raf = requestAnimationFrame(ciclo);
+  if(!suStagione()) R.classList.add("tre-pronto");
 }

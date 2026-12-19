@@ -1,34 +1,33 @@
 
 /* ============================================================
    VERSIONE 3D — racconto a scorrimento sopra una scena WebGL
-   Tutto vale solo con html.tre: senza WebGL o con movimento ridotto
-   il sito resta quello di sempre.
+   Tutto vale solo con html.tre e nella pagina Stagione: nelle altre schede,
+   senza WebGL o con movimento ridotto il sito resta quello di sempre.
    ============================================================ */
 #cielo,.cap,.scorri,.stella-tip{display:none}
-html.tre #cielo{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
+html.tre[data-scheda="stagione"] #cielo{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
   opacity:0;transition:opacity 1.2s var(--ease-out)}
-html.tre.tre-pronto #cielo{opacity:1}
-html.tre #mesh{opacity:.62}
-:root[data-theme="light"].tre #mesh{opacity:.8}
+html.tre.tre-pronto[data-scheda="stagione"] #cielo{opacity:1}
+html.tre[data-scheda="stagione"] #mesh{opacity:.62}
+:root[data-theme="light"][data-scheda="stagione"].tre #mesh{opacity:.8}
 
 /* la traccia è lunga quattro schermate e mezza: la prima resta ferma mentre si scorre */
-html.tre #traccia{position:relative;height:450vh;height:450svh}
-html.tre .hero,
-html.tre:not([data-scheda="stagione"]) .hero{
+html.tre[data-scheda="stagione"] #traccia{position:relative;height:450vh;height:450svh}
+html.tre[data-scheda="stagione"] .hero{
   position:sticky;top:0;width:auto;height:100vh;height:100svh;margin:0;padding:0;
   clip:auto;overflow:hidden;white-space:normal;display:flex;align-items:center}
-html.tre .hero>.wrap{width:100%}
-html.tre .hero-card{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+html.tre[data-scheda="stagione"] .hero>.wrap{width:100%}
+html.tre[data-scheda="stagione"] .hero-card{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
   text-align:left;max-width:540px;padding:0;margin:0;will-change:opacity,transform}
-html.tre .hero-lock{justify-content:flex-start}
-html.tre .peg-hero{display:none}
-html.tre .wordmark .w1{font-size:clamp(48px,7.2vw,104px);letter-spacing:.03em}
-html.tre .wordmark .w2{font-size:clamp(14px,1.7vw,22px)}
-html.tre .hero-sub{margin:26px 0 0;max-width:44ch;font-size:16px}
-html.tre .badges{justify-content:flex-start}
+html.tre[data-scheda="stagione"] .hero-lock{justify-content:flex-start}
+html.tre[data-scheda="stagione"] .peg-hero{display:none}
+html.tre[data-scheda="stagione"] .wordmark .w1{font-size:clamp(48px,7.2vw,104px);letter-spacing:.03em}
+html.tre[data-scheda="stagione"] .wordmark .w2{font-size:clamp(14px,1.7vw,22px)}
+html.tre[data-scheda="stagione"] .hero-sub{margin:26px 0 0;max-width:44ch;font-size:16px}
+html.tre[data-scheda="stagione"] .badges{justify-content:flex-start}
 
 /* capitoli del racconto */
-html.tre .cap{display:block;position:absolute;z-index:3;top:50%;margin-top:-120px;
+html.tre[data-scheda="stagione"] .cap{display:block;position:absolute;z-index:3;top:50%;margin-top:-120px;
   left:max(22px, calc((100vw - var(--maxw)) / 2 + 22px));width:min(420px, calc(100vw - 44px));
   padding:26px 28px;border-radius:var(--r-lg);opacity:0;visibility:hidden;will-change:opacity,transform}
 .cap .eyebrow{color:var(--red-t)}
@@ -39,7 +38,7 @@ html.tre .cap{display:block;position:absolute;z-index:3;top:50%;margin-top:-120p
 .cap .nota::before{content:"";display:inline-block;width:18px;height:1px;background:var(--hair);vertical-align:middle;margin-right:8px}
 
 /* invito a scorrere */
-html.tre .scorri{display:flex;position:absolute;left:50%;bottom:clamp(22px,5vh,44px);transform:translateX(-50%);
+html.tre[data-scheda="stagione"] .scorri{display:flex;position:absolute;left:50%;bottom:clamp(22px,5vh,44px);transform:translateX(-50%);
   flex-direction:column;align-items:center;gap:10px;font-size:10.5px;font-weight:700;letter-spacing:.32em;
   text-transform:uppercase;color:var(--ink-3);text-indent:.32em;pointer-events:none}
 .scorri i{display:block;width:1px;height:42px;background:linear-gradient(var(--ink-3),transparent);
@@ -47,9 +46,9 @@ html.tre .scorri{display:flex;position:absolute;left:50%;bottom:clamp(22px,5vh,4
 @keyframes scorriLinea{0%{transform:scaleY(0);opacity:1}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 
 /* etichetta della stella sotto il cursore */
-html.tre .stella-tip{display:block;position:fixed;left:0;top:0;z-index:70;pointer-events:none;opacity:0;
+html.tre[data-scheda="stagione"] .stella-tip{display:block;position:fixed;left:0;top:0;z-index:70;pointer-events:none;opacity:0;
   transition:opacity .25s var(--ease)}
-html.tre .stella-tip.on{opacity:1}
+html.tre[data-scheda="stagione"] .stella-tip.on{opacity:1}
 .stella-tip>div{position:absolute;left:18px;top:-14px;white-space:nowrap;padding:8px 12px;border-radius:var(--r-sm);
   background:var(--panel-bg);border:1px solid var(--stroke);box-shadow:var(--sh);
   transform:translateY(4px);transition:transform .3s var(--ease-out)}
@@ -58,22 +57,22 @@ html.tre .stella-tip.on{opacity:1}
 .stella-tip span{display:block;margin-top:2px;font-size:11.5px;color:var(--ink-3)}
 
 /* i contenuti scorrono sopra la scena */
-html.tre .shell>main>section.tabpane{position:relative;z-index:2}
+html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z-index:2}
 
 /* schermi stretti o verticali: logo e costellazione in alto, testo in basso */
 @media (max-aspect-ratio:9/10){
-  html.tre .hero{align-items:flex-end}
-  html.tre .hero>.wrap{padding-bottom:calc(clamp(86px,13vh,130px) + env(safe-area-inset-bottom,0px))}
-  html.tre .hero-card{max-width:none;text-align:center;margin:0 auto}
-  html.tre .hero-lock,html.tre .badges{justify-content:center}
-  html.tre .wordmark{text-align:center}
-  html.tre .hero-sub{margin:18px auto 0;font-size:14.5px}
-  html.tre .wordmark .w1{font-size:clamp(40px,11vw,64px)}
-  html.tre .cap{top:auto;margin-top:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:16px;width:auto;right:16px;padding:20px 20px}
+  html.tre[data-scheda="stagione"] .hero{align-items:flex-end}
+  html.tre[data-scheda="stagione"] .hero>.wrap{padding-bottom:calc(clamp(86px,13vh,130px) + env(safe-area-inset-bottom,0px))}
+  html.tre[data-scheda="stagione"] .hero-card{max-width:none;text-align:center;margin:0 auto}
+  html.tre[data-scheda="stagione"] .hero-lock,html.tre[data-scheda="stagione"] .badges{justify-content:center}
+  html.tre[data-scheda="stagione"] .wordmark{text-align:center}
+  html.tre[data-scheda="stagione"] .hero-sub{margin:18px auto 0;font-size:14.5px}
+  html.tre[data-scheda="stagione"] .wordmark .w1{font-size:clamp(40px,11vw,64px)}
+  html.tre[data-scheda="stagione"] .cap{top:auto;margin-top:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:16px;width:auto;right:16px;padding:20px 20px}
   .cap p{font-size:14px}
   /* sul telefono basta la linea: la scritta finirebbe sopra i badge */
-  html.tre .scorri{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  html.tre[data-scheda="stagione"] .scorri{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
   .scorri span{display:none}
   .scorri i{height:30px}
 }
-@media print{#cielo,.cap,.scorri,.stella-tip{display:none!important}html.tre #traccia{height:auto}}
+@media print{#cielo,.cap,.scorri,.stella-tip{display:none!important}html.tre[data-scheda="stagione"] #traccia{height:auto}}

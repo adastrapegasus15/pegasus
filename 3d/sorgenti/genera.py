@@ -83,7 +83,8 @@ out = out[:j] + capitoli.lstrip("\n").replace("</section>\n</div>\n", "") + "</s
 # 5 · le schede si aprono all'inizio dei contenuti, non in cima al racconto
 inizio = """function inizioContenuti(){
   const t = document.getElementById("traccia");
-  if(!document.documentElement.classList.contains("tre") || !t) return 0;
+  const r = document.documentElement;
+  if(!r.classList.contains("tre") || r.getAttribute("data-scheda")!=="stagione" || !t) return 0;
   return Math.max(0, Math.round(t.getBoundingClientRect().bottom + scrollY - 70));
 }
 function apriScheda(id, animato){"""
