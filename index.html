@@ -805,10 +805,183 @@ footer.ft{padding:44px 0 54px;border-top:1px solid var(--stroke-2);margin-top:36
   table.t tr.riga td{padding-top:13px;padding-bottom:13px}
 }
 @media print{#mesh,#grain,header.nav,.to-top{display:none}body{background:#fff;color:#000}}
+/* ---------- confronto fra giocatori ---------- */
+.cf-pick{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--s3);align-items:end;margin-bottom:var(--s4)}
+.cf-pick label{display:flex;flex-direction:column;gap:6px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.cf-pick label.a{color:var(--red-l)} .cf-pick label.b{color:var(--blue-l)}
+.cf-sel{-webkit-appearance:none;appearance:none;font:inherit;font-size:14px;font-weight:650;color:var(--ink);letter-spacing:0;text-transform:none;
+  padding:10px 34px 10px 14px;border-radius:var(--r-sm);border:1px solid var(--stroke);background:var(--ctrl) no-repeat right 12px center/10px 6px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23999' stroke-width='1.6'/%3E%3C/svg%3E");cursor:pointer;width:100%}
+.cf-pick label.a .cf-sel{border-color:rgba(var(--red-rgb),.55)} .cf-pick label.b .cf-sel{border-color:rgba(var(--blue-rgb),.7)}
+.cf-sel:focus-visible,.cf-swap:focus-visible{outline:2px solid var(--red-l);outline-offset:2px}
+.cf-sel option,.cf-sel optgroup{color:#141924;background:#fff}
+.cf-swap{width:42px;height:42px;border-radius:99px;border:1px solid var(--stroke);background:var(--ctrl);color:var(--ink);font-size:17px;cursor:pointer}
+.cf-swap:hover{background:var(--ctrl-hi)}
+.cf-sugg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 var(--s4);font-size:12px;color:var(--ink-3)}
+.cf-sugg button{padding:4px 11px;border-radius:99px;border:1px solid rgba(var(--blue-rgb),.5);background:transparent;color:var(--ink-2);font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.cf-sugg button:hover{background:rgba(var(--blue-rgb),.18);color:var(--ink)}
+.cf-heads{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-bottom:var(--s4)}
+.cf-head{display:flex;gap:14px;align-items:center;padding:var(--s4);border-radius:var(--r-md);border-top:3px solid}
+.cf-head.a{border-top-color:var(--red)} .cf-head.b{border-top-color:var(--blue)}
+.cf-head .nm{font-family:var(--font-display);font-size:19px;font-weight:800;line-height:1.15;color:var(--ink-strong)}
+.cf-head .rl{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.cf-verdetto{padding:var(--s5);border-radius:var(--r-md);margin-bottom:var(--s4)}
+.cf-verdetto p{margin:0 0 8px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.cf-verdetto p:last-child{margin-bottom:0}
+.cf-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--stroke-2)}
+.cf-score>div{display:flex;align-items:baseline;gap:10px}
+.cf-score .sa{justify-content:flex-end;text-align:right} .cf-score .sb{flex-direction:row-reverse;justify-content:flex-end}
+.cf-score .n{font-family:var(--font-display);font-weight:800;font-size:38px;line-height:1}
+.cf-score .n.a{color:var(--red-l)} .cf-score .n.b{color:var(--blue-l)}
+.cf-score .lbl{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.2}
+.cf-score .pari{color:var(--ink-4);letter-spacing:.08em}
+.cf-score .cf-x{display:block;white-space:nowrap;font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase;text-align:center;line-height:1.4}
+.cf-group{padding:var(--s4) var(--s5);border-radius:var(--r-md);margin-bottom:var(--s3)}
+.cf-group h3{margin:0 0 6px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-s);font-weight:800}
+.cf-row{display:grid;grid-template-columns:1fr minmax(150px,1.1fr) 1fr;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--stroke-2)}
+.cf-row:first-of-type{border-top:0}
+.cf-lab{text-align:center;font-size:13px;font-weight:650;color:var(--ink)}
+.cf-lab small{display:block;font-size:11px;font-weight:500;color:var(--ink-4);margin-top:2px}
+.cf-v{display:flex;flex-direction:column;gap:5px}
+.cf-v.a{align-items:flex-end;text-align:right} .cf-v.b{align-items:flex-start}
+.cf-num{font-size:17px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
+.cf-v.a .cf-num{flex-direction:row-reverse}
+.cf-num .w{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:99px}
+.cf-v.a .w{background:rgba(var(--red-rgb),.18);color:var(--red-l)} .cf-v.b .w{background:rgba(var(--blue-rgb),.22);color:var(--blue-l)}
+.cf-v.win .cf-num{color:var(--ink-strong);font-weight:800}
+.cf-v.off .cf-num{font-size:13px;font-weight:550;color:var(--ink-4);font-style:italic}
+.cf-bar{height:7px;width:100%;border-radius:99px;background:var(--stroke-2);overflow:hidden;display:flex}
+.cf-v.a .cf-bar{justify-content:flex-end}
+.cf-bar i{display:block;height:100%;border-radius:99px;transition:width .5s var(--ease-out)}
+.cf-v.a .cf-bar i{background:rgba(var(--red-rgb),.45)} .cf-v.b .cf-bar i{background:rgba(var(--blue-rgb),.5)}
+.cf-v.a.win .cf-bar i{background:var(--red)} .cf-v.b.win .cf-bar i{background:var(--blue)}
+.cf-row.neutro .cf-bar i{background:var(--stroke-hi)!important}
+.cf-rel{font-size:11px;color:var(--ink-4)}
+.cf-rel .su{color:var(--win)} .cf-rel .giu{color:var(--loss)}
+.cf-key{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:99px;margin:3px 2px 0;border:1px solid}
+.cf-key.a{color:var(--red-l);border-color:rgba(var(--red-rgb),.45)} .cf-key.b{color:var(--blue-l);border-color:rgba(var(--blue-rgb),.55)}
+@media(max-width:640px){
+  .cf-score{gap:10px}.cf-score .n{font-size:32px}.cf-score>div{flex-direction:column-reverse;align-items:flex-end;gap:2px}.cf-score .sb{flex-direction:column-reverse;align-items:flex-start}.cf-score .lbl{font-size:12.5px}
+  .cf-pick{grid-template-columns:1fr;gap:8px}.cf-pick .cf-swap{justify-self:center;width:40px;height:40px;transform:rotate(90deg)}
+  .cf-pick .cf-swap:active{transform:rotate(90deg) scale(.92)}
+  .cf-heads{gap:8px}.cf-head{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}.cf-head .nm{font-size:16px}
+  .cf-group{padding:var(--s3) var(--s4)}
+  .cf-row{grid-template-columns:1fr 1fr;grid-template-areas:"l l" "a b";row-gap:6px}
+  .cf-lab{grid-area:l}.cf-v.a{grid-area:a}.cf-v.b{grid-area:b}
+}
+/* ============================================================
+   RIFINITURA E MOVIMENTO (dicembre 2026)
+   Ogni animazione ha un motivo: entrata dei contenuti mentre si scorre,
+   riscontro al tocco, passaggio di stato. Con "riduci movimento" tutto è fermo.
+   ============================================================ */
+/* barra di avanzamento della lettura: solo dove il browser la calcola da sé, senza script */
+#progresso{position:fixed;top:0;left:0;right:0;height:2px;z-index:120;pointer-events:none;
+  background:linear-gradient(90deg,var(--red),var(--red-l));transform-origin:0 50%;transform:scaleX(0);opacity:0}
+@supports (animation-timeline: scroll()){
+  #progresso{opacity:1;animation:progresso linear both;animation-timeline:scroll(root)}
+  @keyframes progresso{to{transform:scaleX(1)}}
+}
+/* comparsa delle card mentre si scorre */
+.rv{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .7s var(--ease-out),transform .8s var(--ease-out);transition-delay:var(--rv-d,0s)}
+.rv.rv-in{opacity:1;transform:none}
+/* titolo della hero: le due righe entrano in sequenza, la linea si disegna */
+.wordmark .w1{animation:wmIn .9s var(--ease-out) .08s both}
+.wordmark .w2{animation:wmIn .9s var(--ease-out) .22s both}
+.wordmark::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--red);opacity:.0;pointer-events:none}
+@keyframes wmIn{from{opacity:0;transform:translateY(14px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.hero-sub{animation:riseIn .8s var(--ease-out) .34s both}
+#heroBadges{animation:riseIn .8s var(--ease-out) .44s both}
+/* indicatore che scivola sotto la voce di menu attiva (solo su schermo largo) */
+nav.links{position:relative;isolation:isolate}
+nav.links .nav-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);border-radius:99px;background:var(--red-btn);z-index:-1;
+  box-shadow:0 4px 14px rgba(var(--red-rgb),.35);transition:transform .5s var(--ease-out),width .5s var(--ease-out),opacity .3s;opacity:0;pointer-events:none}
+nav.links.has-pill .nav-pill{opacity:1}
+nav.links.has-pill a.on{background:transparent;box-shadow:none}
+nav.links.has-pill a{position:relative}
+/* luce che segue il puntatore sulle card cliccabili (mouse e trackpad) */
+@media (hover:hover) and (pointer:fine){
+  .glass.link{position:relative}
+  .glass.link::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(var(--red-rgb),.16),transparent 42%);transition:opacity .35s var(--ease)}
+  .glass.link:hover::after{opacity:1}
+}
+/* pulsanti e chip: piccolo affondo al tocco */
+.chip,.cf-swap,.tgl,.burger,.cal-piu,.to-top{transition:transform .18s var(--ease),background .3s var(--ease),color .2s var(--ease),box-shadow .3s var(--ease)}
+.cf-swap:active,.tgl:active,.burger:active,.cal-piu:active{transform:scale(.94)}
+@media (hover:hover) and (min-width:641px){.cf-swap:hover{transform:rotate(180deg)}}
+.cf-swap{transition:transform .5s var(--ease-out),background .25s}
+/* barre del confronto: crescono dal centro verso l'esterno */
+.cf-bar i{animation:barra .9s var(--ease-out) both;transform-origin:left center}
+.cf-v.a .cf-bar i{transform-origin:right center}
+@keyframes barra{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cf-row{animation:cardIn .5s var(--ease) both;animation-delay:calc(var(--i,0) * 40ms)}
+/* risultati "le ultime 5": entrano uno alla volta */
+.res{animation:popIn .45s var(--ease-out) both}
+.cf-forma .res:nth-child(2),.cf-res .res:nth-child(2){animation-delay:.05s}
+.cf-res .res:nth-child(3){animation-delay:.1s}.cf-res .res:nth-child(4){animation-delay:.15s}.cf-res .res:nth-child(5){animation-delay:.2s}
+@keyframes popIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+/* calendario: le altre partite si aprono a comando */
+.cal-piu{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:700;
+  color:var(--ink);background:var(--ctrl);border:1px solid var(--stroke)}
+.cal-piu:hover{background:var(--ctrl-hi)}
+.cal-piu .fr{display:inline-block;transition:transform .4s var(--ease-out)}
+.cal-piu[aria-expanded="true"] .fr{transform:rotate(180deg)}
+.cal-extra{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease-out)}
+.cal-extra>ul{overflow:hidden;min-height:0}
+.cal-extra.open{grid-template-rows:1fr}
+.cal-extra>ul>li:first-child{border-top:1px solid var(--stroke-2);padding-top:11px}
+/* cambio tema con una tendina circolare che parte dal pulsante */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:temaIn .6s var(--ease-out) both}
+@keyframes temaIn{from{clip-path:circle(0 at var(--vt-x,100%) var(--vt-y,0))}to{clip-path:circle(var(--vt-r,150vmax) at var(--vt-x,100%) var(--vt-y,0))}}
+
+/* ---------- telefono ---------- */
+@media (max-width:640px){
+  /* sotto i 16px iPhone ingrandisce la pagina quando si tocca un campo */
+  .search,.cf-sel,.stag{font-size:16px}
+  .search{max-width:none}
+  /* la rosa in due colonne: meno scorrimento, stesse informazioni */
+  .roster{grid-template-columns:1fr 1fr;gap:10px}
+  .ply{padding:13px 12px}
+  .ply-top{flex-direction:column;align-items:flex-start;gap:9px;min-height:0}
+  .ply .avatar{width:44px;height:44px;flex:0 0 44px;border-radius:12px}
+  .ply .avatar span{font-size:17px}
+  .ply-name{font-size:14px}
+  .ply-stats{margin-top:11px;padding-top:10px;gap:2px}
+  .ply-stats b{font-size:16px}
+  .ply-stats small{font-size:10px;letter-spacing:.04em}
+  /* tabella del confronto fra stagioni: ogni indicatore diventa una riga a tre colonne */
+  table.t.cmp-prev{min-width:0;display:block}.cmp-prev thead,.cmp-prev tbody{display:block}
+  .cmp-prev th,.cmp-prev td{white-space:normal}
+  .cmp-prev thead tr,.cmp-prev tbody tr{display:grid;grid-template-columns:repeat(3,1fr);align-items:baseline}
+  .cmp-prev th:first-child{display:none}
+  .cmp-prev td:first-child{grid-column:1/-1;padding-bottom:0;border-bottom:0;font-weight:650;color:var(--ink)}
+  .cmp-prev th,.cmp-prev td{text-align:left!important}
+  .cmp-prev td:not(:first-child){padding-top:4px}
+  .tbl-scroll:has(.cmp-prev){overflow:visible}
+  .tbl-wrap:has(.cmp-prev)::after{display:none}
+  .card{padding:var(--s4)}
+}
+/* bersagli più grandi dove si usa il dito */
+@media (pointer:coarse){
+  .chip{padding:9px 14px;min-height:38px}
+  .cal-mappa{padding:4px 0}
+}
+/* iPhone con notch: niente sotto la barra di sistema */
+.to-top{bottom:calc(18px + env(safe-area-inset-bottom,0px));right:calc(18px + env(safe-area-inset-right,0px))}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1!important;transform:none!important;transition:none!important}
+  .wordmark .w1,.wordmark .w2,.hero-sub,#heroBadges,.cf-bar i,.cf-row,.res{animation:none!important}
+  #progresso{display:none}
+  nav.links .nav-pill,.cal-extra,.cf-swap{transition:none!important}
+  ::view-transition-new(root){animation:none}
+}
 </style>
 </head>
 <body>
 
+<div id="progresso" aria-hidden="true"></div>
 <div id="mesh" aria-hidden="true">
   <div class="blob m1"></div><div class="blob m2"></div><div class="blob m3"></div><div class="blob m4"></div>
 </div>
@@ -830,6 +1003,7 @@ footer.ft{padding:44px 0 54px;border-top:1px solid var(--stroke-2);margin-top:36
       <a href="#bacheca">Bacheca</a>
       <a href="#rosa">Rosa</a>
       <a href="#classifiche">Classifiche</a>
+      <a href="#confronta">Confronta</a>
       <a href="#partite">Partite</a>
       <a href="#gazzetta">Gazzetta</a>
     </nav>
@@ -1047,6 +1221,27 @@ footer.ft{padding:44px 0 54px;border-top:1px solid var(--stroke-2);margin-top:36
       </div>
     </div>
     </div><!-- /clDati -->
+  </div>
+</section>
+
+<!-- ============ CONFRONTO ============ -->
+<section id="confronta" class="tabpane" hidden aria-labelledby="cf-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title" id="cf-h">Uno <em>contro l'altro</em></h2>
+      <p class="sec-lead">Scegli un giocatore di riferimento e uno da mettergli accanto: li vedi fondamentale per fondamentale, con chi va meglio in ogni voce. Ogni valore è anche confrontato con la media degli altri giocatori dello stesso ruolo, così il confronto resta onesto anche fra un libero e un opposto.</p>
+    </div>
+    <div class="glass empty" id="cfVuoto" hidden>Servono almeno due giocatori con presenze a referto per fare un confronto.</div>
+    <div id="cfDati">
+      <div class="cf-pick">
+        <label class="a">Riferimento<select class="cf-sel" id="cfA"></select></label>
+        <button class="cf-swap" id="cfSwap" type="button" aria-label="Scambia i due giocatori" title="Scambia">⇄</button>
+        <label class="b">Confronta con<select class="cf-sel" id="cfB"></select></label>
+      </div>
+      <div class="cf-sugg" id="cfSugg"></div>
+      <div class="filters" id="cfFiltri"><div class="fgroup" role="group" aria-label="Filtra per campionato" id="cfCamp"></div></div>
+      <div id="cfOut" aria-live="polite"></div>
+    </div>
   </div>
 </section>
 
@@ -3678,7 +3873,41 @@ const STAGIONI = [
       {g:9,  n:"0577", d:"13/12/2026", ora:"21:30", camp:"PGS", casa:false, opp:"MI3 Volley 2DM",
        luogo:"Basiglio", palestra:"Scuola media", indirizzo:"Piazza Leonardo da Vinci 1, Basiglio"},
       {g:10,  n:"0580", d:"18/12/2026", ora:"21:30", camp:"PGS", casa:true , opp:"Majestic Volley",
-       luogo:"Cinisello Balsamo", palestra:"Palestra Falck", indirizzo:"Via G. Di Vittorio 1, Cinisello Balsamo"}
+       luogo:"Cinisello Balsamo", palestra:"Palestra Falck", indirizzo:"Via G. Di Vittorio 1, Cinisello Balsamo"},
+      /* FIPAV 2ª Divisione maschile, girone A: calendario provvisorio FIPAV del 13/12/2026.
+         Non compaiono la 6ª e la 15ª giornata: turni di riposo. */,
+      {g:1,  n:"24002", d:"15/01/2027", ora:"21:15", camp:"FIPAV", casa:true , opp:"POB Binzago",
+       luogo:"Cinisello Balsamo", palestra:"Scuola professionale Falck", indirizzo:"Via Di Vittorio angolo Via Verga, Cinisello Balsamo"},
+      {g:2,  n:"24007", d:"24/01/2027", ora:"18:00", camp:"FIPAV", casa:false, opp:"Polisportiva Besanese",
+       luogo:"Besana in Brianza", palestra:"CS De Gasperi, palazzetto Perego", indirizzo:"Via Alcide De Gasperi, Villa Raverio, Besana in Brianza"},
+      {g:3,  n:"24011", d:"27/01/2027", ora:"21:15", camp:"FIPAV", casa:true , opp:"Pallavolo Missaglia",
+       luogo:"Cinisello Balsamo", palestra:"Scuola professionale Falck", indirizzo:"Via Di Vittorio angolo Via Verga, Cinisello Balsamo"},
+      {g:4,  n:"24018", d:"04/02/2027", ora:"21:00", camp:"FIPAV", casa:false, opp:"Pro Victoria Pallavolo",
+       luogo:"Monza", palestra:"Oratorio femminile San Biagio", indirizzo:"Via L. Manara, Monza"},
+      {g:5,  n:"24020", d:"12/02/2027", ora:"21:15", camp:"FIPAV", casa:true , opp:"Oggiono Volley Brianza Laghi",
+       luogo:"Cinisello Balsamo", palestra:"Scuola professionale Falck", indirizzo:"Via Di Vittorio angolo Via Verga, Cinisello Balsamo"},
+      {g:7,  n:"24030", d:"27/02/2027", ora:"19:00", camp:"FIPAV", casa:false, opp:"Ballabio 89",
+       luogo:"Ballabio", palestra:"Palestra comunale", indirizzo:"Via Roccolo, Ballabio"},
+      {g:8,  n:"24038", d:"02/03/2027", ora:"21:15", camp:"FIPAV", casa:true , opp:"Desio Volley Brianza",
+       luogo:"Cinisello Balsamo", palestra:"Scuola professionale Falck", indirizzo:"Via Di Vittorio angolo Via Verga, Cinisello Balsamo"},
+      {g:9,  n:"24041", d:"12/03/2027", ora:"21:00", camp:"FIPAV", casa:false, opp:"Volley Combat Macherio",
+       luogo:"Biassono", palestra:"Scuola media P. Verri", indirizzo:"Via Locatelli angolo Via Don Minzoni, Biassono"},
+      {g:10,  n:"24047", d:"20/03/2027", ora:"21:15", camp:"FIPAV", casa:false, opp:"POB Binzago",
+       luogo:"Cesano Maderno", palestra:"Palazzetto Don Luigi Ghezzi", indirizzo:"Via Manzoni, Cesano Maderno"},
+      {g:11,  n:"24052", d:"22/04/2027", ora:"21:15", camp:"FIPAV", casa:true , opp:"Polisportiva Besanese",
+       luogo:"Cinisello Balsamo", palestra:"Scuola professionale Falck", indirizzo:"Via Di Vittorio angolo Via Verga, Cinisello Balsamo"},
+      {g:12,  n:"24056", d:"02/04/2027", ora:"21:00", camp:"FIPAV", casa:false, opp:"Pallavolo Missaglia",
+       luogo:"Missaglia", palestra:"Palazzetto comunale", indirizzo:"Piazzetta Teodolinda, Missaglia"},
+      {g:13,  n:"24063", d:"09/04/2027", ora:"21:15", camp:"FIPAV", casa:true , opp:"Pro Victoria Pallavolo",
+       luogo:"Cinisello Balsamo", palestra:"Scuola professionale Falck", indirizzo:"Via Di Vittorio angolo Via Verga, Cinisello Balsamo"},
+      {g:14,  n:"24065", d:"18/04/2027", ora:"20:30", camp:"FIPAV", casa:false, opp:"Oggiono Volley Brianza Laghi",
+       luogo:"Bosisio Parini", palestra:"Palestra comunale", indirizzo:"Via Andrea Appiani, Bosisio Parini"},
+      {g:16,  n:"24075", d:"30/04/2027", ora:"21:15", camp:"FIPAV", casa:true , opp:"Ballabio 89",
+       luogo:"Cinisello Balsamo", palestra:"Scuola professionale Falck", indirizzo:"Via Di Vittorio angolo Via Verga, Cinisello Balsamo"},
+      {g:17,  n:"24083", d:"09/05/2027", ora:"19:30", camp:"FIPAV", casa:false, opp:"Desio Volley Brianza",
+       luogo:"Desio", palestra:"Scuole medie Pertini 2", indirizzo:"Via Milano, Desio"},
+      {g:18,  n:"24086", d:"14/05/2027", ora:"21:15", camp:"FIPAV", casa:true , opp:"Volley Combat Macherio",
+       luogo:"Cinisello Balsamo", palestra:"Scuola professionale Falck", indirizzo:"Via Di Vittorio angolo Via Verga, Cinisello Balsamo"}
     ],
     eventi: [
       {
@@ -4106,6 +4335,9 @@ function quando(c){
 /* campionati che in questa stagione hanno almeno una partita, giocata o in calendario:
    i filtri per campionato mostrano solo questi */
 const CK_F = CK.filter(k=> MATCHES.some(m=>m.camp===k) || (S.calendario||[]).some(c=>c&&c.camp===k));
+/* rosa, gazzetta e schede giocatore filtrano solo i campionati già giocati:
+   un filtro che dà sempre zero risultati non serve */
+const CK_G = CK.filter(k=> MATCHES.some(m=>m.camp===k));
 
 /* ============================================================
    4 · HERO
@@ -4277,7 +4509,7 @@ if(PRECEDENTE && BTOT.n){
   const el = $("#vsPrec");
   el.innerHTML = `<p class="card-title">Rispetto alla stagione ${esc(PRECEDENTE.etichetta)}</p>
     <p class="tiny muted" style="margin:-8px 0 14px">Valori per partita o in percentuale, così due stagioni di lunghezza diversa restano confrontabili.${a.n<5?" Con "+nPartite(a.n)+" giocate il confronto è ancora indicativo.":""}</p>
-    <div class="tbl-scroll"><table class="t"><thead><tr><th>Indicatore</th><th>${esc(S.etichetta)}</th><th>${esc(PRECEDENTE.etichetta)}</th><th>Differenza</th></tr></thead><tbody>`+
+    <div class="tbl-scroll"><table class="t cmp-prev"><thead><tr><th>Indicatore</th><th>${esc(S.etichetta)}</th><th>${esc(PRECEDENTE.etichetta)}</th><th>Differenza</th></tr></thead><tbody>`+
     voci.map(([nome,k,verso,f])=>{
       const d = a[k]-b[k], zero = Math.abs(d)<1e-9;
       const cl = zero ? "" : ((d>0)===(verso>0) ? "c-win" : "c-red");
@@ -4297,9 +4529,16 @@ function partitaCal(c){
       <span class="cal-x">${c.camp?`<span class="pip k${campIdx(c.camp)}"></span>${esc(c.camp)}`:""}${dove?(c.camp?" · ":"")+esc(dove):""}
         ${c.indirizzo?`<small>${esc(c.indirizzo)}${mappa}</small>`:""}</span></li>`;
 }
+/* oltre le prime quattro partite il calendario si chiude: sul telefono erano metri di lista */
+const CAL_VISIBILI = 4;
+let calAperto = false, calN = 0;
 function calendarioHTML(P=PROSSIME, A=ATTESA){
+  const prime = P.slice(0,CAL_VISIBILI), resto = P.slice(CAL_VISIBILI), id = "calPiu"+(++calN);
+  const chiuso = "Mostra tutte le "+P.length+" partite";
   return (P.length ? `<p class="card-title">${P.length===1?"La prossima partita":"Le prossime partite"}</p><ul class="cal">`+
-      P.map(partitaCal).join("")+`</ul>` : "")
+      prime.map(partitaCal).join("")+`</ul>`+
+      (resto.length ? `<div class="cal-extra${calAperto?" open":""}" id="${id}"${calAperto?"":" inert"}><ul class="cal">${resto.map(partitaCal).join("")}</ul></div>
+        <button type="button" class="cal-piu" aria-controls="${id}" aria-expanded="${calAperto}" data-chiuso="${esc(chiuso)}"><span class="tx">${calAperto?"Mostra meno":esc(chiuso)}</span><span class="fr" aria-hidden="true">▾</span></button>` : "") : "")
     + (A.length ? `<p class="card-title"${P.length?' style="margin-top:22px"':""}>Giocate, referto in arrivo</p><ul class="cal cal-attesa">`+
       A.map(partitaCal).join("")+`</ul>` : "");
 }
@@ -4364,7 +4603,7 @@ function chips(el, opts, get, set){
 chips($("#fRuolo"), [["all","Tutti"]].concat(RUOLI_ORD.filter(r=>PLAYERS.some(p=>p.ruolo===r)).map(r=>[r,RUOLI[r]])),
   ()=>fRuolo, v=>{fRuolo=v; renderRoster();});
 /* il filtro per campionato serve solo se i campionati sono almeno due */
-if(CK_F.length>=2) chips($("#fCamp"), [["all", CK_F.length===2?"Entrambi":"Tutti"]].concat(CK_F.map(k=>[k,k])), ()=>fCamp, v=>{fCamp=v; renderRoster();});
+if(CK_G.length>=2) chips($("#fCamp"), [["all", CK_G.length===2?"Entrambi":"Tutti"]].concat(CK_G.map(k=>[k,k])), ()=>fCamp, v=>{fCamp=v; renderRoster();});
 else $("#fCamp").hidden = true;
 $("#rosa .filters").hidden = !PLAYERS.length;
 $("#fSearch").addEventListener("input", e=>{ fQ=e.target.value.trim().toLowerCase(); renderRoster(); });
@@ -4694,7 +4933,7 @@ function renderGazzetta(){
       ${sp.giocatore?`<span class="gz-mvp">⭐ Giocatore della stagione: <b>${esc(sp.giocatore)}</b> →</span>`:""}
     </a>` : "") + (cards || `<div class="glass empty" style="grid-column:1/-1">${MATCHES.length?"Nessun articolo corrisponde ai filtri.":"Nessun articolo ancora pubblicato per questa stagione."}</div>`);
 }
-if(CK_F.length>=2) chips($("#gCamp"), [["all","Tutti"]].concat(CK_F.map(k=>[k,k])), ()=>gCamp, v=>{gCamp=v;renderGazzetta();});
+if(CK_G.length>=2) chips($("#gCamp"), [["all","Tutti"]].concat(CK_G.map(k=>[k,k])), ()=>gCamp, v=>{gCamp=v;renderGazzetta();});
 else $("#gCamp").hidden = true;
 
 $("#gSearch").addEventListener("input", e=>{ gQ=e.target.value.trim().toLowerCase(); renderGazzetta(); });
@@ -4703,6 +4942,223 @@ $("#gReset").addEventListener("click", ()=>{
   $$(".chip",$("#gCamp")).forEach(c=>c.setAttribute("aria-pressed", c.dataset.v==="all"));
   renderGazzetta();
 });
+
+/* ============================================================
+   10b · CONFRONTO FRA GIOCATORI
+   Due giocatori affiancati, voce per voce. Una voce entra nel testa a testa
+   solo se entrambi l'hanno praticata abbastanza (soglie come nel profilo della
+   scheda). Ogni valore è confrontato anche con la media degli altri giocatori
+   dello stesso ruolo: è il metro giusto quando i ruoli sono diversi.
+   ============================================================ */
+const CF_PLUR = {A:"alzatori",S:"schiacciatori",C:"centrali",O:"opposti",L:"liberi"};
+const CF_SING = {A:"alzatore",S:"schiacciatore",C:"centrale",O:"opposto",L:"libero"};
+const cfR = r => r==="B" ? "O" : r;
+/* le voci che contano di più per ogni ruolo (le stesse regole delle pagelle) */
+const CF_CHIAVE = {
+  O:["ppg","attPt","attErr","attEff","ace","servErr","muri"],
+  S:["ricPos","ricPrf","ricErr","attPt","attEff","difPos","ace"],
+  C:["muri","attPt","attEff","attErr","ace","servErr"],
+  A:["muri","ace","servErr","difPos","spg"],
+  L:["ricPos","ricPrf","ricErr","difPos"]
+};
+const CF_COME = {
+  O:"Un opposto si misura soprattutto in attacco (punti, percentuale ed errori), poi in battuta e a muro; non riceve",
+  S:"Una banda si misura su ricezione e attacco insieme, più difesa e battuta",
+  C:"Un centrale si misura su muro, attacco e battuta; in ricezione non entra quasi mai",
+  A:"Il referto non misura il palleggio, quindi un alzatore si legge da muro, battuta e difesa",
+  L:"Un libero si misura solo in ricezione e difesa: non attacca, non batte e non mura"
+};
+/* g = gruppo, t = etichetta, u = unità, d = decimali, meno = più basso è meglio,
+   neutro = volume di gioco (dice quanto, non quanto bene), vol = volume del fondamentale, min = soglia */
+const CF_VOCI = [
+  {g:"In generale", k:"ppg",  t:"Punti a partita",          d:1, v:x=>x.pres?x.punti/x.pres:null,  vol:x=>x.pres, min:1},
+  {g:"In generale", k:"spg",  t:"Saldo a partita",          d:1, segno:true, v:x=>x.pres?x.saldo/x.pres:null, vol:x=>x.pres, min:1},
+  {g:"Attacco",     k:"attPg",t:"Attacchi a partita",       d:1, neutro:true, v:x=>x.pres?x.attTot/x.pres:null, vol:x=>x.attTot, min:1, no:"non attacca"},
+  {g:"Attacco",     k:"attPt",t:"Attacchi a punto",         u:"%", d:0, v:x=>x.attTot?x.attPt/x.attTot*100:null, vol:x=>x.attTot, min:10, no:"non attacca", un:"attacchi"},
+  {g:"Attacco",     k:"attErr",t:"Errori in attacco",       u:"%", d:0, meno:true, v:x=>x.attTot?x.attErr/x.attTot*100:null, vol:x=>x.attTot, min:10, no:"non attacca", un:"attacchi"},
+  {g:"Attacco",     k:"attEff",t:"Efficienza in attacco",   u:"%", d:0, v:x=>x.attTot?x.attEffN/x.attTot*100:null, vol:x=>x.attTot, min:10, no:"non attacca", un:"attacchi"},
+  {g:"Battuta",     k:"servPg",t:"Battute a partita",       d:1, neutro:true, v:x=>x.pres?x.servTot/x.pres:null, vol:x=>x.servTot, min:1, no:"non batte"},
+  {g:"Battuta",     k:"ace",  t:"Ace ogni 100 battute",     d:1, v:x=>x.servTot?x.ace/x.servTot*100:null, vol:x=>x.servTot, min:15, no:"non batte", un:"battute"},
+  {g:"Battuta",     k:"servErr",t:"Errori ogni 100 battute",d:1, meno:true, v:x=>x.servTot?x.servErr/x.servTot*100:null, vol:x=>x.servTot, min:15, no:"non batte", un:"battute"},
+  {g:"Muro",        k:"muri", t:"Muri a partita",           d:2, v:x=>x.pres?x.muri/x.pres:null, vol:x=>x.pres, min:1, noRuolo:"L", no:"non mura"},
+  {g:"Ricezione",   k:"ricPg",t:"Ricezioni a partita",      d:1, neutro:true, v:x=>x.pres?x.ricTot/x.pres:null, vol:x=>x.ricTot, min:1, no:"non riceve"},
+  {g:"Ricezione",   k:"ricPos",t:"Ricezione positiva",      u:"%", d:0, v:x=>x.ricTot?x.ricPosN/x.ricTot*100:null, vol:x=>x.ricTot, min:10, no:"non riceve", un:"ricezioni"},
+  {g:"Ricezione",   k:"ricPrf",t:"Ricezione perfetta",      u:"%", d:0, v:x=>x.ricTot?x.ricPrfN/x.ricTot*100:null, vol:x=>x.ricTot, min:10, no:"non riceve", un:"ricezioni"},
+  {g:"Ricezione",   k:"ricErr",t:"Errori ogni 100 ricezioni",d:1, meno:true, v:x=>x.ricTot?x.ricErr/x.ricTot*100:null, vol:x=>x.ricTot, min:10, no:"non riceve", un:"ricezioni"},
+  {g:"Difesa",      k:"difPg",t:"Difese a partita",         d:1, neutro:true, v:x=>x.pres?x.difTot/x.pres:null, vol:x=>x.difTot, min:1, no:"nessuna difesa"},
+  {g:"Difesa",      k:"difPos",t:"Difesa positiva",         u:"%", d:0, v:x=>x.difTot?x.difPosN/x.difTot*100:null, vol:x=>x.difTot, min:10, no:"nessuna difesa", un:"difese"}
+];
+/* somma delle righe di referto (di un campionato, se scelto) */
+function cfSomma(rows){
+  const t={pres:0,punti:0,saldo:0,servTot:0,servErr:0,ace:0,ricTot:0,ricErr:0,ricPosN:0,ricPrfN:0,
+           attTot:0,attErr:0,attPt:0,attEffN:0,difTot:0,difPosN:0,muri:0};
+  rows.forEach(r=>{ t.pres++; t.punti+=r.punti; t.saldo+=r.saldo; t.servTot+=r.servTot; t.servErr+=r.servErr; t.ace+=r.ace;
+    t.ricTot+=r.ricTot; t.ricErr+=r.ricErr; t.ricPosN+=r.ricTot*r.ricPos/100; t.ricPrfN+=r.ricTot*r.ricPrf/100;
+    t.attTot+=r.attTot; t.attErr+=r.attErr; t.attPt+=r.attPt; t.attEffN+=r.attTot*r.attEff/100;
+    t.difTot+=r.difTot; t.difPosN+=r.difTot*r.difPos/100; t.muri+=r.muri; });
+  return t;
+}
+const CF_GIOC = PLAYERS.filter(p=>p.pres>0);
+let cfA = CF_GIOC[0]||null, cfB = CF_GIOC[1]||null, cfCamp = "all";
+const cfRighe = p => p.match.filter(r=> cfCamp==="all" || r.camp===cfCamp);
+const cfSlug = t => senzaAccenti(t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+/* rilevata in questa stagione? (le difese del 2025-26, per esempio, non ci sono) */
+const cfRilevata = voce => ROWS.some(r=> voce.vol(cfSomma([r]))>0);
+/* valore della voce per un giocatore: {v, stato:"ok"|"poco"|"no"} */
+function cfValore(voce, s, ruolo){
+  if(voce.noRuolo && cfR(ruolo)===voce.noRuolo) return {stato:"no", txt:voce.no};
+  const vol = voce.vol(s);
+  if(!vol) return {stato:"no", txt: voce.no || "—"};
+  const v = voce.v(s);
+  if(v==null) return {stato:"no", txt:"—"};
+  return {v, vol, stato: vol>=voce.min ? "ok" : "poco"};
+}
+/* media degli altri giocatori dello stesso ruolo, sulla stessa voce */
+function cfMediaRuolo(voce, p){
+  const r = cfR(p.ruolo);
+  const altri = PLAYERS.filter(q=> q!==p && cfR(q.ruolo)===r && q.pres>0);
+  const s = cfSomma([].concat(...altri.map(cfRighe)));
+  const vol = voce.vol(s);
+  if(!altri.length || vol<voce.min) return null;
+  return voce.v(s);
+}
+const cfFmt = (voce, v)=> (voce.segno && v>0 ? "+" : (voce.segno && v<0 ? "−" : "")) + dec(voce.segno?Math.abs(v):v, voce.d) + (voce.u||"");
+/* confronto alla precisione mostrata: se a schermo i numeri sono uguali, è pari */
+const cfArr = (voce, v)=> Math.round(v*Math.pow(10,voce.d));
+function cfMeglio(voce, a, b){
+  const x=cfArr(voce,a), y=cfArr(voce,b);
+  if(x===y) return 0;
+  return (voce.meno ? x<y : x>y) ? 1 : -1;
+}
+function cfSelect(sel, scelto, altro){
+  sel.innerHTML = RUOLI_ORD.map(r=>{
+    const gs = CF_GIOC.filter(p=>cfR(p.ruolo)===r);
+    return gs.length ? `<optgroup label="${esc(RUOLI[r])}">`+gs.map(p=>
+      `<option value="${esc(p.nome)}"${p===scelto?" selected":""}${p===altro?" disabled":""}>${esc(p.nome)}</option>`).join("")+`</optgroup>` : "";
+  }).join("");
+}
+function renderConfronto(){
+  if(CF_GIOC.length<2){ $("#cfVuoto").hidden=false; $("#cfDati").hidden=true; return; }
+  $("#cfVuoto").hidden=true; $("#cfDati").hidden=false;
+  cfSelect($("#cfA"), cfA, cfB); cfSelect($("#cfB"), cfB, cfA);
+  const A=cfA, B=cfB, rA=cfR(A.ruolo), rB=cfR(B.ruolo), stesso = rA===rB;
+  const nA = A.nome.split(" ")[0], nB = B.nome.split(" ")[0];
+  /* suggerimenti: gli altri giocatori dello stesso ruolo del riferimento */
+  const pari = CF_GIOC.filter(p=> p!==A && p!==B && cfR(p.ruolo)===rA);
+  $("#cfSugg").innerHTML = pari.length ? `<span>Altri ${esc(CF_PLUR[rA]||"")}:</span>`+pari.map(p=>`<button type="button" data-cf-b="${esc(p.nome)}">${esc(p.nome)}</button>`).join("") : "";
+  const sA = cfSomma(cfRighe(A)), sB = cfSomma(cfRighe(B));
+  const kA = CF_CHIAVE[rA]||[], kB = CF_CHIAVE[rB]||[];
+  let vA=0, vB=0, pareggi=0, chA=[0,0], chB=[0,0];
+  const fuori = {};   /* fondamentali che non si possono confrontare, con il motivo */
+  const gruppi = {};
+  CF_VOCI.filter(cfRilevata).forEach(voce=>{
+    const a = cfValore(voce, sA, A.ruolo), b = cfValore(voce, sB, B.ruolo);
+    const confr = !voce.neutro && a.stato==="ok" && b.stato==="ok";
+    const m = confr ? cfMeglio(voce, a.v, b.v) : 0;
+    if(confr){ if(m>0) vA++; else if(m<0) vB++; else pareggi++; }
+    else if(!voce.neutro && (a.stato==="no" || b.stato==="no") && !(a.stato==="no" && b.stato==="no")){
+      const chi = a.stato==="no" ? nA+" "+a.txt : nB+" "+b.txt;
+      (fuori[voce.g] = fuori[voce.g] || chi);
+    }
+    /* rispetto alla media del proprio ruolo */
+    const rel = (x, p, chiavi, conta)=>{
+      if(voce.neutro || x.stato!=="ok") return "";
+      const mr = cfMediaRuolo(voce, p);
+      if(mr==null) return `<span class="cf-rel">unico ${esc(CF_SING[cfR(p.ruolo)]||"")} con abbastanza palloni</span>`;
+      const s = cfMeglio(voce, x.v, mr);
+      if(chiavi.indexOf(voce.k)>-1 && conta){ conta[1]++; if(s>0) conta[0]++; }
+      const diff = x.v-mr;
+      return `<span class="cf-rel"><span class="${s>0?"su":(s<0?"giu":"")}">${s===0?"in linea":(diff>0?"+":"−")+dec(Math.abs(diff),voce.d)+(voce.u||"")}</span> sulla media ${esc(CF_PLUR[cfR(p.ruolo)]||"")}</span>`;
+    };
+    const cella = (x, lato, vince, p, chiavi, conta)=>{
+      const max = Math.max(a.v||0, b.v||0) || 1;
+      const w = x.stato==="no" ? 0 : Math.max(3, Math.round(Math.abs(x.v)/Math.max(Math.abs(a.v||0),Math.abs(b.v||0),1e-9)*100));
+      if(x.stato==="no") return `<div class="cf-v ${lato} off"><span class="cf-num">${esc(x.txt)}</span></div>`;
+      const nota = x.stato==="poco" ? `<span class="cf-rel">solo ${x.vol} ${voce.un||""}: troppo pochi per confrontare</span>` : rel(x,p,chiavi,conta);
+      return `<div class="cf-v ${lato}${vince?" win":""}${x.stato==="poco"?" off":""}">
+        <span class="cf-num">${cfFmt(voce,x.v)}${vince?`<span class="w">meglio</span>`:""}</span>
+        <span class="cf-bar"><i style="width:${w}%"></i></span>${nota}</div>`;
+    };
+    const chiaveDi = [kA.indexOf(voce.k)>-1 ? `<span class="cf-key a">chiave ${esc(CF_SING[rA])}</span>`:"",
+                      (!stesso && kB.indexOf(voce.k)>-1) ? `<span class="cf-key b">chiave ${esc(CF_SING[rB])}</span>`:""].join("");
+    const sotto = voce.neutro ? "quanto gioca, non quanto bene" : (confr && m===0 ? "pari" : (voce.meno ? "meno è meglio" : ""));
+    (gruppi[voce.g] = gruppi[voce.g] || []).push(`<div class="cf-row${voce.neutro?" neutro":""}">
+      ${cella(a,"a",confr&&m>0,A,kA,chA)}
+      <div class="cf-lab">${esc(voce.t)}${sotto?`<small>${sotto}</small>`:""}${chiaveDi?`<div>${chiaveDi}</div>`:""}</div>
+      ${cella(b,"b",confr&&m<0,B,kB,chB)}</div>`);
+  });
+  /* il verdetto, scritto come lo direbbe un allenatore */
+  const tot = vA+vB+pareggi;
+  const pochi = [A,B].filter(p=> cfRighe(p).length<3).map(p=>p.nome.split(" ")[0]);
+  const rapporto = (n,p,c)=>{
+    const r = cfR(p.ruolo);
+    if(!c[1]) return `${esc(n)}: nessuna voce chiave da ${esc(CF_SING[r])} con abbastanza palloni, oppure nessun altro ${esc(CF_SING[r])} con cui confrontarlo.`;
+    return `${esc(n)} è sopra la media degli altri ${esc(CF_PLUR[r])} in <b>${c[0]} ${c[0]===1?"voce chiave":"voci chiave"} su ${c[1]}</b>.`;
+  };
+  const fuoriTxt = Object.keys(fuori).length ? `<p>Fuori dal testa a testa: ${Object.keys(fuori).map(g=>`${esc(g.toLowerCase())} (${esc(fuori[g])})`).join(", ")}.</p>` : "";
+  const voci = n => n===1 ? "voce" : "voci";
+  let verd = `<div class="cf-score">
+      <div class="sa"><span class="lbl">${esc(nA)}</span><span class="n a">${vA}</span></div>
+      <span class="cf-x">${vA+vB===1?"voce":"voci"} in cui<br>è meglio${pareggi?`<br><span class="pari">${pareggi} pari</span>`:""}</span>
+      <div class="sb"><span class="lbl">${esc(nB)}</span><span class="n b">${vB}</span></div></div>
+      <p class="sr-only">${esc(A.nome)} è meglio in ${vA} ${voci(vA)}, ${esc(B.nome)} in ${vB}${pareggi?", "+pareggi+" pari":""}.</p>`;
+  if(!tot) verd += `<p>Nessuna voce in cui entrambi abbiano abbastanza palloni per un confronto diretto.</p>`;
+  else if(stesso){
+    verd += `<p><b>Stesso ruolo</b> (${esc(CF_PLUR[rA])}): il testa a testa è il confronto giusto. ${vA===vB?"Sono in perfetto equilibrio":(vA>vB?esc(nA):esc(nB))+" va meglio in più voci"}${vA===vB?"":" ("+Math.max(vA,vB)+" contro "+Math.min(vA,vB)+")"}. ${esc(CF_COME[rA])}.</p>`;
+  } else {
+    verd += `<p><b>Ruoli diversi</b>: ${esc(nA)} è ${esc(CF_SING[rA])}, ${esc(nB)} ${esc(CF_SING[rB])}. Il conteggio vale solo per i fondamentali che giocano entrambi, e chi ha il ruolo più "offensivo" parte avvantaggiato. ${esc(CF_COME[rA])}. ${esc(CF_COME[rB])}. Il confronto più equo è con la media del proprio ruolo, segnata sotto ogni valore.</p>`;
+  }
+  verd += fuoriTxt;
+  verd += `<p>${rapporto(nA,A,chA)} ${rapporto(nB,B,chB)}</p>`;
+  if(pochi.length) verd += `<p class="tiny muted">${esc(elenco(pochi))} ${pochi.length>1?"hanno":"ha"} meno di 3 partite a referto${cfCamp!=="all"?" in questo campionato":""}: i numeri possono cambiare molto.</p>`;
+  const head = (p,lato,s)=>`<div class="glass cf-head ${lato}">${avatar(p,58)}<div><div class="nm">${esc(p.nome)}</div>
+    <div class="rl">${esc(p.ruoloLabel)} · ${s.pres} ${s.pres===1?"presenza":"presenze"} · ${s.punti} punti</div></div></div>`;
+  $("#cfOut").innerHTML = `<div class="cf-heads">${head(A,"a",sA)}${head(B,"b",sB)}</div>
+    <div class="glass cf-verdetto">${verd}</div>` +
+    Object.keys(gruppi).map(g=>`<div class="glass cf-group"><h3>${esc(g)}</h3>${gruppi[g].join("")}</div>`).join("") +
+    `<p class="tiny muted" style="margin-top:var(--s3)">Le percentuali si confrontano solo da ${CF_VOCI.find(v=>v.k==="attPt").min} attacchi, ${CF_VOCI.find(v=>v.k==="ace").min} battute e ${CF_VOCI.find(v=>v.k==="ricPos").min} ricezioni o difese in su. Le voci "a partita" mettono sullo stesso piano chi ha giocato più o meno partite. "Chiave" indica le voci che contano di più per quel ruolo.</p>`;
+}
+function cfAggiornaIndirizzo(){
+  if(schedaAperta!=="confronta" || !cfA || !cfB) return;
+  const h = "#confronta/"+cfSlug(cfA.nome)+"~"+cfSlug(cfB.nome);
+  if(location.hash!==h) try{ history.replaceState(null,"",h); }catch(e){}
+}
+function cfImposta(a,b){
+  if(a) cfA=a; if(b) cfB=b;
+  if(cfA===cfB) cfB = CF_GIOC.find(p=>p!==cfA && cfR(p.ruolo)===cfR(cfA.ruolo)) || CF_GIOC.find(p=>p!==cfA);
+  renderConfronto(); cfAggiornaIndirizzo();
+}
+/* "#confronta/nicolo-zonta~tommaso-moscatelli" */
+function cfDaIndirizzo(extra){
+  const [x,y] = String(extra||"").split("~");
+  const trova = s => CF_GIOC.find(p=>cfSlug(p.nome)===s);
+  const a=trova(x), b=trova(y);
+  if((a&&a!==cfA)||(b&&b!==cfB)) cfImposta(a,b);
+}
+if(CF_GIOC.length>=2){
+  $("#cfA").addEventListener("change", e=> cfImposta(PBY[e.target.value], null));
+  $("#cfB").addEventListener("change", e=> cfImposta(null, PBY[e.target.value]));
+  $("#cfSwap").addEventListener("click", ()=>{ const t=cfA; cfA=cfB; cfB=t; renderConfronto(); cfAggiornaIndirizzo(); });
+  $("#cfSugg").addEventListener("click", e=>{ const b=e.target.closest("[data-cf-b]"); if(b) cfImposta(null, PBY[b.dataset.cfB]); });
+}
+/* si filtra solo fra i campionati che hanno già righe di referto */
+const CF_CK = CK_F.filter(k=> ROWS.some(r=>r.camp===k));
+if(CF_CK.length>=2) chips($("#cfCamp"), [["all", CF_CK.length===2?"Entrambi":"Tutti"]].concat(CF_CK.map(k=>[k,k])), ()=>cfCamp, v=>{cfCamp=v; renderConfronto();});
+else $("#cfFiltri").hidden = true;
+/* dalla scheda di un giocatore: "Confronta" lo porta qui come riferimento */
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-confronta]"); if(!b) return;
+  const p = PBY[b.dataset.confronta]; if(!p) return;
+  e.preventDefault();
+  if(typeof chiudiModal==="function") chiudiModal();
+  setTimeout(()=>{
+    /* accanto, per primo, il compagno di ruolo con più presenze */
+    const compagno = CF_GIOC.find(q=>q!==p && cfR(q.ruolo)===cfR(p.ruolo)) || (cfB!==p && cfB) || CF_GIOC.find(q=>q!==p);
+    cfA = p; cfB = compagno; renderConfronto();
+    vaiA("confronta/"+cfSlug(cfA.nome)+"~"+cfSlug(cfB.nome)); apriScheda("confronta", true);
+  }, 380);
+});
+renderConfronto();
 
 /* ============================================================
    11 · MODALE
@@ -4769,6 +5225,7 @@ function segnaFinestra(chiave){
 /* apre la finestra indicata dall'indirizzo, o la chiude se l'indirizzo non ne indica una */
 function finestraDaIndirizzo(){
   const extra = location.hash.slice(1).split("/")[1] || "";
+  if(extra.indexOf("~")>-1){ if(modal.open) chiudiModal(true); cfDaIndirizzo(extra); return; }
   if(!extra){ if(modal.open) chiudiModal(true); return; }
   if(extra.indexOf("partita-")===0){
     const x=extra.slice(8).split("-"); const d=x[2]+"/"+x[1]+"/"+x[0];
@@ -4847,10 +5304,12 @@ function schedaGiocatore(p){
         <div><b>${p.muri}</b><small>Muri</small></div>
         <div><b>${p.ace}</b><small>Ace</small></div>
         <div><b class="${p.saldo>0?"c-win":(p.saldo<0?"c-red":"")}">${p.saldo>0?"+":""}${p.saldo}</b><small>Saldo</small></div>
-        ${CK_F.length>=2?`<div><b>${CK_F.map(k=>`<span class="${ACCENTO[campIdx(k)]}">${p.camp[k]||0}</span>`).join('<span style="opacity:.3">/</span>')}</b><small>${CK_F.map(esc).join(" / ")}</small></div>`:""}
+        ${CK_G.length>=2?`<div><b>${CK_G.map(k=>`<span class="${ACCENTO[campIdx(k)]}">${p.camp[k]||0}</span>`).join('<span style="opacity:.3">/</span>')}</b><small>${CK_G.map(esc).join(" / ")}</small></div>`:""}
       </div>`:""}
     </div>
   </div>`;
+  if(p.pres && PLAYERS.filter(q=>q.pres>0).length>=2)
+    h += `<p style="margin:-6px 0 20px"><button type="button" class="chip" style="border:1px solid var(--stroke)" data-confronta="${esc(p.nome)}">⇄ Confronta con un altro giocatore</button></p>`;
   /* ancora nessuna partita in questa stagione: solo intestazione e stagioni passate */
   if(!p.pres) return h + `<div class="note" style="margin-bottom:20px">Nessuna partita con referto in questa stagione, per ora.</div>` + carriera(p);
   h += `<div class="kv-grid big">
@@ -5011,7 +5470,7 @@ function graficiStagione(){
   });
   seasonCharts.push(new Chart($("#chSeason"),{
     type:"line",
-    data:{labels:MATCHES_CRONO.map(m=>m.opp),
+    data:{labels:MATCHES_CRONO.map(m=> innerWidth<640 ? m.opp.split(" ")[0] : m.opp),
       datasets:[{label:"Punti per set",data:perSet,spanGaps:true,
         borderColor:"#E74C50",borderWidth:2.5,tension:.35,fill:true,
         backgroundColor:(c)=>{const {ctx,chartArea}=c.chart; if(!chartArea) return "rgba(231,76,80,.15)";
@@ -5026,7 +5485,7 @@ function graficiStagione(){
         label:ctx=>dec(ctx.raw,1)+" punti per set",
         afterLabel:ctx=>{const m=MATCHES_CRONO[ctx.dataIndex];
           return m.camp+" · "+dataEstesa(m.d)+" · "+(m.mySets+m.hisSets)+" set"+(m.win?"":" · sconfitta");}}}},
-      scales:axes({x:{grid:{display:false},border:{display:false},ticks:{maxRotation:60,font:{size:9.5}}}})}
+      scales:axes({x:{grid:{display:false},border:{display:false},ticks:{maxRotation:innerWidth<640?0:60,autoSkip:true,font:{size:innerWidth<640?10:9.5}}}})}
   }));
 
   if(!confronto) return;
@@ -5109,8 +5568,16 @@ try{
   else if(matchMedia("(prefers-color-scheme: light)").matches) temaIniziale = "light";
 }catch(e){}
 applicaTema(temaIniziale, false);
-tgl.addEventListener("click", ()=>
-  applicaTema(document.documentElement.getAttribute("data-theme")==="light" ? "dark" : "light", true));
+tgl.addEventListener("click", ()=>{
+  const nuovo = document.documentElement.getAttribute("data-theme")==="light" ? "dark" : "light";
+  /* tendina circolare che parte dal pulsante, dove il browser la sa fare */
+  if(!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches){ applicaTema(nuovo, true); return; }
+  const r = tgl.getBoundingClientRect(), x = r.left+r.width/2, y = r.top+r.height/2;
+  const st = document.documentElement.style;
+  st.setProperty("--vt-x", x+"px"); st.setProperty("--vt-y", y+"px");
+  st.setProperty("--vt-r", Math.hypot(Math.max(x,innerWidth-x), Math.max(y,innerHeight-y))+"px");
+  document.startViewTransition(()=> applicaTema(nuovo, true));
+});
 
 const burger=$("#burger"), links=$("#navlinks");
 burger.addEventListener("click",()=>{
@@ -5123,9 +5590,9 @@ burger.addEventListener("click",()=>{
 /* Stagione è la porta d'ingresso: la Bacheca può essere vuota o vecchia,
    chi arriva la prima volta vuole sapere com'è andata. */
 /* "note" è raggiungibile dal footer e dall'indirizzo, ma non occupa spazio nella barra */
-const PANES = ["stagione","bacheca","rosa","classifiche","partite","gazzetta","note"];
+const PANES = ["stagione","bacheca","rosa","classifiche","confronta","partite","gazzetta","note"];
 const TITOLI = {stagione:"La stagione",bacheca:"Bacheca",rosa:"La rosa",
-                classifiche:"Classifiche",partite:"Le partite",gazzetta:"La Gazzetta",
+                classifiche:"Classifiche",confronta:"Confronta i giocatori",partite:"Le partite",gazzetta:"La Gazzetta",
                 note:"Note legali e privacy"};
 const navA  = $$("nav.links a");
 /* avanti/indietro del browser fanno scattare sia hashchange sia popstate:
@@ -5146,6 +5613,7 @@ function apriScheda(id, animato){
   if(id==="stagione" && !fatto.stagione){ fatto.stagione = true; graficiStagione(); }
   const el = document.getElementById(id);
   if(el){ if(fatto[id]) el.classList.add("seen"); fatto[id] = true; }
+  if(id==="confronta") setTimeout(cfAggiornaIndirizzo,0);
   segnalaScorrimento();
   if(animato) window.scrollTo({top:0,behavior:liscio()});
 }
@@ -5234,7 +5702,112 @@ if(S!==PREDEFINITA){
 
 const tt=$("#toTop");
 tt.addEventListener("click",()=>window.scrollTo({top:0,behavior:liscio()}));
-addEventListener("scroll",()=>tt.classList.toggle("show", scrollY>700), {passive:true});
+/* ============================================================
+   MOVIMENTO
+   ============================================================ */
+const FERMO = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* 1 · le card entrano mentre si scorre: solo quelle ancora sotto la piega,
+   così ciò che si vede subito non lampeggia due volte */
+const RV_SEL = ".tabpane .glass.card, .tabpane .cf-group, .tabpane .cf-verdetto, .tabpane .cf-heads, .tabpane .glass.gz-card, .tabpane .ev, .tabpane .evp-box";
+const ioRv = (!FERMO && "IntersectionObserver" in window) ? new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("rv-in"); ioRv.unobserve(e.target); } });
+}, {rootMargin:"0px 0px -6% 0px", threshold:.06}) : null;
+function cercaRivelazioni(){
+  if(!ioRv) return;
+  const pane = document.getElementById(schedaAperta||""); if(!pane) return;
+  let n = 0;
+  $$(RV_SEL, pane).forEach(el=>{
+    if(el.dataset.rv || el.closest(".anim")) return;
+    el.dataset.rv = "1";
+    const r = el.getBoundingClientRect();
+    if(r.top < innerHeight*0.92) return;          /* già in vista: resta com'è */
+    el.style.setProperty("--rv-d", (n++%3)*70+"ms");
+    el.classList.add("rv"); ioRv.observe(el);
+  });
+}
+
+/* 2 · i numeri grandi contano fino al loro valore la prima volta che si vedono */
+const CONTA_SEL = ".stat .v, .cf-score .n, .ply-id .kv b";
+function conta(el){
+  if(FERMO || el.dataset.contato) return;
+  el.dataset.contato = "1";
+  const nodi = [];
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){ const t=w.currentNode; if(/^\s*[+−-]?\d{1,3}(\.\d{3})*\s*$/.test(t.nodeValue)) nodi.push(t); }
+  if(!nodi.length) return;
+  const dati = nodi.map(t=>{ const s=t.nodeValue, m=s.match(/[+−-]/); return {t, pre:m?m[0]:"", v:parseInt(s.replace(/\D/g,""),10)}; });
+  const t0 = performance.now(), D = 900;
+  const passo = now=>{
+    const k = Math.min(1,(now-t0)/D), e = 1-Math.pow(1-k,3);
+    dati.forEach(d=>{ d.t.nodeValue = d.pre + Math.round(d.v*e).toLocaleString("it-IT"); });
+    if(k<1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
+const ioConta = (!FERMO && "IntersectionObserver" in window) ? new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ conta(e.target); ioConta.unobserve(e.target); } });
+}, {threshold:.4}) : null;
+function cercaNumeri(){ if(ioConta) $$(CONTA_SEL).forEach(el=>{ if(!el.dataset.osservato){ el.dataset.osservato="1"; ioConta.observe(el); } }); }
+
+/* 3 · righe del confronto in cascata */
+function cascataConfronto(){ $$("#cfOut .cf-row").forEach((r,i)=> r.style.setProperty("--i", Math.min(i,14))); }
+
+/* tutto ciò che il sito ridisegna (filtri, confronto, finestre) passa di qui */
+let attesaMov = 0;
+const dopoCambio = ()=>{ cancelAnimationFrame(attesaMov); attesaMov = requestAnimationFrame(()=>{ cercaRivelazioni(); cercaNumeri(); cascataConfronto(); }); };
+new MutationObserver(dopoCambio).observe(document.body, {childList:true, subtree:true});
+new MutationObserver(()=>{ dopoCambio(); posaPillola(); }).observe(document.documentElement, {attributes:true, attributeFilter:["data-scheda"]});
+dopoCambio();
+
+/* 4 · la voce attiva del menu scivola invece di saltare */
+const navEl = $("nav.links");
+const pill = document.createElement("span"); pill.className = "nav-pill"; pill.setAttribute("aria-hidden","true");
+navEl.prepend(pill);
+const largo = matchMedia("(min-width:901px)");
+function posaPillola(){
+  const a = $("nav.links a.on");
+  const ok = largo.matches && a;
+  navEl.classList.toggle("has-pill", !!ok);
+  if(!ok) return;
+  pill.style.width = a.offsetWidth+"px";
+  pill.style.transform = "translateX("+a.offsetLeft+"px)";
+}
+posaPillola();
+(largo.addEventListener ? largo.addEventListener("change", posaPillola) : largo.addListener(posaPillola));
+addEventListener("resize", ()=> requestAnimationFrame(posaPillola), {passive:true});
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(posaPillola);
+
+/* 5 · luce che segue il puntatore sulle card cliccabili */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  document.addEventListener("pointermove", e=>{
+    const c = e.target.closest && e.target.closest(".glass.link"); if(!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", (e.clientX-r.left)+"px"); c.style.setProperty("--my", (e.clientY-r.top)+"px");
+  }, {passive:true});
+}
+
+/* 6 · calendario: le partite oltre le prime quattro si aprono a comando */
+document.addEventListener("click", e=>{
+  const b = e.target.closest(".cal-piu"); if(!b) return;
+  const box = document.getElementById(b.getAttribute("aria-controls")); if(!box) return;
+  const ap = b.getAttribute("aria-expanded")!=="true";
+  calAperto = ap;
+  b.setAttribute("aria-expanded", ap);
+  box.classList.toggle("open", ap);
+  box.inert = !ap;
+  b.querySelector(".tx").textContent = ap ? "Mostra meno" : b.dataset.chiuso;
+});
+
+/* 7 · il pulsante "torna su" compare oltre la prima schermata, senza ascoltare lo scorrimento */
+(function(){
+  const sentinella = document.createElement("div");
+  sentinella.style.cssText = "position:absolute;top:700px;left:0;width:1px;height:1px;pointer-events:none";
+  sentinella.setAttribute("aria-hidden","true");
+  document.body.prepend(sentinella);
+  if("IntersectionObserver" in window)
+    new IntersectionObserver(([e])=> tt.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top<0)).observe(sentinella);
+})();
 })();
 </script>
 
