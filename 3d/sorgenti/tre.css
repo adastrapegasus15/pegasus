@@ -76,3 +76,10 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
   .scorri i{height:30px}
 }
 @media print{#cielo,.cap,.scorri,.stella-tip{display:none!important}html.tre[data-scheda="stagione"] #traccia{height:auto}}
+
+/* Cambio scheda senza "bagliore in ritardo": se un contenitore sta sfumando (opacity < 1),
+   il browser non può sfocare lo sfondo dietro le card in vetro finché l'animazione non finisce,
+   e il colore arriva dopo. La scheda quindi scivola soltanto; le card sfumano da sole. */
+@keyframes paneMove{from{transform:translateY(18px)}to{transform:none}}
+.tabpane:not([hidden]){animation-name:paneMove}
+#mesh{transition:opacity .6s var(--ease)}

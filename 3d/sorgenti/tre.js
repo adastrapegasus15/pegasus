@@ -148,13 +148,17 @@ function avvia(THREE){
   gP.setAttribute("aC", new THREE.BufferAttribute(pC,3));
   gP.setAttribute("aR", new THREE.BufferAttribute(aR,4));
   gP.setAttribute("aL", new THREE.BufferAttribute(aL,2));
+  /* spostamento di ogni particella dovuto al vento, calcolato a ogni frame (x, y in altezze di schermo; z = agitazione) */
+  const aOff = new Float32Array(N*3);
+  const offAttr = new THREE.BufferAttribute(aOff,3); offAttr.setUsage(THREE.DynamicDrawUsage);
+  gP.setAttribute("aOff", offAttr);
   gP.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 10);
 
   const U = {
     uTime:{value:0}, uP:{value:0}, uIn:{value:0}, uPR:{value:1}, uSize:{value:2.5},
     uMouse:{value:new THREE.Vector2(9,9)}, uMS:{value:0}, uAspect:{value:1}, uRad:{value:0.24},
     uLight:{value:0}, uFade:{value:1}, uScale:{value:1},
-    uWind:{value:null}, uTanH:{value:Math.tan(THREE.MathUtils.degToRad(35/2))}
+    uTanH:{value:Math.tan(THREE.MathUtils.degToRad(35/2))}
   };
 
   const COLORI = /* glsl */`
@@ -171,8 +175,8 @@ function avvia(THREE){
     uniforms:U, transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending,
     vertexShader:/* glsl */`
       uniform float uTime,uP,uIn,uPR,uSize,uLight,uScale,uTanH;
-      uniform sampler2D uWind;
-      attribute vec3 aB; attribute vec3 aC; attribute vec4 aR; attribute vec2 aL;
+
+      attribute vec3 aB; attribute vec3 aC; attribute vec4 aR; attribute vec2 aL; attribute vec3 aOff;
       varying vec3 vCol; varying float vA;
       ${COLORI}
       float io(float x){ return x<.5 ? 4.*x*x*x : 1.-pow(-2.*x+2.,3.)/2.; }
@@ -193,16 +197,10 @@ function avvia(THREE){
 
         vec4 mv = modelViewMatrix*vec4(p,1.);
         vec4 cl = projectionMatrix*mv;
-        /* corrente d'aria: il cursore lascia una scia di vento nella direzione in cui si muove;
-           le particelle la seguono, ognuna con peso diverso, e tornano a posto quando si calma */
-        vec2 uv = cl.xy/cl.w*.5 + .5;
-        vec2 w = (texture2D(uWind, uv).xy*255. - 128.)/127. * .08;
-        float wm = length(w);
-        float forza = .45 + 1.1*aR.w;
-        vec2 laterale = vec2(-w.y, w.x) * (aR.z-.5) * .8;
-        mv.xy += (w*forza + laterale) * (-mv.z) * 2. * uTanH;
-        mv.z  += wm * (aR.y-.5) * 9.;
-        float f = clamp(wm/.05, 0., 1.);
+        /* spostamento dal vento: calcolato particella per particella sulla CPU */
+        mv.xy += aOff.xy * (-mv.z) * 2. * uTanH;
+        mv.z  += aOff.z * (aR.y-.5) * 2.;
+        float f = clamp(aOff.z*1.6, 0., 1.);
         gl_Position = projectionMatrix*mv;
 
         float sz = uSize * (.55 + aR.w*.9) * mix(1., .85, k1) * mix(1., 1.25, k2) * (1. + f*.35);
@@ -367,17 +365,12 @@ function avvia(THREE){
      e le particelle, che ne leggono il valore, rientrano con dolcezza. */
   const GW = 96, GH = 56;
   const campo = new Float32Array(GW*GH*2);
-  const ventoDati = new Uint8Array(GW*GH*4).fill(128);
-  const vento = new THREE.DataTexture(ventoDati, GW, GH, THREE.RGBAFormat, THREE.UnsignedByteType);
-  vento.magFilter = vento.minFilter = THREE.LinearFilter;
-  vento.needsUpdate = true;
-  U.uWind.value = vento;
   let ventoVivo = false, mPrec = null;
   const MAXW = 0.075;
   function soffia(dt){
     let vivo = false;
     if(ventoVivo){
-      const dec = Math.exp(-dt*1.9);
+      const dec = Math.exp(-dt*5);
       for(let i=0;i<campo.length;i++){
         let v = campo[i]*dec; if(Math.abs(v) < 2e-4) v = 0; else vivo = true;
         campo[i] = v;
@@ -416,14 +409,68 @@ function avvia(THREE){
       }
     }
     mPrec = px >= 0 ? [px, py] : null;
-    if(vivo || ventoVivo){
-      for(let i=0, j=0; i<campo.length; i+=2, j+=4){
-        ventoDati[j]   = Math.max(0, Math.min(255, Math.round(128 + campo[i]/MAXW*127)));
-        ventoDati[j+1] = Math.max(0, Math.min(255, Math.round(128 + campo[i+1]/MAXW*127)));
-      }
-      vento.needsUpdate = true;
-    }
     ventoVivo = vivo;
+  }
+
+  /* ---------- particelle spazzate ----------
+     Ogni particella ha uno spostamento e una velocità propri. Il vento le spinge (ognuna con
+     forza e direzione un po' diverse, così la figura si spezza), l'attrito le rallenta e,
+     dopo una breve quiete, rientrano morbide al loro posto. Ripassare col mouse le rilancia. */
+  const vel = new Float32Array(N*2), quiete = new Float32Array(N).fill(9);
+  const M4 = new THREE.Matrix4();
+  const io = x=> x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
+  let mosse = false;
+  function spazza(dt, uP, uIn){
+    if(!ventoVivo && !mosse) return;
+    M4.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(cosmo.matrixWorld);
+    const e = M4.elements;
+    const attrito = Math.exp(-dt*2.4);
+    let ancora = false;
+    for(let i=0;i<N;i++){
+      const i2 = i*2, i3 = i*3, i4 = i*4;
+      let ox = aOff[i3], oy = aOff[i3+1], vx = vel[i2], vy = vel[i2+1];
+      if(ventoVivo){
+        /* dove si trova la particella sullo schermo, come nello shader (senza i piccoli ondeggiamenti) */
+        const r = aR[i4];
+        const k1 = io(clamp01((uP - r*.38)/.62)), k2 = io(clamp01((uP-1-r*.38)/.62)), kin = io(clamp01((uIn - aR[i4+1]*.45)/.55));
+        let x = pA[i3]+(pB[i3]-pA[i3])*k1, y = pA[i3+1]+(pB[i3+1]-pA[i3+1])*k1, z = pA[i3+2]+(pB[i3+2]-pA[i3+2])*k1;
+        x += (pC[i3]-x)*k2; y += (pC[i3+1]-y)*k2; z += (pC[i3+2]-z)*k2;
+        x = pC[i3]+(x-pC[i3])*kin; y = pC[i3+1]+(y-pC[i3+1])*kin; z = pC[i3+2]+(z-pC[i3+2])*kin;
+        const cw = e[3]*x+e[7]*y+e[11]*z+e[15];
+        if(cw > 0.01){
+          const sx = ((e[0]*x+e[4]*y+e[8]*z+e[12])/cw*.5+.5) + ox*H/W, sy = ((e[1]*x+e[5]*y+e[9]*z+e[13])/cw*.5+.5) + oy;
+          const gx = sx*GW|0, gy = sy*GH|0;
+          if(gx>=0 && gx<GW && gy>=0 && gy<GH){
+            const o = (gy*GW+gx)*2, wx = campo[o], wy = campo[o+1];
+            const wm = Math.abs(wx)+Math.abs(wy);
+            if(wm > 0.003){
+              /* raffica: ogni particella devia di qualche grado e ha una sua massa */
+              const forza = (.35 + 1.3*aR[i4+3]) * 55 * dt, dev = (aR[i4+2]-.5)*0.9;
+              const c = Math.cos(dev), sn = Math.sin(dev);
+              vx += (wx*c - wy*sn)*forza; vy += (wx*sn + wy*c)*forza;
+              quiete[i] = 0;
+            }
+          }
+        }
+      }
+      if(ox===0 && oy===0 && vx===0 && vy===0){ continue; }
+      vx *= attrito; vy *= attrito;
+      ox += vx*dt; oy += vy*dt;
+      quiete[i] += dt;
+      /* ritorno: comincia dopo poco meno di un secondo di quiete, poi accelera dolcemente */
+      const attesa = 0.65 + aR[i4+1]*0.5;
+      if(quiete[i] > attesa){
+        const kr = 1-Math.exp(-dt*2.6*Math.min(1, (quiete[i]-attesa)/0.5));
+        ox -= ox*kr; oy -= oy*kr; vx *= 1-kr; vy *= 1-kr;
+      }
+      const lim = 0.9; if(ox>lim) ox=lim; else if(ox<-lim) ox=-lim; if(oy>lim) oy=lim; else if(oy<-lim) oy=-lim;
+      if(Math.abs(ox)+Math.abs(oy) < 2e-4 && Math.abs(vx)+Math.abs(vy) < 2e-4){ ox=oy=vx=vy=0; }
+      else ancora = true;
+      aOff[i3] = ox; aOff[i3+1] = oy; aOff[i3+2] = Math.min(1, Math.hypot(vx,vy)*2.2);
+      vel[i2] = vx; vel[i2+1] = vy;
+    }
+    mosse = ancora;
+    offAttr.needsUpdate = true;
   }
 
   /* ---------- scorrimento ---------- */
@@ -550,6 +597,8 @@ function avvia(THREE){
 
     /* stella sotto il cursore */
     cosmo.updateMatrixWorld();
+    camera.updateMatrixWorld();
+    spazza(dt, st.p, U.uIn.value);
     const h = trovaStella();
     if(h !== hover){ hover = h; if(h>=0) US.uHover.value = h; }
     st.hk += ((hover>=0?1:0)-st.hk)*k; US.uHk.value = st.hk;
