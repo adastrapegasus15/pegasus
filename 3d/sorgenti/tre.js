@@ -6,7 +6,7 @@
    ============================================================ */
 /* three.js sta accanto alla pagina (solo le parti usate, 540 KB, 135 KB compressi);
    se non si carica si prova la stessa versione dal CDN */
-const THREE_LOCALE = "./three.min.js";
+const THREE_LOCALE = "./3d/three.min.js";
 const THREE_CDN = "https://cdn.jsdelivr.net/npm/three@0.187.0/+esm";
 const R = document.documentElement;
 

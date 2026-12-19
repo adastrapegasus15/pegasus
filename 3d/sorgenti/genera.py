@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""Genera 3d/index.html partendo dall'index.html principale.
+"""Genera index.html (il sito pubblicato, versione 3D) da 3d/sorgenti/base.html.
 
-Il sito 3D usa gli stessi dati e lo stesso codice del sito normale: quando
-l'index principale viene aggiornato (nuove partite, nuova Gazzetta), basta
-rilanciare questo script dalla radice del repository:
+base.html è il sito "classico" con tutti i dati: CSV delle partite, rosa,
+calendario, bacheca, articoli della Gazzetta. Per una nuova partita si
+aggiorna base.html e poi si rilancia, dalla radice del repository:
 
     python3 3d/sorgenti/genera.py
 
-Aggiunge la scena 3D (tre.css, tre.js), i dati del logo in particelle
-(logo-particelle.b64) e corregge i percorsi di immagini e foto, che dalla
-cartella 3d/ stanno un livello più su.
+Lo script aggiunge la scena 3D (tre.css, tre.js), gli ologrammi (olo.js e le
+foto scontornate in 3d/ologrammi) e i dati del logo in particelle.
 """
 import pathlib, re, sys
 
 QUI = pathlib.Path(__file__).resolve().parent
 RADICE = QUI.parent.parent
-src = (RADICE / "index.html").read_text(encoding="utf-8")
+src = (QUI / "base.html").read_text(encoding="utf-8")
 css = (QUI / "tre.css").read_text(encoding="utf-8")
 js = (QUI / "tre.js").read_text(encoding="utf-8")
 js += (QUI / "olo.js").read_text(encoding="utf-8")
@@ -29,12 +28,8 @@ def sostituisci(testo, vecchio, nuovo, conta=1):
 
 out = src
 
-# 1 · percorsi: le immagini stanno nella radice del sito
-for cartella in ("img/", "foto/", "Giocatori WEBP/", "Giocatori PNG/"):
-    out = re.sub(r'(["\'`(])' + re.escape(cartella), lambda m: m.group(1) + "../" + cartella, out)
-
+# 1 · la pagina sta nella radice del sito: immagini e foto restano dove sono
 # 2 · head: titolo, rilevamento WebGL prima del primo disegno, stile 3D
-out = sostituisci(out, "<title>Ad Astra Pegasus</title>", "<title>Ad Astra Pegasus · 3D</title>")
 rileva = """<script>
 /* versione 3D: si accende solo con WebGL e senza richiesta di movimento ridotto */
 (function(){try{
@@ -45,7 +40,7 @@ rileva = """<script>
   document.documentElement.classList.add("tre");
 }catch(e){}})();
 </script>
-<link rel="modulepreload" href="three.min.js">
+<link rel="modulepreload" href="3d/three.min.js">
 """
 out = sostituisci(out, "<style>\n", rileva + "<style>\n")
 out = sostituisci(out, "</style>\n</head>", css + "</style>\n</head>")
@@ -136,5 +131,5 @@ out = sostituisci(out, "</body>\n</html>",
     '<script type="application/json" id="ologrammiDati">' + json.dumps(ritagli) + "</script>\n"
     '<script type="module">\n' + js + "</script>\n</body>\n</html>")
 
-(RADICE / "3d" / "index.html").write_text(out, encoding="utf-8")
-print("3d/index.html:", len(out.encode("utf-8")) // 1024, "KB")
+(RADICE / "index.html").write_text(out, encoding="utf-8")
+print("index.html:", len(out.encode("utf-8")) // 1024, "KB")
