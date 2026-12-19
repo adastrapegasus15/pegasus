@@ -1,0 +1,136 @@
+
+/* ============================================================
+   VERSIONE 3D — racconto a scorrimento sopra una scena WebGL
+   Tutto vale solo con html.tre e nella pagina Stagione: nelle altre schede,
+   senza WebGL o con movimento ridotto il sito resta quello di sempre.
+   ============================================================ */
+#cielo,.cap,.scorri,.stella-tip{display:none}
+html.tre[data-scheda="stagione"] #cielo{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
+  opacity:0;transition:opacity 1.2s var(--ease-out)}
+html.tre.tre-pronto[data-scheda="stagione"] #cielo{opacity:1}
+html.tre[data-scheda="stagione"] #mesh{opacity:.62}
+:root[data-theme="light"][data-scheda="stagione"].tre #mesh{opacity:.8}
+
+/* la traccia è lunga quattro schermate e mezza: la prima resta ferma mentre si scorre */
+html.tre[data-scheda="stagione"] #traccia{position:relative;height:450vh;height:450svh}
+html.tre[data-scheda="stagione"] .hero{
+  position:sticky;top:0;width:auto;height:100vh;height:100svh;margin:0;padding:0;
+  clip:auto;overflow:hidden;white-space:normal;display:flex;align-items:center}
+html.tre[data-scheda="stagione"] .hero>.wrap{width:100%}
+html.tre[data-scheda="stagione"] .hero-card{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  text-align:left;max-width:540px;padding:0;margin:0;will-change:opacity,transform}
+html.tre[data-scheda="stagione"] .hero-lock{justify-content:flex-start}
+html.tre[data-scheda="stagione"] .peg-hero{display:none}
+html.tre[data-scheda="stagione"] .wordmark .w1{font-size:clamp(48px,7.2vw,104px);letter-spacing:.03em}
+html.tre[data-scheda="stagione"] .wordmark .w2{font-size:clamp(14px,1.7vw,22px)}
+html.tre[data-scheda="stagione"] .hero-sub{margin:26px 0 0;max-width:44ch;font-size:16px}
+html.tre[data-scheda="stagione"] .badges{justify-content:flex-start}
+
+/* capitoli del racconto */
+html.tre[data-scheda="stagione"] .cap{display:block;position:absolute;z-index:3;top:50%;margin-top:-120px;
+  left:max(22px, calc((100vw - var(--maxw)) / 2 + 22px));width:min(420px, calc(100vw - 44px));
+  padding:26px 28px;border-radius:var(--r-lg);opacity:0;visibility:hidden;will-change:opacity,transform}
+.cap .eyebrow{color:var(--red-t)}
+.cap-t{margin:0;font-family:var(--font-display);font-stretch:88%;word-spacing:.06em;font-weight:700;
+  font-size:clamp(28px,3.3vw,40px);line-height:1.04;letter-spacing:.005em;color:var(--ink-strong)}
+.cap p{margin:14px 0 0;color:var(--ink-2);font-size:15px}
+.cap .nota{display:block;margin-top:14px;font-size:12px;color:var(--ink-4);letter-spacing:.02em}
+.cap .nota::before{content:"";display:inline-block;width:18px;height:1px;background:var(--hair);vertical-align:middle;margin-right:8px}
+
+/* invito a scorrere */
+html.tre[data-scheda="stagione"] .scorri{display:flex;position:absolute;left:50%;bottom:clamp(22px,5vh,44px);transform:translateX(-50%);
+  flex-direction:column;align-items:center;gap:10px;font-size:10.5px;font-weight:700;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--ink-3);text-indent:.32em;pointer-events:none}
+.scorri i{display:block;width:1px;height:42px;background:linear-gradient(var(--ink-3),transparent);
+  transform-origin:top;animation:scorriLinea 2.4s var(--ease) infinite}
+@keyframes scorriLinea{0%{transform:scaleY(0);opacity:1}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+/* etichetta della stella sotto il cursore */
+html.tre[data-scheda="stagione"] .stella-tip{display:block;position:fixed;left:0;top:0;z-index:70;pointer-events:none;opacity:0;
+  transition:opacity .25s var(--ease)}
+html.tre[data-scheda="stagione"] .stella-tip.on{opacity:1}
+.stella-tip>div{position:absolute;left:18px;top:-14px;white-space:nowrap;padding:8px 12px;border-radius:var(--r-sm);
+  background:var(--panel-bg);border:1px solid var(--stroke);box-shadow:var(--sh);
+  transform:translateY(4px);transition:transform .3s var(--ease-out)}
+.stella-tip.on>div{transform:none}
+.stella-tip b{display:block;font-family:var(--font-display);font-stretch:88%;font-size:15px;font-weight:700;color:var(--ink-strong);letter-spacing:.02em}
+.stella-tip span{display:block;margin-top:2px;font-size:11.5px;color:var(--ink-3)}
+
+/* i contenuti scorrono sopra la scena */
+html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z-index:2}
+
+/* schermi stretti o verticali: logo e costellazione in alto, testo in basso */
+@media (max-aspect-ratio:9/10){
+  html.tre[data-scheda="stagione"] .hero{align-items:flex-end}
+  html.tre[data-scheda="stagione"] .hero>.wrap{padding-bottom:calc(clamp(86px,13vh,130px) + env(safe-area-inset-bottom,0px))}
+  html.tre[data-scheda="stagione"] .hero-card{max-width:none;text-align:center;margin:0 auto}
+  html.tre[data-scheda="stagione"] .hero-lock,html.tre[data-scheda="stagione"] .badges{justify-content:center}
+  html.tre[data-scheda="stagione"] .wordmark{text-align:center}
+  html.tre[data-scheda="stagione"] .hero-sub{margin:18px auto 0;font-size:14.5px}
+  html.tre[data-scheda="stagione"] .wordmark .w1{font-size:clamp(40px,11vw,64px)}
+  html.tre[data-scheda="stagione"] .cap{top:auto;margin-top:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:16px;width:auto;right:16px;padding:20px 20px}
+  .cap p{font-size:14px}
+  /* sul telefono basta la linea: la scritta finirebbe sopra i badge */
+  html.tre[data-scheda="stagione"] .scorri{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .scorri span{display:none}
+  .scorri i{height:30px}
+}
+@media print{#cielo,.cap,.scorri,.stella-tip{display:none!important}html.tre[data-scheda="stagione"] #traccia{height:auto}}
+
+/* Cambio scheda senza "bagliore in ritardo": se un contenitore sta sfumando (opacity < 1),
+   il browser non può sfocare lo sfondo dietro le card in vetro finché l'animazione non finisce,
+   e il colore arriva dopo. La scheda quindi scivola soltanto; le card sfumano da sole. */
+@keyframes paneMove{from{transform:translateY(18px)}to{transform:none}}
+.tabpane:not([hidden]){animation-name:paneMove}
+#mesh{transition:opacity .6s var(--ease)}
+
+/* ============================================================
+   OLOGRAMMI — scheda giocatore e confronto
+   Il palco resta scuro anche col tema giorno: è uno schermo, la luce si vede solo al buio.
+   ============================================================ */
+.olo{position:relative;overflow:hidden;border-radius:var(--r-md);isolation:isolate;
+  background:
+    radial-gradient(90% 55% at 50% 92%, rgba(90,150,255,.20), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg,#04060c,#0a0f1c 70%,#0c1324);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07), 0 14px 40px rgba(0,0,0,.42)}
+.olo-tela{position:absolute;inset:0;width:100%;height:100%;display:block}
+.olo-num{position:absolute;left:12px;top:10px;z-index:1;font-family:var(--font-display);font-stretch:88%;
+  font-weight:700;font-size:13px;letter-spacing:.14em;color:rgba(170,205,255,.75)}
+.ply-hero.con-olo{align-items:stretch}
+.ply-hero.con-olo .olo-scheda{width:220px;height:286px;flex:0 0 220px}
+.ply-hero.con-olo .ply-id{align-self:center}
+@media(max-width:560px){
+  .ply-hero.con-olo .olo-scheda{width:100%;flex:1 1 100%;height:300px}
+}
+
+.cf-olo{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--s3);align-items:center;margin-bottom:var(--s5)}
+.olo-slot{position:relative;min-width:0}
+.olo-slot .olo{height:clamp(300px,34vw,400px)}
+.olo-slot.a .olo{box-shadow:inset 0 3px 0 var(--red),inset 0 0 0 1px rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.42)}
+.olo-slot.b .olo{box-shadow:inset 0 3px 0 var(--blue),inset 0 0 0 1px rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.42)}
+.olo-freccia{position:absolute;top:calc(50% - 22px);z-index:2;width:44px;height:44px;border-radius:99px;
+  display:grid;place-items:center;color:#fff;cursor:pointer;
+  background:rgba(12,16,28,.55);border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:background .25s var(--ease),border-color .25s var(--ease),transform .18s var(--ease)}
+.olo-freccia:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32)}
+.olo-freccia:active{transform:scale(.92)}
+.olo-freccia:focus-visible{outline:2px solid var(--red-l);outline-offset:2px}
+.olo-freccia svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.olo-freccia.prec{left:10px} .olo-freccia.succ{right:10px}
+.olo-nome{margin-top:12px;text-align:center;min-height:44px}
+.olo-nome b{display:block;font-family:var(--font-display);font-stretch:88%;font-size:20px;font-weight:700;letter-spacing:.02em;color:var(--ink-strong)}
+.olo-nome span{display:block;margin-top:3px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.olo-slot.a .olo-nome span{color:var(--red-l)} .olo-slot.b .olo-nome span{color:var(--blue-l)}
+.olo-nome.in{animation:riseIn .55s var(--ease-out) both}
+.olo-vs{font-family:var(--font-display);font-stretch:88%;font-weight:700;font-size:15px;letter-spacing:.24em;color:var(--ink-4);text-indent:.24em}
+@media(max-width:700px){
+  .cf-olo{grid-template-columns:1fr 1fr;gap:10px}
+  .olo-vs{display:none}
+  .olo-slot .olo{height:250px}
+  .olo-freccia{width:36px;height:36px;top:auto;bottom:8px}
+  .olo-freccia.prec{left:6px} .olo-freccia.succ{right:6px}
+  .olo-nome b{font-size:16px}
+  .olo-nome span{font-size:10px;letter-spacing:.12em}
+}
