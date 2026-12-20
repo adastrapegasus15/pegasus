@@ -134,3 +134,12 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
   .olo-nome b{font-size:16px}
   .olo-nome span{font-size:10px;letter-spacing:.12em}
 }
+
+/* telefono: meno lavoro alla GPU mentre si scorre */
+@media (max-width:820px), (pointer:coarse){
+  /* le macchie di colore sono coperte dalla scena: ferme non si nota, e il vetro non le risfoca a ogni frame */
+  html.tre[data-scheda="stagione"] #mesh .blob{animation-play-state:paused}
+  /* sfocatura del vetro più leggera: il costo cresce col raggio, la differenza a occhio è minima */
+  html.tre{--blur:blur(12px);--sat:saturate(140%)}
+  html.tre[data-scheda="stagione"] .cap{-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
+}

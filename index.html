@@ -1124,6 +1124,15 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
   .olo-nome b{font-size:16px}
   .olo-nome span{font-size:10px;letter-spacing:.12em}
 }
+
+/* telefono: meno lavoro alla GPU mentre si scorre */
+@media (max-width:820px), (pointer:coarse){
+  /* le macchie di colore sono coperte dalla scena: ferme non si nota, e il vetro non le risfoca a ogni frame */
+  html.tre[data-scheda="stagione"] #mesh .blob{animation-play-state:paused}
+  /* sfocatura del vetro più leggera: il costo cresce col raggio, la differenza a occhio è minima */
+  html.tre{--blur:blur(12px);--sat:saturate(140%)}
+  html.tre[data-scheda="stagione"] .cap{-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
+}
 </style>
 </head>
 <body>
@@ -6130,7 +6139,8 @@ function avvia(THREE){
   const scorri = document.querySelector(".scorri");
 
   const piccolo = Math.min(innerWidth, innerHeight) < 700 || (navigator.hardwareConcurrency||8) <= 4;
-  let dprMax = piccolo ? 1.5 : 2;
+  let dprMax = piccolo ? 1.25 : 2;
+  const touch = matchMedia("(pointer:coarse)").matches;
 
   const renderer = new THREE.WebGLRenderer({canvas, antialias:false, alpha:true, powerPreference:"high-performance"});
   renderer.setClearColor(0x000000, 0);
@@ -6428,7 +6438,12 @@ function avvia(THREE){
 
   /* ---------- misure ---------- */
   let W=1, H=1, visH=1, visW=1, scala=1;
+  let tracciaTop = 0;
+  function misuraTraccia(){ tracciaTop = traccia.getBoundingClientRect().top + scrollY; }
   function misura(){
+    /* su telefono la barra del browser che entra ed esce cambia l'altezza a ogni scorrimento:
+       ridimensionare il canvas lì costa un frame pieno, quindi si ignora (il canvas si allunga di poco) */
+    if(touch && innerWidth === W && Math.abs(innerHeight-H) < 160){ misuraTraccia(); return; }
     W = innerWidth; H = innerHeight;
     renderer.setSize(W, H, false);
     camera.aspect = W/H; camera.updateProjectionMatrix();
@@ -6437,6 +6452,7 @@ function avvia(THREE){
     scala = Math.min(visH*0.66, visW*(camera.aspect<1 ? 0.76 : 0.5));
     U.uAspect.value = camera.aspect;
     U.uPR.value = renderer.getPixelRatio();
+    misuraTraccia();
   }
   misura();
   addEventListener("resize", misura, {passive:true});
@@ -6572,8 +6588,8 @@ function avvia(THREE){
   const tra = (x,a,b)=> clamp01((x-a)/(b-a));
   const morb = x=> x*x*(3-2*x);
   function progresso(){
-    const r = traccia.getBoundingClientRect();
-    return Math.max(0, -r.top)/H;
+    /* niente getBoundingClientRect a ogni frame: forzerebbe il ricalcolo del layout */
+    return Math.max(0, scrollY - tracciaTop)/H;
   }
 
   /* ---------- stato animato ---------- */
@@ -6605,7 +6621,9 @@ function avvia(THREE){
   }
 
   /* ---------- ciclo ---------- */
-  let t0 = performance.now(), ultimo = t0, attivo = true, raf = 0, frame = 0;
+  let t0 = performance.now(), ultimo = t0, attivo = true, raf = 0, frame = 0, congelato = false;
+  const stili = new WeakMap();
+  const metti = (el, k, v)=>{ let c = stili.get(el); if(!c){ c = {}; stili.set(el, c); } if(c[k] !== v){ c[k] = v; el.style[k] = v; } };
   const tempi = []; let verificato = false;
   const avvioIn = t0;
 
@@ -6618,16 +6636,25 @@ function avvia(THREE){
     const s = progresso();
     frame++;
 
-    /* nei contenuti la scena è solo fondale: mezzo frame rate basta e lascia respirare le card in vetro */
-    if(s > 3.55 && frame % 2) return;
+    /* nei contenuti la scena è solo fondale: mezzo frame rate basta e lascia respirare le card in vetro.
+       Su telefono, una volta assestata, si ferma del tutto: il vetro delle card non deve
+       ricalcolare la sfocatura di un fondale che cambia a ogni frame mentre si scorre. */
+    if(s > 3.55){
+      if(congelato && (piccolo || touch) && now-ultimoMov > 300) return;
+      if(frame % 2) return;
+    } else congelato = false;
 
     /* verifica delle prestazioni nei primi secondi: se arranca si abbassa la risoluzione */
-    if(!verificato && now-avvioIn > 1200){
+    /* controllo continuo: se per un paio di secondi arranca, scende di un gradino (mai sotto 1, per non sgranare il logo) */
+    if(now-avvioIn > 1200 && s < 3.55){
       tempi.push(dt);
       if(tempi.length >= 90){
-        verificato = true;
-        const media = tempi.reduce((a,b)=>a+b,0)/tempi.length;
-        if(media > 0.024 && renderer.getPixelRatio() > 1){ renderer.setPixelRatio(1); U.uPR.value = 1; misura(); }
+        const media = tempi.reduce((a,b)=>a+b,0)/tempi.length; tempi.length = 0;
+        const pr = renderer.getPixelRatio();
+        if(media > 0.022 && pr > 1.01){
+          const nuovo = Math.max(1, Math.round((pr-0.25)*100)/100);
+          renderer.setPixelRatio(nuovo); U.uPR.value = nuovo; W = 0; misura();
+        }
       }
     }
 
@@ -6701,25 +6728,26 @@ function avvia(THREE){
     /* testi del racconto */
     const fuori = x=> 1-x;
     const oHero = fuori(tra(s, .1, .45));
-    heroCard.style.opacity = oHero.toFixed(3);
-    heroCard.style.transform = `translate3d(0,${(-60*(1-oHero)).toFixed(1)}px,0)`;
-    heroCard.style.visibility = oHero < .01 ? "hidden" : "";
+    metti(heroCard, "opacity", oHero.toFixed(3));
+    metti(heroCard, "transform", `translate3d(0,${(-60*(1-oHero)).toFixed(1)}px,0)`);
+    metti(heroCard, "visibility", oHero < .01 ? "hidden" : "");
     const o1 = tra(s, 1.0, 1.2)*fuori(tra(s, 1.6, 1.8));
     const o2 = tra(s, 2.15, 2.35)*fuori(tra(s, 2.85, 3.05));
     [[cap1,o1,s<1.4],[cap2,o2,s<2.6]].forEach(([el,o,primo])=>{
-      el.style.opacity = o.toFixed(3);
-      el.style.transform = `translate3d(0,${((primo?1:-1)*(1-o)*36).toFixed(1)}px,0)`;
-      el.style.visibility = o < .01 ? "hidden" : "visible";
+      metti(el, "opacity", o.toFixed(3));
+      metti(el, "transform", `translate3d(0,${((primo?1:-1)*(1-o)*36).toFixed(1)}px,0)`);
+      metti(el, "visibility", o < .01 ? "hidden" : "visible");
     });
-    scorri.style.opacity = (1-tra(s, .02, .14)).toFixed(3);
+    metti(scorri, "opacity", (1-tra(s, .02, .14)).toFixed(3));
 
     renderer.render(scene, camera);
+    if(s > 3.55 && !ventoVivo && !mosse && hover < 0 && Math.abs(st.p-pTgt) < .003 && st.lines < .003 && Math.abs(st.yaw-yawTgt) < .003) congelato = true;
     if(frame === 2) R.classList.add("tre-pronto");
   }
 
   function riprendi(){
     if(attivo || document.hidden || !suStagione()) return;
-    attivo = true; ultimo = performance.now(); mPrec = null; raf = requestAnimationFrame(ciclo);
+    attivo = true; ultimo = performance.now(); mPrec = null; congelato = false; misuraTraccia(); raf = requestAnimationFrame(ciclo);
   }
   new MutationObserver(riprendi).observe(R, {attributes:true, attributeFilter:["data-scheda"]});
   function ferma(){ attivo = false; cancelAnimationFrame(raf); }
@@ -6935,7 +6963,7 @@ function avvia(THREE){
       avviaCiclo();
     }
     misura(){
-      const dpr = Math.min(devicePixelRatio||1, 2);
+      const dpr = Math.min(devicePixelRatio||1, matchMedia("(pointer:coarse)").matches ? 1.5 : 2);
       const w = Math.max(1, Math.round(this.box.clientWidth*dpr)), h = Math.max(1, Math.round(this.box.clientHeight*dpr));
       if(this.canvas.width !== w || this.canvas.height !== h){ this.canvas.width = w; this.canvas.height = h; }
       this.dpr = dpr;

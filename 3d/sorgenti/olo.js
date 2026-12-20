@@ -204,7 +204,7 @@
       avviaCiclo();
     }
     misura(){
-      const dpr = Math.min(devicePixelRatio||1, 2);
+      const dpr = Math.min(devicePixelRatio||1, matchMedia("(pointer:coarse)").matches ? 1.5 : 2);
       const w = Math.max(1, Math.round(this.box.clientWidth*dpr)), h = Math.max(1, Math.round(this.box.clientHeight*dpr));
       if(this.canvas.width !== w || this.canvas.height !== h){ this.canvas.width = w; this.canvas.height = h; }
       this.dpr = dpr;
