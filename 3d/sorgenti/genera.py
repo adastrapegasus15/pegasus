@@ -45,9 +45,9 @@ rileva = """<script>
 out = sostituisci(out, "<style>\n", rileva + "<style>\n")
 out = sostituisci(out, "</style>\n</head>", css + "</style>\n</head>")
 
-# 3 · tela WebGL sotto i contenuti
-out = sostituisci(out, '<div id="progresso" aria-hidden="true"></div>',
-    '<div id="progresso" aria-hidden="true"></div>\n<canvas id="cielo" aria-hidden="true"></canvas>\n'
+# 3 · tela WebGL sopra il fondale colorato, sotto i contenuti
+out = sostituisci(out, '<div id="grain" aria-hidden="true"></div>',
+    '<div id="grain" aria-hidden="true"></div>\n<canvas id="cielo" aria-hidden="true"></canvas>\n'
     '<div class="stella-tip" id="stellaTip" aria-hidden="true"><div><b></b><span></span></div></div>')
 
 # 4 · la hero diventa il palco fisso di una traccia lunga, con i capitoli del racconto
@@ -55,18 +55,20 @@ out = sostituisci(out, '<section class="hero" aria-labelledby="hero-h">',
     '<div id="traccia">\n<section class="hero" aria-labelledby="hero-h">')
 capitoli = """
   <div class="glass cap" id="cap1">
-    <h2 class="cap-t">Il nome viene dal cielo</h2>
+    <span class="eyebrow">Ad astra · verso le stelle</span>
+    <h2 class="cap-t">Il nome viene dal cielo.</h2>
     <p>Pegaso è una delle costellazioni più grandi del cielo boreale. Quattro stelle formano il Grande Quadrato,
        facile da trovare a occhio nudo nelle sere d'autunno: Markab, Scheat, Algenib e Alpheratz, che Pegaso divide con Andromeda.</p>
     <span class="nota cap-tocca">Passa il cursore su una stella per leggerne il nome</span>
   </div>
   <div class="glass cap" id="cap2">
-    <h2 class="cap-t">Vicine solo in apparenza</h2>
+    <span class="eyebrow">Profondità</span>
+    <h2 class="cap-t">Vicine solo in apparenza.</h2>
     <p>Vista di lato, la figura del cavallo si scompone. Biham dista circa 92 anni luce da noi, Enif quasi 700:
        ogni asta misura quanto una stella è lontana dalla carta del cielo.</p>
     <span class="nota">Distanze reali, profondità in scala compressa</span>
   </div>
-  <div class="scorri" aria-hidden="true">Scorri</div>
+  <div class="scorri" aria-hidden="true"><span>Scorri</span><i></i></div>
 </section>
 </div>
 """
@@ -103,7 +105,7 @@ freccia = lambda lato, d, et: (f'<button class="olo-freccia {"prec" if d<0 else 
 palco = ('<div class="cf-olo" id="cfOlo" hidden>\n'
   '        <div class="olo-slot a"><div class="olo" id="oloA">' + freccia("a",-1,"Riferimento: giocatore precedente") + freccia("a",1,"Riferimento: giocatore successivo")
   + '</div><div class="olo-nome" id="oloNomeA" aria-live="polite"></div></div>\n'
-  '        <div class="olo-vs" aria-hidden="true">contro</div>\n'
+  '        <div class="olo-vs" aria-hidden="true">VS</div>\n'
   '        <div class="olo-slot b"><div class="olo" id="oloB">' + freccia("b",-1,"Confronto: giocatore precedente") + freccia("b",1,"Confronto: giocatore successivo")
   + '</div><div class="olo-nome" id="oloNomeB" aria-live="polite"></div></div>\n'
   '      </div>\n      <div class="cf-pick">')
