@@ -4713,7 +4713,7 @@ function campCard(el, titolo, sub, B, T, accent, k){
     <div class="kv-grid">
       ${[["Punti",it(T.punti)],["Attacchi vincenti",it(T.attPt)+" / "+it(T.attTot)],
          ["Conversione attacco",pct(T.attPt,T.attTot)],["Errori in attacco",pct(T.attErr,T.attTot)],
-         ["Ace",T.ace+" ("+dec(T.ace/B.n,1)+" a partita)"],["Muri punto",T.muri+" ("+dec(T.muri/B.n,1)+" a partita)"],
+         ["Ace",T.ace+" ("+dec(B.nStat?T.ace/B.nStat:0,1)+" a partita)"],["Muri punto",T.muri+" ("+dec(B.nStat?T.muri/B.nStat:0,1)+" a partita)"],
          ["Ricezione positività",pct(T.ricPosN,T.ricTot)],["Palloni ricevuti",it(T.ricTot)]]
         .map(x=>`<div class="kv-cell"><div class="kk">${x[0]}</div><div class="vv">${x[1]}</div></div>`).join("")}
     </div>`;
