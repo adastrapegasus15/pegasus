@@ -42,132 +42,75 @@
 /* ============================================================
    AD ASTRA PEGASUS — Design System
    Palette club: rosso #E74C50 · blu #4C74B0
-   Stile: glassmorphism su fondale dark mesh
+   Stile: carta del cielo — fondo uniforme, card piene, rosso solo dove conta
    ============================================================ */
 :root{
   /* --- misure e tipografia, uguali nei due temi --- */
-  --blur:blur(18px);
-  --sat:saturate(150%);
-  /* tre raggi, non quattro: xs è alias di sm */
-  --r-lg:20px; --r-md:14px; --r-sm:10px; --r-xs:10px;
+  --r-lg:16px; --r-md:12px; --r-sm:8px;
   /* scala di spazio a multipli di 4 */
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s16:64px;
-  --maxw:1180px;
+  --maxw:1180px; --lato:24px;
   /* rosso per gli sfondi con testo bianco sopra: #E74C50 arriva solo a 3,8:1, questo a 5:1 */
   --red-btn:#C4373C;
-  /* rosso e blu del club in RGB, per le trasparenze: rgba(var(--red-rgb),.12) */
   --red-rgb:231,76,80; --blue-rgb:76,116,176;
-  --tint:rgba(var(--red-rgb),.12); --tint-st:rgba(var(--red-rgb),.32);   /* riquadro in evidenza */
   --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   /* Carattere da titolo: Archivo, incorporato qui sopra. Gli altri nomi servono solo
      se il browser non riesce a leggerlo. */
   --font-display:"Archivo","Bahnschrift","Avenir Next Condensed","Futura","Roboto Condensed",
                  ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* curva unica per tutti i movimenti */
+  --ease:cubic-bezier(.22,1,.36,1); --ease-out:var(--ease);
 
-  /* --- TEMA NOTTE (predefinito) --- */
+  /* --- TEMA NOTTE (predefinito): blu notte, tre livelli di superficie --- */
   color-scheme:dark;
   --bg:#0B0D14;
-  --bg-2:#0E1119;
-  --red:#E74C50;
-  --red-l:#FF8A8D;
-  --red-t:#E74C50;   /* rosso per titoli e marchio */
-  --red-s:#FFB3B5;
-  --blue:#4C74B0;
-  --blue-l:#7FA6E0;
-  --ink:#EDF0F7;
-  --ink-strong:#FFFFFF;
-  /* contrasto: ink-3 e ink-4 alzati sopra la soglia di leggibilità del testo piccolo */
-  --ink-2:rgba(237,240,247,.72);
-  --ink-3:rgba(237,240,247,.64);
-  --ink-4:rgba(237,240,247,.60);   /* reggono 4,5:1 anche quando dietro passa una macchia colorata */
-  --glass:rgba(255,255,255,.06);
-  --glass-2:rgba(255,255,255,.045);
-  --glass-hi:rgba(255,255,255,.10);
-  --stroke:rgba(255,255,255,.13);
-  --stroke-2:rgba(255,255,255,.07);
-  --stroke-hi:rgba(255,255,255,.22);
-  --edge:rgba(255,255,255,.10);
-  --hair:rgba(255,255,255,.16);
-  --ctrl:rgba(255,255,255,.07);
-  --ctrl-hi:rgba(255,255,255,.12);
-  --nav-bg:rgba(11,13,20,.62);
-  --panel-bg:rgba(18,21,31,.90);
-  --panel-head:rgba(18,21,31,.92);
-  --backdrop:rgba(5,6,11,.72);
-  --head-bg:rgba(14,17,25,.90);
-  --tag-bg:rgba(11,13,20,.62);
-  --scroll-thumb:rgba(255,255,255,.14);
-  --win:#7BE0A0;
-  --win-bg:rgba(74,222,128,.14);
-  --win-st:rgba(74,222,128,.30);
-  --loss:#FF8A8D;
-  --loss-bg:rgba(var(--red-rgb),.14);
-  --loss-st:rgba(var(--red-rgb),.32);
-  --sh:0 8px 32px rgba(0,0,0,.35);
-  --sh-hi:0 16px 48px rgba(0,0,0,.5);
-  --grain-op:.30;
-  --op1:.34; --op2:.36; --op3:.17; --op4:.16;
+  --card:#12151F;      /* card e finestre */
+  --card-2:#181C28;    /* riquadri dentro le card, righe in evidenza */
+  --ctrl:#1B202D;      /* pulsanti e campi */
+  --ctrl-hi:#252B3B;   /* gli stessi al passaggio del mouse, filtro attivo */
+  --red:#E74C50; --red-l:#FF8A8D; --red-t:#E74C50;
+  --blue:#4C74B0; --blue-l:#7FA6E0;
+  /* testo: principale, secondario, di servizio */
+  --ink:#EDF0F7; --ink-strong:#FFFFFF;
+  --ink-2:#AEB5C5; --ink-3:#8C95A8;
+  --stroke:rgba(237,240,247,.10); --stroke-2:rgba(237,240,247,.07); --stroke-hi:rgba(237,240,247,.20);
+  --backdrop:rgba(5,6,11,.76);
+  --tag-bg:rgba(11,13,20,.82);
+  --scroll-thumb:rgba(237,240,247,.16);
+  --win:#6FCF97; --win-bg:rgba(111,207,151,.12);
+  --loss:#FF8A8D; --loss-bg:rgba(var(--red-rgb),.14);
+  --sh:none; --sh-hi:0 16px 48px rgba(0,0,0,.5);
 }
 
-/* --- TEMA GIORNO --- */
+/* --- TEMA GIORNO: bianco freddo --- */
 :root[data-theme="light"]{
   color-scheme:light;
-  /* vetro bianco: poca opacità, molta sfocatura, e aloni forti sotto
-     — senza colore dietro il vetro non si legge come vetro */
-  --sat:saturate(190%);
-  --blur:blur(26px);
-  --bg:#F2F5FC;
-  --bg-2:#FAFBFE;
-  --red:#E74C50;
-  --red-l:#C4373C;
-  --red-t:#C4373C;   /* sul fondo chiaro il rosso pieno scende a 3,5:1: qui serve più scuro */
-  --red-s:#A62A30;
-  --blue:#4C74B0;
+  --bg:#F4F6FA;
+  --card:#FFFFFF;
+  --card-2:#F5F7FB;
+  --ctrl:#ECEFF5;
+  --ctrl-hi:#DFE4ED;
+  --red-l:#C4373C; --red-t:#C4373C;   /* sul fondo chiaro il rosso pieno scende a 3,5:1: qui serve più scuro */
   --blue-l:#2F5896;
-  --ink:#141924;
-  --ink-strong:#080C15;
-  --ink-2:rgba(20,25,36,.78);
-  --ink-3:rgba(20,25,36,.70);
-  --ink-4:rgba(20,25,36,.66);
-  --glass:rgba(255,255,255,.34);
-  --glass-2:rgba(255,255,255,.22);
-  --glass-hi:rgba(255,255,255,.56);
-  --stroke:rgba(255,255,255,.72);
-  --stroke-2:rgba(20,25,36,.09);
-  --stroke-hi:rgba(255,255,255,.95);
-  --edge:rgba(255,255,255,.75);
-  --hair:rgba(20,25,36,.14);
-  --ctrl:rgba(255,255,255,.42);
-  --ctrl-hi:rgba(255,255,255,.72);
-  --nav-bg:rgba(242,245,252,.55);
-  --panel-bg:rgba(255,255,255,.68);
-  --panel-head:rgba(255,255,255,.74);
-  --backdrop:rgba(28,38,64,.34);
-  --head-bg:rgba(252,253,255,.86);
-  --tag-bg:rgba(255,255,255,.62);
+  --ink:#141924; --ink-strong:#080C15;
+  --ink-2:#454D5E; --ink-3:#5C6577;
+  --stroke:rgba(20,25,36,.10); --stroke-2:rgba(20,25,36,.08); --stroke-hi:rgba(20,25,36,.22);
+  --backdrop:rgba(20,26,40,.44);
+  --tag-bg:rgba(255,255,255,.9);
   --scroll-thumb:rgba(20,25,36,.22);
-  --win:#0E8F5B;
-  --win-bg:rgba(16,185,129,.15);
-  --win-st:rgba(16,185,129,.34);
-  --loss:#C4373C;
-  --loss-bg:rgba(var(--red-rgb),.13);
-  --loss-st:rgba(var(--red-rgb),.30);
-  --sh:0 8px 30px rgba(23,37,84,.11);
-  --sh-hi:0 18px 48px rgba(23,37,84,.19);
-  --grain-op:.08;
-  --op1:.42; --op2:.44; --op3:.24; --op4:.24;
+  --win:#0B7A4D; --win-bg:rgba(11,122,77,.10);
+  --loss:#C4373C; --loss-bg:rgba(var(--red-rgb),.10);
+  --sh:0 1px 2px rgba(20,25,36,.05); --sh-hi:0 16px 40px rgba(20,25,36,.16);
 }
-:root,body{transition:background-color .45s ease,color .35s ease}
+
 /* Logo del club — immagine, usata così com'è */
 .peg{display:block;object-fit:contain;border-radius:var(--r-md)}
-.peg-nav{width:38px;height:38px;flex:0 0 38px;border-radius:11px}
+.peg-nav{width:38px;height:38px;flex:0 0 38px;border-radius:var(--r-sm)}
 /* hero compatto: logo e titolo occupano meno di metà schermo, i numeri della stagione restano in vista */
 .peg-hero{width:clamp(84px,10vw,128px);height:clamp(84px,10vw,128px);
-  border-radius:var(--r-lg);box-shadow:0 14px 42px rgba(0,0,0,.5)}
+  border-radius:var(--r-lg)}
 /* il logo del tema giorno è trasparente: niente riquadro, l'ombra segue la sagoma */
 :root[data-theme="light"] .peg{box-shadow:none;border-radius:0;background:transparent}
-:root[data-theme="light"] .peg-hero{filter:drop-shadow(0 12px 26px rgba(23,37,84,.30))}
-:root[data-theme="light"] .peg-nav{filter:drop-shadow(0 3px 8px rgba(23,37,84,.28))}
 /* se il file non si trova, JS aggiunge .no-peg e il logo sparisce senza lasciare buchi */
 .no-peg .peg{display:none}
 *,*::before,*::after{box-sizing:border-box}
@@ -190,178 +133,91 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 a{color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* link di salto: primo elemento raggiungibile con Tab */
-.skip{position:absolute;left:12px;top:-60px;z-index:200;padding:10px 16px;border-radius:var(--r-sm);
-  background:var(--red-btn);color:#fff;font-weight:700;font-size:13px;text-decoration:none;transition:top .2s}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;padding:12px 16px;border-radius:var(--r-sm);
+  background:var(--red-btn);color:#fff;font-weight:600;font-size:13px;text-decoration:none;transition:top .2s}
 .skip:focus{top:12px}
 /* la scheda riceve il focus dal link di salto: niente cornice attorno all'intera sezione */
 .tabpane:focus{outline:none}
 :focus-visible{outline:2px solid var(--red-l);outline-offset:2px}
 
-/* ---------- Fondale mesh ---------- */
-#mesh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-#mesh .blob{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
-#mesh .blob{transition:opacity .5s ease}
-#mesh .m1{width:52vw;height:52vw;min-width:420px;min-height:420px;background:var(--red);opacity:var(--op1);top:-14vw;left:-10vw;animation:drift1 34s ease-in-out infinite}
-#mesh .m2{width:56vw;height:56vw;min-width:460px;min-height:460px;background:var(--blue);opacity:var(--op2);bottom:-20vw;right:-12vw;animation:drift2 42s ease-in-out infinite}
-#mesh .m3{width:38vw;height:38vw;min-width:300px;min-height:300px;background:var(--blue);opacity:var(--op3);top:38%;left:42%;animation:drift3 50s ease-in-out infinite}
-#mesh .m4{width:34vw;height:34vw;min-width:260px;min-height:260px;background:var(--red);opacity:var(--op4);bottom:12%;left:-6vw;animation:drift1 46s ease-in-out infinite reverse}
-@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(9vw,7vh) scale(1.12)}66%{transform:translate(-5vw,12vh) scale(.94)}}
-@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-11vw,-9vh) scale(1.14)}}
-@keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(-13vw,6vh) scale(1.2)}75%{transform:translate(8vw,-8vh) scale(.88)}}
-#grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:var(--grain-op);mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* ============================================================
-   ANIMAZIONI
-   Curva unica --ease per tutto il sito, così i movimenti
-   sembrano provenire dallo stesso "materiale".
+   ANIMAZIONI — poche e brevi: entrata della scheda, finestre, riscontro al tocco
    ============================================================ */
-:root{--ease:cubic-bezier(.22,.85,.28,1);--ease-out:cubic-bezier(.16,1,.3,1)}
-
-@keyframes paneIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.982)}to{opacity:1;transform:none}}
+@keyframes paneIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-@keyframes modalIn{from{opacity:0;transform:translateY(26px) scale(.955)}to{opacity:1;transform:none}}
-@keyframes modalOut{to{opacity:0;transform:translateY(14px) scale(.97)}}
-@keyframes bdIn{from{opacity:0}to{opacity:1}}
-@keyframes bdOut{to{opacity:0}}
-
-/* ingresso della pagina */
-.hero-card{animation:riseIn .7s var(--ease-out) both}
-header.nav{animation:fadeIn .5s ease both}
-
-/* cambio scheda */
-.tabpane:not([hidden]){animation:paneIn .45s var(--ease) both}
-.tabpane:not([hidden]) .sec-head{animation:riseIn .5s var(--ease-out) both}
-/* la cascata delle card si vede solo la prima volta che si apre una scheda */
-.tabpane.seen .anim>*{animation:none}
-
-/* ingresso a cascata delle griglie */
-.anim>*{animation:cardIn .55s var(--ease) both}
-.anim>*:nth-child(1){animation-delay:.03s}
-.anim>*:nth-child(2){animation-delay:.06s}
-.anim>*:nth-child(3){animation-delay:.09s}
-.anim>*:nth-child(4){animation-delay:.12s}
-.anim>*:nth-child(5){animation-delay:.15s}
-.anim>*:nth-child(6){animation-delay:.18s}
-.anim>*:nth-child(7){animation-delay:.21s}
-.anim>*:nth-child(8){animation-delay:.24s}
-.anim>*:nth-child(9){animation-delay:.27s}
-.anim>*:nth-child(10){animation-delay:.30s}
-.anim>*:nth-child(11){animation-delay:.33s}
-.anim>*:nth-child(n+12){animation-delay:.36s}
-
-/* micro-interazioni */
-.glass.link:active{transform:translateY(-1px) scale(.994);transition-duration:.09s}
-.chip{transition:color .2s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease),transform .18s var(--ease)}
-.chip:active{transform:scale(.95)}
-nav.links a{transition:color .22s var(--ease),background .32s var(--ease),box-shadow .32s var(--ease)}
-.avatar,.ply-shot{transition:transform .4s var(--ease)}
-.glass.link:hover .avatar{transform:scale(1.06) rotate(-1.5deg)}
-.res{transition:transform .3s var(--ease)}
-.glass.link:hover .res{transform:scale(1.06)}
-table.t tbody tr{transition:background .18s var(--ease)}
-.x{transition:background .22s var(--ease),border-color .22s var(--ease),transform .22s var(--ease)}
-.x:hover{transform:rotate(90deg)}
-.to-top{transition:opacity .35s var(--ease),transform .35s var(--ease),background .25s}
-.to-top:hover{background:rgba(var(--red-rgb),.24)}
-
-/* modale */
-dialog.modal[open]{animation:modalIn .42s var(--ease-out) both}
-dialog.modal[open]::backdrop{animation:bdIn .32s ease both}
-dialog.modal.closing{animation:modalOut .2s ease both}
-dialog.modal.closing::backdrop{animation:bdOut .2s ease both}
-.modal-body>.art>*,.modal-body>.ply-hero,.modal-body>div,.modal-body>h4{animation:cardIn .45s var(--ease) both}
-.modal-body>*:nth-child(1){animation-delay:.05s}
-.modal-body>*:nth-child(2){animation-delay:.10s}
-.modal-body>*:nth-child(3){animation-delay:.14s}
-.modal-body>*:nth-child(n+4){animation-delay:.18s}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fadeOut{to{opacity:0}}
+.tabpane:not([hidden]){animation:paneIn .3s var(--ease) both}
+dialog.modal[open]{animation:modalIn .3s var(--ease) both}
+dialog.modal[open]::backdrop{animation:fadeIn .2s var(--ease) both}
+dialog.modal.closing{animation:fadeOut .16s var(--ease) both}
+dialog.modal.closing::backdrop{animation:fadeOut .16s var(--ease) both}
 
 /* i grafici entrano in dissolvenza quando Chart.js ha finito di disegnare */
-.chart-box{opacity:0;transition:opacity .5s var(--ease)}
+.chart-box{opacity:0;transition:opacity .3s var(--ease)}
 .chart-box.ready{opacity:1}
 
-/* su schermi piccoli la sfocatura su ogni card costa troppo:
-   si compensa alzando l'opacità del fondo */
-@media(max-width:900px){
-  .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
-  :root{--glass:rgba(255,255,255,.09);--glass-2:rgba(255,255,255,.07)}
-  :root[data-theme="light"]{--glass:rgba(255,255,255,.62);--glass-2:rgba(255,255,255,.48)}
-  #grain{display:none}
-  .fgroup,.search{-webkit-backdrop-filter:none;backdrop-filter:none}
-}
-
-/* Animazioni ridotte: non si spegne tutto, si tolgono gli spostamenti.
-   Restano brevi dissolvenze, così i cambi di stato (scheda, finestra, filtri) si vedono ancora. */
+/* Animazioni ridotte: si tolgono gli spostamenti, restano brevi dissolvenze */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  #mesh .blob{animation:none!important}
-  .hero-card,header.nav,.tabpane:not([hidden]),.tabpane:not([hidden]) .sec-head,.anim>*,
-  .modal-body>.art>*,.modal-body>.ply-hero,.modal-body>div,.modal-body>h4,
-  dialog.modal[open],nav.links.open{animation:fadeIn .18s ease both!important}
-  dialog.modal.closing{animation:bdOut .15s ease both!important}
-  .glass.link:hover,.glass.link:active,.glass.link:hover .avatar,.glass.link:hover .res,
-  .x:hover,.tgl:hover,.tgl:active,.chip:active{transform:none!important}
+  .tabpane:not([hidden]),dialog.modal[open],nav.links.open{animation:fadeIn .16s both!important}
   .chart-box{transition-duration:.15s}
 }
 
 /* ---------- Layout ---------- */
 .shell{position:relative;z-index:2}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--lato)}
+@media(max-width:640px){:root{--lato:16px}}
 section{padding:var(--s16) 0;scroll-margin-top:78px}
-.sec-head{margin:0 0 26px}
-.eyebrow{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:9px;font-weight:600}
+.sec-head{margin:0 0 28px}
+.eyebrow{display:block;font-size:12px;color:var(--ink-3);margin-bottom:8px;font-weight:500}
 h2.sec-title{text-wrap:balance;margin:0;font-family:var(--font-display);font-stretch:88%;word-spacing:.06em;font-size:clamp(28px,4.3vw,42px);
-  font-weight:700;letter-spacing:.005em;line-height:1.06}
+  font-weight:600;line-height:1.06}
 /* il carattere da titolo governa marchio, titoli e tutti i numeri in evidenza */
 .wordmark .w1,.wordmark .w2,.stat .v,.ply-id .nm,.ply-stats b,.pod .vl,.ply-id .kv b,
 .res,.gz-score,.modal-head h2,.ply-shot .nn,.avatar span,.ev.wide .ev-title,.art .occhiello,
 .art ul.referto li b,.pagella .pvt,.pagella .pnm,.hero-sub b{font-family:var(--font-display);font-stretch:88%;word-spacing:.06em}
-.stat .v,.pod .vl,.ply-id .kv b,.ply-stats b{font-weight:700;letter-spacing:0}
-.sec-title em{font-style:normal;color:var(--red-t)}
-.sec-lead{margin:12px 0 0;max-width:64ch;color:var(--ink-2);font-size:14.5px}
+.stat .v,.pod .vl,.ply-id .kv b,.ply-stats b{font-weight:600;}
+.sec-title em{font-style:normal}
+.sec-lead{margin:12px 0 0;max-width:64ch;color:var(--ink-2);font-size:14px}
 
-/* ---------- Vetro ---------- */
-.glass{
-  background:var(--glass);border:1px solid var(--stroke);
-  -webkit-backdrop-filter:var(--blur) var(--sat);backdrop-filter:var(--blur) var(--sat);
-  border-radius:var(--r-md);
-  /* il bordo interno chiaro in alto è ciò che fa leggere lo spessore del vetro */
-  box-shadow:var(--sh), inset 0 1px 0 var(--edge);
-}
-.glass-hi{background:var(--glass-hi)}
-.glass.link{transition:transform .28s cubic-bezier(.2,.8,.3,1),background .28s,border-color .28s,box-shadow .28s;cursor:pointer}
-.glass.link:hover{transform:translateY(-3px);background:var(--glass-hi);border-color:var(--stroke-hi);box-shadow:var(--sh-hi)}
-.glass.link:focus-visible{outline:2px solid var(--red-l);outline-offset:3px}
+/* ---------- Superfici: card piene, bordo sottile ---------- */
+.glass{background:var(--card);border:1px solid var(--stroke);border-radius:var(--r-md);box-shadow:var(--sh)}
+.glass.link{cursor:pointer;transition:background .16s var(--ease),border-color .16s var(--ease)}
+.glass.link:hover{background:var(--card-2);border-color:var(--stroke-hi)}
+.glass.link:focus-visible{outline:2px solid var(--red-l);outline-offset:2px}
+
+/* icone: un solo disegno, 18 px, tratto 1,5 */
+.ico{width:18px;height:18px;flex:0 0 18px;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+/* la stella a quattro punte segna solo primi posti ed MVP */
+.stella{display:inline-block;width:12px;height:12px;fill:var(--red-l);vertical-align:-1px;margin:0 4px 0 0}
 
 /* ---------- Nav ---------- */
 header.nav{position:sticky;top:0;z-index:60;
-  background:var(--nav-bg);-webkit-backdrop-filter:var(--blur) var(--sat);backdrop-filter:var(--blur) var(--sat);
+  background:var(--bg);
   border-bottom:1px solid var(--stroke-2)}
-.nav-in{max-width:var(--maxw);margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:22px}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:12px var(--lato);display:flex;align-items:center;gap:24px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:0 0 auto}
 /* i due righi vanno impilati: come span inline finivano affiancati */
-.brand .txt{display:flex;flex-direction:column;justify-content:center;gap:5px;line-height:1}
-.brand .t1{display:block;font-size:13.5px;font-weight:800;letter-spacing:.07em}
-.brand .t2{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3)}
-nav.links{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap;padding:4px;border-radius:99px;
-  background:var(--glass-2);border:1px solid var(--stroke-2)}
-nav.links a{text-decoration:none;font-size:12.5px;font-weight:650;color:var(--ink-3);padding:7px 13px;border-radius:99px;
-  transition:color .2s,background .2s,box-shadow .2s;white-space:nowrap}
+.brand .txt{display:flex;flex-direction:column;justify-content:center;gap:4px;line-height:1}
+.brand .t1{display:block;font-size:14px;font-weight:600;letter-spacing:.07em}
+.brand .t2{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3)}
+nav.links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.links a{text-decoration:none;font-size:14px;font-weight:500;color:var(--ink-3);padding:8px 12px;border-radius:var(--r-sm);
+  transition:color .16s var(--ease),background .16s var(--ease);white-space:nowrap}
 nav.links a:hover{color:var(--ink);background:var(--ctrl)}
-nav.links a.on{color:#fff;background:var(--red-btn)}
+nav.links a.on{color:var(--ink-strong)}
 nav.links a:focus-visible{outline:2px solid var(--red-l);outline-offset:2px}
 .tabpane[hidden]{display:none}
 /* qualunque elemento nascosto resta nascosto, anche se il suo stile dice flex o grid */
 [hidden]{display:none!important}
-section.tabpane{padding-top:34px}
-.burger{display:none;margin-left:auto;padding:8px 10px;border-radius:10px;background:var(--ctrl);border:1px solid var(--stroke-2)}
+section.tabpane{padding-top:36px}
+.burger{display:none;margin-left:auto;padding:8px 12px;border-radius:var(--r-sm);background:var(--ctrl);border:1px solid var(--stroke-2)}
 /* interruttore giorno / notte */
-.tgl{flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:15px;line-height:1;
-  background:var(--ctrl);border:1px solid var(--stroke-2);
-  transition:background .25s var(--ease),transform .4s var(--ease),border-color .25s}
-.tgl:hover{background:var(--ctrl-hi);transform:rotate(-18deg) scale(1.06)}
-.tgl:active{transform:rotate(-18deg) scale(.94)}
+.tgl{flex:0 0 auto;width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-items:center;
+  background:var(--ctrl);border:1px solid var(--stroke-2)}
+.tgl:hover,.burger:hover{background:var(--ctrl-hi)}
 .tgl:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media(max-width:900px){
   .burger{display:block}
@@ -375,21 +231,21 @@ section.tabpane{padding-top:34px}
   }
   .brand{order:1} .stag-wrap{order:2;margin-left:auto} .tgl{order:2} .burger{order:3;margin-left:0} nav.links{order:4}
   nav.links.open{display:flex;animation:paneIn .3s var(--ease) both}
-  nav.links a{padding:13px 15px;border-radius:var(--r-sm);font-size:14.5px;text-align:left}
-  nav.links a.on{box-shadow:none}
-  .burger{font-size:15px;line-height:1;padding:10px 13px;border-radius:11px}
+  nav.links a{padding:12px 16px;border-radius:var(--r-sm);font-size:14px;text-align:left}
+  nav.links a.on{background:var(--ctrl-hi);box-shadow:inset 2px 0 0 var(--red)}
+  .burger{font-size:15px;line-height:1;padding:12px 12px;border-radius:var(--r-sm)}
 }
 /* telefoni stretti: se il logo c'è, il nome in testo lascia spazio al selettore (resta per gli screen reader) */
 @media(max-width:400px){
   html:not(.no-peg) .brand .txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-  .stag{padding:0 26px 0 11px;font-size:12px}
+  .stag{padding:0 28px 0 12px;font-size:12px}
 }
-@media(max-width:340px){.nav-in{gap:6px;padding:12px 10px}}
+@media(max-width:340px){.nav-in{gap:8px;padding:12px 12px}}
 
 /* ---------- Scelta della stagione ---------- */
 .stag-wrap{flex:0 0 auto;display:flex}
-.stag{-webkit-appearance:none;appearance:none;field-sizing:content;font:inherit;font-size:12.5px;font-weight:650;color:var(--ink);
-  height:36px;padding:0 30px 0 13px;border-radius:99px;cursor:pointer;
+.stag{-webkit-appearance:none;appearance:none;field-sizing:content;font:inherit;font-size:13px;font-weight:500;color:var(--ink);
+  height:36px;padding:0 32px 0 12px;border-radius:var(--r-sm);cursor:pointer;
   background-color:var(--ctrl);border:1px solid var(--stroke-2);
   /* freccia disegnata con due gradienti, così prende il colore del tema */
   background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);
@@ -398,91 +254,91 @@ section.tabpane{padding-top:34px}
 .stag:hover{background-color:var(--ctrl-hi)}
 .stag:focus-visible{outline:2px solid var(--red-l);outline-offset:2px}
 .stag option{color:#141924;background:#fff}
-.archivio{margin:16px 0 0;padding:10px 14px;border-radius:var(--r-sm);background:var(--tint);border:1px solid var(--tint-st);
-  font-size:13.5px;color:var(--ink-2)}
-.archivio a,.vai-stagione{color:var(--red-l);text-decoration:none;border-bottom:1px solid currentColor}
+.archivio{margin:16px 0 0;padding:12px 16px;border-radius:var(--r-sm);background:var(--card-2);border:1px solid var(--stroke);
+  font-size:14px;color:var(--ink-2)}
+.archivio a,.vai-stagione{color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor}
 .archivio a{margin-left:4px}
 /* calendario */
 .cal{list-style:none;margin:0;padding:0}
-.cal li{display:grid;grid-template-columns:minmax(150px,1fr) 1.6fr minmax(190px,1.5fr);gap:4px 14px;align-items:baseline;
-  padding:11px 0;border-top:1px solid var(--stroke-2)}
+.cal li{display:grid;grid-template-columns:minmax(150px,1fr) 1.6fr minmax(190px,1.5fr);gap:4px 16px;align-items:baseline;
+  padding:12px 0;border-top:1px solid var(--stroke-2)}
 .cal li:first-child{border-top:0;padding-top:2px}
-.cal-d{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.cal-m{font-weight:700}
-.cal-x{font-size:12.5px;color:var(--ink-3);text-align:right}
-.cal-d b{font-weight:650;color:var(--ink-2);text-transform:capitalize}
-.cal-m small,.cal-x small{display:block;margin-top:3px;font-size:11.5px;font-weight:500;color:var(--ink-4)}
-.cal-mappa{color:var(--red-l);text-decoration:none;border-bottom:1px solid currentColor;font-weight:650}
-.cal-attesa .cal-m{font-weight:600;color:var(--ink-2)}
+.cal-d{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.cal-m{font-weight:600}
+.cal-x{font-size:13px;color:var(--ink-3);text-align:right}
+.cal-d b{font-weight:500;color:var(--ink-2);text-transform:capitalize}
+.cal-m small,.cal-x small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--ink-3)}
+.cal-mappa{color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;font-weight:500}
+.cal-attesa .cal-m{font-weight:500;color:var(--ink-2)}
 @media(max-width:640px){.cal li{grid-template-columns:1fr}.cal-x{text-align:left}}
 /* la riga della stagione aperta nel confronto fra stagioni */
-table.t tr.qui td{background:var(--tint)}
+table.t tr.qui td{background:var(--card-2)}
 
 /* ---------- Hero ---------- */
-.hero{padding:28px 0 22px}
+.hero{padding:28px 0 24px}
 /* l'hero accoglie chi arriva sulla Stagione; nelle altre schede sparisce alla vista
    ma resta leggibile dagli screen reader, perché contiene l'unico h1 della pagina */
 html:not([data-scheda="stagione"]) .hero{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
   overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.hero-card{padding:clamp(22px,3vw,34px) clamp(22px,4vw,44px);text-align:center;border-radius:var(--r-lg)}
-.hero-lock{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3.4vw,34px);flex-wrap:wrap}
+.hero-card{padding:clamp(22px,3vw,36px) clamp(22px,4vw,44px);text-align:center;border-radius:var(--r-lg)}
+.hero-lock{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3.4vw,36px);flex-wrap:wrap}
 .wordmark{display:inline-block;position:relative;text-align:left}
-.wordmark .w1{display:block;font-size:clamp(36px,6.2vw,64px);font-weight:700;letter-spacing:.04em;line-height:.94;color:var(--ink-strong)}
+.wordmark .w1{display:block;font-size:clamp(36px,6.2vw,64px);font-weight:600;letter-spacing:.04em;line-height:.94;color:var(--ink-strong)}
 /* PEGASUS staccato da AD ASTRA con aria sopra e una linea sottile di separazione */
-.wordmark .w2{display:block;font-size:clamp(13px,1.9vw,19px);font-weight:700;letter-spacing:.44em;
-  margin-top:12px;padding-top:10px;text-indent:.44em;
-  border-top:1px solid var(--hair);color:var(--red-t)}
+.wordmark .w2{display:block;font-size:clamp(13px,1.9vw,19px);font-weight:600;letter-spacing:.44em;
+  margin-top:12px;padding-top:12px;
+  border-top:1px solid var(--stroke);color:var(--red-t)}
 @media(max-width:560px){.wordmark{text-align:center}}
-.hero-sub{margin:18px auto 0;max-width:62ch;color:var(--ink-2);font-size:15px}
-.badges{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:22px}
-.badge{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:99px;font-size:12px;font-weight:700;
-  background:rgba(var(--red-rgb),.15);border:1px solid rgba(var(--red-rgb),.38);color:var(--red-s)}
-.badge.b-blue{background:rgba(var(--blue-rgb),.16);border-color:rgba(var(--blue-rgb),.42);color:var(--blue-l)}
-.badge.b-neutral{background:var(--ctrl);border-color:var(--stroke);color:var(--ink-2)}
+.hero-sub{margin:20px auto 0;max-width:62ch;color:var(--ink-2);font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:center;margin-top:24px}
+.badge{font-size:14px;color:var(--ink-2)}
+/* scorciatoia dal racconto ai numeri */
+.hero-vai{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;padding:0 20px;border-radius:var(--r-sm);
+  background:var(--red-btn);color:#fff;font-size:14px;font-weight:500;text-decoration:none}
+.hero-vai:hover{background:#AE2F34}
 
 /* ---------- Stat grid ---------- */
 .stat-grid{display:grid;gap:12px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
 /* telefono: i quattro numeri della stagione in una griglia 2×2, visibili insieme */
-@media(max-width:560px){.stat-grid{grid-template-columns:1fr 1fr;gap:10px}.stat-grid .stat{padding:14px}}
-.stat{padding:16px 17px;border-radius:var(--r-md)}
-.stat .k{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
-.stat .v{font-size:clamp(24px,3.4vw,31px);font-weight:800;margin-top:5px;letter-spacing:-.025em;line-height:1.05}
-.stat .v .sep{opacity:.32;font-weight:600}
-.stat .d{font-size:11px;color:var(--ink-3);margin-top:3px}
+@media(max-width:560px){.stat-grid{grid-template-columns:1fr 1fr;gap:12px}.stat-grid .stat{padding:16px}}
+.stat{padding:16px 16px;border-radius:var(--r-md)}
+.stat .k{font-size:12px;color:var(--ink-3);font-weight:500}
+.stat .v{font-size:32px;margin-top:4px;line-height:1.05}
+.stat .v .sep{opacity:.6;font-weight:500}
+.stat .d{font-size:12px;color:var(--ink-3);margin-top:3px}
 /* celle di dati dentro una card: niente secondo vetro, solo una riga sottile sopra */
-.kv-grid{display:grid;column-gap:18px;grid-template-columns:repeat(2,1fr)}
-.kv-cell{padding:10px 0 9px;border-top:1px solid var(--stroke-2);min-width:0}
-.kv-cell .kk{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-4);font-weight:600}
-.kv-cell .vv{font-size:15px;font-weight:750;margin-top:2px}
-.kv-cell .dd{font-size:11px;color:var(--ink-4);margin-top:1px}
+.kv-grid{display:grid;column-gap:20px;grid-template-columns:repeat(2,1fr)}
+.kv-cell{padding:12px 0 8px;border-top:1px solid var(--stroke-2);min-width:0}
+.kv-cell .kk{font-size:12px;color:var(--ink-3);font-weight:500}
+.kv-cell .vv{font-size:15px;font-weight:600;margin-top:2px}
+.kv-cell .dd{font-size:12px;color:var(--ink-3);margin-top:1px}
 .kv-grid.big{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:20px}
-.kv-grid.big .vv{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.kv-grid.big .vv{font-size:20px;font-weight:600;}
 /* giocatore della stagione (Classifiche) */
-.mvp-card{margin-bottom:13px;background:var(--tint);border-color:var(--tint-st)}
+.mvp-card{margin-bottom:12px;background:var(--card-2);border-color:var(--stroke)}
 .mvp-row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
-.mvp-row .avatar{width:64px;height:64px;flex:0 0 64px;border-radius:16px}
+.mvp-row .avatar{width:64px;height:64px;flex:0 0 64px;border-radius:var(--r-md)}
 .mvp-txt{flex:1;min-width:240px}
-.mvp-nome{font-size:21px;font-weight:800;letter-spacing:-.01em}
-.mvp-txt p{margin:11px 0 0;font-size:14px;line-height:1.65;color:var(--ink-2)}
+.mvp-nome{font-size:20px;font-weight:600;}
+.mvp-txt p{margin:12px 0 0;font-size:14px;line-height:1.65;color:var(--ink-2)}
 .mvp-txt p b,.nota-forte{color:var(--ink)}
 /* sottotitoli dentro la scheda giocatore: stesso aspetto dei titoletti degli articoli */
-.sub-h{margin:0 0 10px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-s);font-weight:800}
-.camp-bil{font-size:34px;font-weight:850;letter-spacing:-.02em}
-.provvisorie .podi .card-title::after{content:" · provvisoria";color:var(--ink-4);font-weight:600}
-.camp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 24px;flex-wrap:wrap;margin-bottom:14px}
-.camp-forma{display:flex;flex-direction:column;align-items:flex-end;gap:7px;text-align:right}
-.cf-k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);font-weight:700}
-.cf-res{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.cf-res .res{cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
-.cf-res .res:hover{transform:translateY(-1px);box-shadow:0 0 0 2px var(--win-st)}
-.cf-res .res.l:hover{box-shadow:0 0 0 2px var(--loss-st)}
-.cf-next{font-size:12.5px;color:var(--ink-2)}
+.sub-h{margin:0 0 12px;font-size:16px;color:var(--ink);font-weight:600}
+.camp-bil{font-family:var(--font-display);font-stretch:88%;font-size:40px;font-weight:600;line-height:1}
+.provvisorie .podi .card-title::after{content:" · provvisoria";color:var(--ink-3);font-weight:500}
+.camp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 24px;flex-wrap:wrap;margin-bottom:16px}
+.camp-forma{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
+.cf-k{font-size:12px;color:var(--ink-3);font-weight:600}
+.cf-res{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.cf-res .res{cursor:pointer;transition:border-color .16s var(--ease)}
+.cf-res .res:hover{border-color:currentColor}
+.cf-next{font-size:13px;color:var(--ink-2)}
 .cf-next .cf-k{margin-right:4px}
 @media(max-width:560px){.camp-forma{align-items:flex-start;text-align:left}.cf-res{justify-content:flex-start}}
 .c-red{color:var(--red-l)} .c-blue{color:var(--blue-l)} .c-win{color:var(--win)}
 
 /* ---------- Utility ---------- */
-.grid{display:grid;gap:13px}
+.grid{display:grid;gap:12px}
 .g-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .g-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .g-4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
@@ -490,52 +346,50 @@ html:not([data-scheda="stagione"]) .hero{position:absolute;width:1px;height:1px;
 .podi{grid-template-columns:1fr}
 @media(min-width:700px){.podi{grid-template-columns:repeat(2,1fr)}}
 .card{padding:var(--s5);border-radius:var(--r-md)}
-.card-title{margin:0 0 14px;font-size:14px;letter-spacing:0;color:var(--ink-2);font-weight:650;line-height:1.3}
+.card-title{margin:0 0 16px;font-size:16px;color:var(--ink);font-weight:600;line-height:1.3}
 .muted{color:var(--ink-3)}
-.tiny{font-size:11px}
-p.tiny{font-size:12.5px;line-height:1.55}   /* le note da leggere, non le etichette */
+.tiny{font-size:12px}
+p.tiny{font-size:13px;line-height:1.55}   /* le note da leggere, non le etichette */
 
 /* ---------- Bacheca ---------- */
-.board{display:grid;gap:13px;grid-template-columns:repeat(auto-fill,minmax(268px,1fr))}
+.board{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(268px,1fr))}
 .ev{padding:0;overflow:hidden;border-radius:var(--r-md);display:flex;flex-direction:column}
-.ev-media{aspect-ratio:16/9;background:linear-gradient(140deg,rgba(var(--red-rgb),.22),rgba(var(--blue-rgb),.22));display:grid;place-items:center;font-size:38px;position:relative}
+.ev-media{aspect-ratio:16/9;background:var(--ctrl);display:grid;place-items:center;font-size:32px;position:relative}
 .ev-media img{width:100%;height:100%;object-fit:cover}
-.ev-body{padding:15px 17px 17px}
-.ev-date{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
-.ev-title{margin:6px 0 0;font-size:16px;font-weight:750;letter-spacing:-.01em;line-height:1.25}
-.ev-text{margin:8px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
-.ev-tag{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.06em;
-  background:var(--tag-bg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--stroke)}
-.ev.pinned{border-color:rgba(var(--red-rgb),.42);background:rgba(var(--red-rgb),.08)}
-.ev-cap{margin:10px 0 0;font-size:11px;color:var(--ink-4);font-style:italic;line-height:1.45}
+.ev-body{padding:16px 16px 16px}
+.ev-date{font-size:12px;color:var(--ink-3);font-weight:600}
+.ev-title{margin:8px 0 0;font-size:16px;font-weight:600;line-height:1.25}
+.ev-text{margin:8px 0 0;font-size:14px;color:var(--ink-2);line-height:1.55}
+.ev-tag{position:absolute;top:10px;left:10px;padding:4px 12px;border-radius:var(--r-sm);font-size:12px;font-weight:600;
+  background:var(--tag-bg);border:1px solid var(--stroke)}
+.ev-cap{margin:12px 0 0;font-size:12px;color:var(--ink-3);line-height:1.45}
 /* evento in evidenza con foto: occupa tutta la riga */
 .ev.wide{grid-column:1/-1}
 /* evento senza foto: niente riquadro vuoto con l'emoji, solo testo con l'etichetta in riga */
-.ev.no-foto .ev-body{padding:18px 19px 19px}
-.ev-tag-in{display:inline-block;margin-right:9px;padding:2px 8px;border-radius:99px;font-size:10.5px;letter-spacing:.06em;
-  color:var(--red-l);background:var(--tint);border:1px solid var(--tint-st)}
+.ev.no-foto .ev-body{padding:20px 20px 20px}
+.ev-tag-in{margin-right:8px;font-size:12px;color:var(--ink-2)}
 /* elenco compatto degli eventi di partita: ogni riga apre la cronaca */
-.evp-box{grid-column:1/-1;padding:18px 20px}
+.evp-box{grid-column:1/-1;padding:20px 20px}
 .evp-list{display:grid}
-.evp{display:grid;grid-template-columns:130px 1fr auto;gap:4px 18px;align-items:center;width:100%;text-align:left;
-  padding:13px 4px;border-top:1px solid var(--stroke-2);border-radius:0}
+.evp{display:grid;grid-template-columns:130px 1fr auto;gap:4px 20px;align-items:center;width:100%;text-align:left;
+  padding:12px 4px;border-top:1px solid var(--stroke-2);border-radius:0}
 .evp:first-child{border-top:0}
 .evp.link{transition:background .18s var(--ease)}
 .evp.link:hover{background:var(--ctrl)}
-.evp-date{font-size:12px;color:var(--ink-3);font-weight:600}
+.evp-date{font-size:12px;color:var(--ink-3);font-weight:500}
 .evp-main{min-width:0;display:flex;flex-direction:column;gap:3px}
-.evp-title{font-size:14.5px;font-weight:750;letter-spacing:-.01em}
+.evp-title{font-size:14px;font-weight:600;}
 .evp-text{font-size:13px;color:var(--ink-2);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.evp-more{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--red-l);text-decoration:none}
+.evp-more{display:inline-block;margin-top:12px;font-size:14px;font-weight:500;color:var(--ink)}
 .evp-more:hover{text-decoration:underline}
 @media(max-width:600px){.evp{grid-template-columns:1fr auto}.evp-date{grid-column:1/-1}}
 .ev.wide .ev-media{aspect-ratio:16/10}
 @media(min-width:760px){
   .ev.wide{flex-direction:row}
   .ev.wide .ev-media{flex:0 0 48%;aspect-ratio:auto;min-height:300px}
-  .ev.wide .ev-body{display:flex;flex-direction:column;justify-content:center;padding:26px 30px}
-  .ev.wide .ev-title{font-size:25px;letter-spacing:-.02em}
-  .ev.wide .ev-text{font-size:15px;margin-top:10px}
+  .ev.wide .ev-body{display:flex;flex-direction:column;justify-content:center;padding:28px 32px}
+  .ev.wide .ev-title{font-size:24px;}
+  .ev.wide .ev-text{font-size:15px;margin-top:12px}
 }
 
 /* ---------- Chart box ---------- */
@@ -545,7 +399,7 @@ p.tiny{font-size:12.5px;line-height:1.55}   /* le note da leggere, non le etiche
 .no-chart .chart-box,.no-chart .chart-box.sq{opacity:1;height:auto}
 .no-chart .chart-box canvas{display:none}
 .no-chart .chart-box::after{content:"Il grafico non si è caricato. Gli stessi numeri sono nelle tabelle.";display:block;
-  padding:18px;border-radius:var(--r-sm);border:1px dashed var(--stroke);color:var(--ink-3);font-size:13px;text-align:center}
+  padding:20px;border-radius:var(--r-sm);border:1px dashed var(--stroke);color:var(--ink-3);font-size:13px;text-align:center}
 
 /* ---------- Tabelle ---------- */
 .tbl-scroll{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
@@ -553,50 +407,48 @@ p.tiny{font-size:12.5px;line-height:1.55}   /* le note da leggere, non le etiche
 .tbl-wrap{position:relative}
 .tbl-wrap::after{content:"";position:absolute;top:0;right:0;bottom:0;width:38px;pointer-events:none;
   opacity:0;transition:opacity .25s ease;border-radius:0 var(--r-sm) var(--r-sm) 0;
-  background:linear-gradient(to left,var(--bg),transparent)}
+  background:linear-gradient(to left,var(--card),transparent)}
 .tbl-wrap.more::after{opacity:.9}
 table.t{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
-table.t th,table.t td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--stroke-2);white-space:nowrap}
+table.t th,table.t td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--stroke-2);white-space:nowrap}
 table.t th:first-child,table.t td:first-child{text-align:left}
 /* le colonne di testo si leggono da sinistra: avversario, campionato, campo, ruolo */
 #tblMatches th:nth-child(-n+4),#tblMatches td:nth-child(-n+4),#tblMatches th:nth-child(6),#tblAll th:nth-child(2),#tblAll td:nth-child(2){text-align:left}
-table.t thead th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:700;
-  position:sticky;top:0;background:var(--head-bg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:2}
+table.t thead th{font-size:12px;color:var(--ink-3);font-weight:600;
+  position:sticky;top:0;background:var(--card-2);z-index:2}
 /* le colonne ordinabili si annunciano da sole, non solo al passaggio del mouse */
 table.t.sortable thead th{cursor:pointer;user-select:none}
-table.t.sortable thead th::after{content:"⇅";margin-left:5px;opacity:.32;font-size:10px}
+table.t.sortable thead th::after{content:"⇅";margin-left:4px;opacity:.32;font-size:12px}
 table.t.sortable thead th:hover{color:var(--ink)}
 table.t.sortable thead th:hover::after{opacity:.7}
 table.t thead th[aria-sort]::after{opacity:1;color:var(--red-l)}
 table.t thead th[aria-sort="descending"]::after{content:"▾"}
 table.t thead th[aria-sort="ascending"]::after{content:"▴"}
-table.t tbody tr{transition:background .18s}
 table.t tbody tr:hover{background:var(--ctrl)}
 table.t tbody tr:last-child td{border-bottom:0}
-table.t .lead{font-weight:700}
-.cmp-tbl td.hl{color:var(--red-l);font-weight:750}
+table.t .lead{font-weight:600}
+.cmp-tbl td.hl{color:var(--ink-strong);font-weight:600}
 
 /* ---------- Filtri ---------- */
-.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
-.fgroup{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--glass-2);border:1px solid var(--stroke-2);
-  -webkit-backdrop-filter:var(--blur) var(--sat);backdrop-filter:var(--blur) var(--sat)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
+.fgroup{display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--card);border:1px solid var(--stroke-2)}
 /* su schermi stretti i gruppi vanno a capo: prima "Opposto" e "Libero" finivano fuori schermo, irraggiungibili */
 @media(max-width:640px){.fgroup{flex-wrap:wrap;max-width:100%;border-radius:var(--r-md)}}
-.chip{padding:6px 13px;border-radius:99px;font-size:12px;font-weight:650;color:var(--ink-3);transition:color .2s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease),transform .18s var(--ease);white-space:nowrap}
+.chip{padding:4px 12px;border-radius:var(--r-sm);font-size:13px;font-weight:500;color:var(--ink-3);white-space:nowrap}
 .chip:hover{color:var(--ink)}
-.chip[aria-pressed="true"]{background:var(--red-btn);color:#fff}
+.chip[aria-pressed="true"]{background:var(--ctrl-hi);color:var(--ink-strong)}
 .chip:focus-visible{outline:2px solid var(--red-l);outline-offset:2px}
-.search{flex:1;min-width:180px;max-width:280px;padding:9px 14px;border-radius:99px;font-size:13px;color:var(--ink);
-  background:var(--glass-2);border:1px solid var(--stroke-2);-webkit-backdrop-filter:var(--blur) var(--sat);backdrop-filter:var(--blur) var(--sat)}
-.search::placeholder{color:var(--ink-4)}
-.search:focus{outline:none;border-color:rgba(var(--red-rgb),.5);background:var(--ctrl-hi)}
+.search{flex:1;min-width:180px;max-width:280px;min-height:36px;padding:8px 12px;border-radius:var(--r-sm);font-size:14px;color:var(--ink);
+  background:var(--card);border:1px solid var(--stroke)}
+.search::placeholder{color:var(--ink-3)}
+.search:focus{outline:none;border-color:var(--stroke-hi)}
 .search:focus-visible{outline:2px solid var(--red-l);outline-offset:2px}
-.count{font-size:11.5px;color:var(--ink-3);margin-left:auto;white-space:nowrap}
+.count{font-size:12px;color:var(--ink-3);margin-left:auto;white-space:nowrap}
 
 /* ---------- Parziali (tabella partite) ---------- */
-.parz{display:inline-flex;gap:10px;white-space:nowrap}
-.parz .pz-w{color:var(--ink);font-weight:700}
-.parz .pz-l{color:var(--ink-4)}
+.parz{display:inline-flex;gap:12px;white-space:nowrap}
+.parz .pz-w{color:var(--ink);font-weight:600}
+.parz .pz-l{color:var(--ink-3)}
 
 /* ---------- Rosa ---------- */
 .roster{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}
@@ -607,66 +459,61 @@ table.t .lead{font-weight:700}
 /* Avatar: stesso fondo grigio "da studio" delle foto ufficiali, così chi ha la foto e chi
    non ce l'ha ancora stanno nella stessa famiglia. Senza foto: numero di maglia nel blu
    della divisa. Con la foto: il numero resta in un piccolo badge in basso a destra. */
-.avatar{position:relative;width:52px;height:52px;flex:0 0 52px;border-radius:14px;overflow:hidden;
-  background:linear-gradient(160deg,#E4E6EA,#C3C7CF);display:grid;place-items:center;
-  box-shadow:0 4px 14px rgba(0,0,0,.22),inset 0 0 0 1px rgba(255,255,255,.35)}
-.avatar span{font-size:21px;font-weight:850;color:#1B2440;letter-spacing:-.02em}
+.avatar{position:relative;width:52px;height:52px;flex:0 0 52px;border-radius:var(--r-md);overflow:hidden;
+  background:#D8DBE1;display:grid;place-items:center}
+.avatar span{font-size:20px;font-weight:600;color:#1B2440;}
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 8%}
 .avatar.has-img span{position:absolute;right:0;bottom:0;z-index:1;min-width:19px;height:17px;padding:0 4px;
-  border-top-left-radius:7px;background:var(--red-btn);color:#fff;font-size:10.5px;font-weight:800;
-  display:grid;place-items:center;letter-spacing:0;line-height:1}
-.ply-name{font-size:14.5px;font-weight:750;line-height:1.2;letter-spacing:-.01em;
+  border-top-left-radius:7px;background:#1B2440;color:#fff;font-size:12px;font-weight:600;
+  display:grid;place-items:center;line-height:1}
+.ply-name{font-size:14px;font-weight:600;line-height:1.2;
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.ply-role{font-size:11px;color:var(--ink-3);margin-top:3px;line-height:1.35;
+.ply-role{font-size:12px;color:var(--ink-3);margin-top:3px;line-height:1.35;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ply-role+.ply-role{margin-top:0;color:var(--ink-4)}
-.ply-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;padding-top:13px;border-top:1px solid var(--stroke-2)}
-.ply-stats div{text-align:center}
-.ply-stats b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em}
-.ply-stats small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-4);font-weight:600}
+.ply-role+.ply-role{margin-top:0;color:var(--ink-3)}
+.ply-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--stroke-2)}
+.ply-stats div{text-align:left}
+.ply-stats b{display:block;font-size:16px;font-weight:600;}
+.ply-stats small{font-size:12px;color:var(--ink-3);font-weight:500}
 
 /* ---------- Podio ---------- */
 .podium{display:grid;gap:0}
-.pod{display:flex;align-items:center;gap:12px;padding:11px 13px;border-top:1px solid var(--stroke-2)}
-/* il primo è l'unico riquadro: segna il vincitore, gli altri sono righe */
-.pod.p1{border-radius:var(--r-sm);border:1px solid rgba(var(--red-rgb),.34);margin-bottom:4px}
-.pod.p1+.pod{border-top:0}
-.pod .rk{width:26px;flex:0 0 26px;text-align:center;font-size:15px;font-weight:800}
-.pod .nm{font-size:13.5px;font-weight:650;line-height:1.2;min-width:0}
-.pod .nm small{display:block;font-size:11px;color:var(--ink-4);font-weight:500;margin-top:2px}
-.pod .vl{margin-left:auto;font-size:18px;font-weight:850;letter-spacing:-.02em}
-.pod.p1{background:rgba(var(--red-rgb),.12);border-color:rgba(var(--red-rgb),.34)}
-.pod.p1 .vl{color:var(--red-l)}
+.pod{display:flex;align-items:center;gap:12px;padding:12px 12px;border-top:1px solid var(--stroke-2)}
+.pod:first-child{border-top:0}
+.pod .rk{width:16px;flex:0 0 16px;text-align:right;font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.pod .nm .stella{margin:0 0 0 8px}
+.pod .nm{font-size:14px;font-weight:500;line-height:1.2;min-width:0}
+.pod .nm small{display:block;font-size:12px;color:var(--ink-3);font-weight:500;margin-top:2px}
+.pod .vl{margin-left:auto;font-size:18px;font-weight:600;}
+.pod.p1 .vl{font-size:24px;color:var(--ink-strong)}
 
 /* ---------- Legenda dei grafici ---------- */
-.legenda{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:center;margin:0 0 var(--s3);
-  padding:var(--s2) var(--s3);border-radius:var(--r-sm);
-  background:var(--glass-2);border:1px solid var(--stroke-2)}
-.legenda span{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-2)}
+.legenda{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:0 0 12px}
+.legenda span{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2)}
 .legenda i{width:13px;height:13px;border-radius:4px;flex:0 0 13px;border:1px solid}
-.legenda i.sopra{background:rgba(var(--red-rgb),.70);border-color:#E74C50}
-.legenda i.sotto{background:rgba(var(--blue-rgb),.55);border-color:#4C74B0}
-.legenda .nota{margin-left:auto;font-size:11px;color:var(--ink-4);font-style:italic}
+.legenda i.sopra{background:#E74C50;border-color:#E74C50}
+.legenda i.sotto{background:#4C74B0;border-color:#4C74B0}
+.legenda .nota{margin-left:auto;font-size:12px;color:var(--ink-3);}
 @media(max-width:640px){.legenda .nota{margin-left:0;flex-basis:100%}}
 
 /* ---------- Intestazione della scheda giocatore ---------- */
-.ply-hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;
-  padding:16px;margin-bottom:18px;border-radius:var(--r-md);
-  background:var(--tint);border:1px solid var(--tint-st)}
+.ply-hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  padding:16px;margin-bottom:20px;border-radius:var(--r-md);
+  background:var(--card-2);border:1px solid var(--stroke)}
 .ply-shot{position:relative;width:132px;height:132px;flex:0 0 132px;border-radius:var(--r-md);overflow:hidden;
-  background:linear-gradient(160deg,#E4E6EA,#C3C7CF);
-  display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.42)}
+  background:#D8DBE1;
+  display:grid;place-items:center}
 .ply-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
-.ply-shot .nn{font-size:46px;font-weight:900;color:#1B2440;letter-spacing:-.04em;line-height:1}
-.ply-shot .tag{position:absolute;left:0;bottom:0;right:0;padding:5px 9px;font-size:11px;font-weight:800;letter-spacing:.04em;
+.ply-shot .nn{font-size:40px;font-weight:600;color:#1B2440;line-height:1}
+.ply-shot .tag{position:absolute;left:0;bottom:0;right:0;padding:4px 8px;font-size:12px;font-weight:600;
   background:linear-gradient(0deg,rgba(11,13,20,.86),rgba(11,13,20,0));text-align:left;color:#fff}
 .ply-id{min-width:190px;flex:1}
-.ply-id .nm{font-size:24px;font-weight:800;letter-spacing:0;line-height:1.1}
-.ply-id .rl{font-size:12.5px;color:var(--ink-3);margin-top:5px}
-.ply-id .kv{display:flex;gap:16px;flex-wrap:wrap;margin-top:13px}
+.ply-id .nm{font-size:24px;font-weight:600;line-height:1.1}
+.ply-id .rl{font-size:13px;color:var(--ink-3);margin-top:4px}
+.ply-id .kv{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
 .ply-id .kv div{min-width:56px}
-.ply-id .kv b{display:block;font-size:21px;font-weight:850;letter-spacing:-.02em}
-.ply-id .kv small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-4);font-weight:700}
+.ply-id .kv b{display:block;font-size:20px;font-weight:600;}
+.ply-id .kv small{font-size:12px;color:var(--ink-3);font-weight:600}
 @media(max-width:520px){.ply-shot{width:104px;height:104px;flex:0 0 104px}.ply-id .nm{font-size:20px}}
 
 /* ---------- Modale su schermi piccoli ---------- */
@@ -680,11 +527,11 @@ table.t .lead{font-weight:700}
   }
   dialog.modal[open]{animation:sheetIn .38s var(--ease-out) both}
   dialog.modal.closing{animation:sheetOut .22s ease both}
-  .modal-head{padding:20px 16px 13px}
-  .modal-head h2{font-size:17px}
-  .modal-body{padding:16px 16px 30px;max-height:calc(92dvh - 76px)}
+  .modal-head{padding:20px 16px 12px}
+  .modal-head h2{font-size:16px}
+  .modal-body{padding:16px 16px 32px;max-height:calc(92dvh - 76px)}
   /* niente maniglia: suggerirebbe un trascinamento che la finestra non ha */
-  .ply-hero{gap:14px;padding:13px}
+  .ply-hero{gap:16px;padding:12px}
   .ply-id{min-width:140px}
   .ply-id .kv{gap:12px}
   .ply-id .kv b{font-size:18px}
@@ -692,8 +539,8 @@ table.t .lead{font-weight:700}
   .tbl-scroll{margin:0 -16px;padding:0 16px}
   table.t{min-width:460px;font-size:12px}
   table.t th,table.t td{padding:8px}
-  .art ul.referto{grid-template-columns:1fr 1fr;gap:6px}
-  .art ul.referto li{padding:9px 11px;font-size:11.5px}
+  .art ul.referto{grid-template-columns:1fr 1fr;gap:8px}
+  .art ul.referto li{padding:8px 12px;font-size:12px}
   .art ul.referto li b{font-size:15px}
   .chart-box{height:250px}
   .chart-box.sq{height:270px}
@@ -702,35 +549,35 @@ table.t .lead{font-weight:700}
 @keyframes sheetOut{to{opacity:0;transform:translateY(40px)}}
 
 /* ---------- Partite ---------- */
-.res{flex:0 0 auto;font-size:16px;font-weight:850;padding:5px 11px;border-radius:var(--r-xs);letter-spacing:-.02em}
-.res.w{background:var(--win-bg);color:var(--win);border:1px solid var(--win-st)}
-.res.l{background:var(--loss-bg);color:var(--loss);border:1px solid var(--loss-st)}
+.res{flex:0 0 auto;font-size:16px;font-weight:600;padding:4px 12px;border-radius:var(--r-sm);}
+.res.w{background:var(--win-bg);color:var(--win);border:1px solid var(--stroke)}
+.res.l{background:var(--loss-bg);color:var(--loss);border:1px solid var(--stroke)}
 .res.sm{display:inline-block;font-size:13px;padding:3px 8px}
 /* righe cliccabili del tabellone */
 table.t tr.riga{cursor:pointer}
 table.t tr.riga:focus-visible{outline:2px solid var(--red-l);outline-offset:-2px}
-.chip.reset{background:var(--ctrl);border:1px solid var(--stroke-2);color:var(--ink-2);font-size:11.5px;padding:6px 12px}
+.chip.reset{background:var(--ctrl);border:1px solid var(--stroke-2);color:var(--ink-2);font-size:12px;padding:8px 12px}
 .chip.reset:hover{background:var(--ctrl-hi);color:var(--ink)}
-.pip{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.pip{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
 /* colore del campionato: primo rosso, secondo blu, gli altri grigi */
 .pip.k0{background:var(--red)} .pip.k1{background:var(--blue)} .pip.k2{background:var(--ink-3)}
 
 /* ---------- Gazzetta ---------- */
 .gz{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
-.gz-card{padding:18px;border-radius:var(--r-md);text-align:left;width:100%;display:flex;flex-direction:column;gap:9px}
-.gz-kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4);font-weight:700}
-.gz-score{font-size:19px;font-weight:850;letter-spacing:-.02em}
-.gz-title{font-size:14.5px;font-weight:700;line-height:1.35;color:var(--ink);letter-spacing:-.01em}
-.gz-mvp{margin-top:auto;padding-top:11px;border-top:1px solid var(--stroke-2);font-size:11.5px;color:var(--ink-3)}
-.gz-mvp b{color:var(--ink);font-weight:650}
-.gz-feature{grid-column:1/-1;background:var(--tint);border-color:var(--tint-st)}
+.gz-card{padding:20px;border-radius:var(--r-md);text-align:left;width:100%;display:flex;flex-direction:column;gap:8px}
+.gz-kicker{font-size:12px;color:var(--ink-3);font-weight:600}
+.gz-score{font-size:20px;font-weight:600;}
+.gz-title{font-size:14px;font-weight:600;line-height:1.35;color:var(--ink);}
+.gz-mvp{margin-top:auto;padding-top:12px;border-top:1px solid var(--stroke-2);font-size:12px;color:var(--ink-3)}
+.gz-mvp b{color:var(--ink);font-weight:500}
+.gz-feature{grid-column:1/-1;background:var(--card-2);border-color:var(--stroke)}
 
 /* ---------- Articolo lungo, disteso nella pagina ---------- */
 .lettura{padding:clamp(24px,4vw,44px)}
 .lettura-head{max-width:68ch;margin:0 auto var(--s6);padding-bottom:var(--s4);border-bottom:1px solid var(--stroke-2)}
-.lettura-head h3{margin:6px 0 0;font-family:var(--font-display);font-stretch:88%;word-spacing:.06em;font-size:clamp(26px,3.6vw,36px);
-  font-weight:700;letter-spacing:.005em;line-height:1.1}
-.lettura-head h3 em{font-style:normal;color:var(--red-t)}
+.lettura-head h3{margin:8px 0 0;font-family:var(--font-display);font-stretch:88%;word-spacing:.06em;font-size:clamp(26px,3.6vw,36px);
+  font-weight:600;line-height:1.1}
+.lettura-head h3 em{font-style:normal}
 .lettura .art{max-width:68ch;margin:0 auto}
 .lettura .art h4{margin-top:var(--s8)}
 .lettura .art .occhiello{font-size:20px}
@@ -742,64 +589,62 @@ dialog.modal{
   width:min(820px,calc(100vw - 28px));max-width:calc(100vw - 28px);
   max-height:min(88vh,calc(100dvh - 32px));
   padding:0;border:1px solid var(--stroke);border-radius:var(--r-lg);
-  background:var(--panel-bg);-webkit-backdrop-filter:var(--blur) var(--sat);backdrop-filter:var(--blur) var(--sat);
+  background:var(--card);
   color:var(--ink);box-shadow:var(--sh-hi),0 30px 90px rgba(0,0,0,.35);overflow:hidden;
 }
-dialog.modal::backdrop{background:var(--backdrop);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-.modal-head{position:sticky;top:0;z-index:3;display:flex;align-items:flex-start;gap:14px;padding:20px 22px 16px;
-  background:var(--panel-head);-webkit-backdrop-filter:var(--blur) var(--sat);backdrop-filter:var(--blur) var(--sat);border-bottom:1px solid var(--stroke-2)}
-.modal-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:0;line-height:1.2}
-.modal-head p{margin:6px 0 0;font-size:12px;color:var(--ink-3)}
-.share{margin-left:auto;flex:0 0 auto;height:34px;padding:0 12px;border-radius:10px;font-size:12.5px;font-weight:700;
-  background:var(--ctrl);border:1px solid var(--stroke-2);color:var(--ink-2);white-space:nowrap;
-  transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+dialog.modal::backdrop{background:var(--backdrop);}
+.modal-head{position:sticky;top:0;z-index:3;display:flex;align-items:flex-start;gap:16px;padding:20px 24px 16px;
+  background:var(--card);border-bottom:1px solid var(--stroke-2)}
+.modal-head h2{margin:0;font-size:20px;font-weight:600;line-height:1.2}
+.modal-head p{margin:8px 0 0;font-size:12px;color:var(--ink-3)}
+.share{margin-left:auto;flex:0 0 auto;height:34px;padding:0 12px;border-radius:var(--r-sm);font-size:13px;font-weight:600;
+  background:var(--ctrl);border:1px solid var(--stroke-2);color:var(--ink-2);white-space:nowrap}
 .share:hover{background:var(--ctrl-hi);color:var(--ink)}
-.share.ok{color:var(--win);border-color:var(--win-st)}
+.share.ok{color:var(--win);border-color:var(--stroke)}
 .share+.x{margin-left:8px}
-.x{margin-left:auto;flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
-  background:var(--ctrl);border:1px solid var(--stroke-2);font-size:17px;line-height:1;transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
-.x:hover{background:rgba(var(--red-rgb),.22);border-color:rgba(var(--red-rgb),.4)}
-.modal-body{padding:20px 22px 26px;overflow-y:auto;overflow-x:hidden;max-height:calc(88vh - 84px);overscroll-behavior:contain}
+.x{margin-left:auto;flex:0 0 34px;width:34px;height:34px;border-radius:var(--r-sm);display:grid;place-items:center;
+  background:var(--ctrl);border:1px solid var(--stroke-2)}
+.x:hover{background:var(--ctrl-hi)}
+.modal-body{padding:20px 24px 28px;overflow-y:auto;overflow-x:hidden;max-height:calc(88vh - 84px);overscroll-behavior:contain}
 .modal-body,.modal-head h2{overflow-wrap:anywhere}
 .modal-body::-webkit-scrollbar{width:9px}
-.modal-body::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:99px}
+.modal-body::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:var(--r-sm)}
 
 /* Articolo */
-.art h3,.art h4{margin:26px 0 10px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-s);font-weight:800}
+.art h3,.art h4{margin:32px 0 12px;font-size:16px;line-height:1.3;color:var(--ink);font-weight:600}
 .art h3:first-child,.art h4:first-child{margin-top:0}
-.art .occhiello{font-size:17px;font-weight:750;line-height:1.35;letter-spacing:-.015em;margin:0 0 14px}
+.art .occhiello{font-size:20px;color:var(--ink);font-weight:600;line-height:1.35;margin:0 0 16px}
 /* righe di lettura: 68 caratteri, non 95 */
 .art .occhiello,.art p,.art .quote{max-width:68ch}
 .art p{margin:0 0 var(--s3);font-size:15px;line-height:1.72;color:var(--ink-2)}
-.art .quote{margin:18px 0;padding:14px 18px;border-left:3px solid var(--red);border-radius:0 var(--r-sm) var(--r-sm) 0;
-  background:rgba(var(--red-rgb),.09);font-size:14px;font-style:italic;color:var(--ink)}
-.art ul.referto{list-style:none;margin:0;padding:0;display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
-.art ul.referto li{padding:10px 13px;border-radius:var(--r-sm);background:var(--glass-2);border:1px solid var(--stroke-2);font-size:12.5px;color:var(--ink-2)}
-.art ul.referto li b{display:block;color:var(--ink);font-size:17px;font-weight:800;margin-top:2px;letter-spacing:-.02em}
-.pagella{padding:14px 16px;border-radius:var(--r-sm);background:var(--glass-2);border:1px solid var(--stroke-2);margin-bottom:9px}
-.pagella .ph{display:flex;align-items:baseline;gap:9px;margin-bottom:6px;flex-wrap:wrap}
-.pagella .pnm{font-size:14.5px;font-weight:750}
-.pagella .prl{font-size:11px;color:var(--ink-4)}
-.pagella .pvt{margin-left:auto;font-size:19px;font-weight:850;letter-spacing:-.03em;color:var(--red-l)}
-.pagella p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink-2)}
-.pagella.mvp{background:var(--tint);border-color:var(--tint-st)}
-.top-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-.top-list li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--r-sm);background:var(--glass-2);border:1px solid var(--stroke-2);font-size:13px}
-.top-list li .m{margin-left:auto;color:var(--ink-3);font-size:11.5px;text-align:right}
+.art .quote{margin:20px 0;padding:0 0 0 16px;border-left:2px solid var(--stroke-hi);font-size:16px;line-height:1.5;color:var(--ink)}
+.art ul.referto{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.art ul.referto li{padding:12px 12px;border-radius:var(--r-sm);background:var(--card-2);border:1px solid var(--stroke-2);font-size:13px;color:var(--ink-2)}
+.art ul.referto li b{display:block;color:var(--ink);font-size:16px;font-weight:600;margin-top:2px;}
+.pagella{padding:16px 16px;border-radius:var(--r-sm);background:var(--card-2);border:1px solid var(--stroke-2);margin-bottom:8px}
+.pagella .ph{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.pagella .pnm{font-size:14px;font-weight:600}
+.pagella .prl{font-size:12px;color:var(--ink-3)}
+.pagella .pvt{margin-left:auto;font-size:20px;font-weight:600;color:var(--ink-strong)}
+.pagella p{margin:0;font-size:14px;line-height:1.6;color:var(--ink-2)}
+.pagella.mvp{background:var(--card-2);border-color:var(--stroke)}
+.top-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.top-list li{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:var(--r-sm);background:var(--card-2);border:1px solid var(--stroke-2);font-size:13px}
+.top-list li .m{margin-left:auto;color:var(--ink-3);font-size:12px;text-align:right}
 
 /* ---------- Footer ---------- */
-footer.ft{padding:44px 0 54px;border-top:1px solid var(--stroke-2);margin-top:36px;text-align:center}
-.ft-mark{font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
-.ft-sub{margin-top:10px;font-size:11.5px;color:var(--ink-4);line-height:1.7}
+footer.ft{padding:44px 0 56px;border-top:1px solid var(--stroke-2);margin-top:36px;text-align:center}
+.ft-mark{font-family:var(--font-display);font-stretch:88%;font-size:16px;font-weight:600;color:var(--ink-2)}
+.ft-sub{margin-top:12px;font-size:12px;color:var(--ink-3);line-height:1.7}
 .ft-link{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--stroke);padding-bottom:1px}
 .ft-link:hover{color:var(--ink);border-color:var(--red)}
 
-.empty{padding:34px 20px;text-align:center;color:var(--ink-3);font-size:13.5px}
-.note{padding:13px 16px;border-radius:var(--r-sm);background:rgba(var(--blue-rgb),.10);border:1px solid rgba(var(--blue-rgb),.28);
-  font-size:12.5px;color:var(--ink-2);line-height:1.6}
-.to-top{position:fixed;right:18px;bottom:18px;z-index:50;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
-  background:var(--glass-hi);border:1px solid var(--stroke);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;transform:translateY(10px)}
+.empty{padding:36px 20px;text-align:center;color:var(--ink-3);font-size:14px}
+.note{padding:12px 16px;border-radius:var(--r-sm);background:var(--card-2);border:1px solid var(--stroke);
+  font-size:13px;color:var(--ink-2);line-height:1.6}
+.to-top{position:fixed;right:16px;bottom:16px;z-index:50;width:44px;height:44px;border-radius:var(--r-sm);display:grid;place-items:center;
+  background:var(--ctrl);border:1px solid var(--stroke);opacity:0;pointer-events:none;transform:translateY(8px)}
+.to-top:hover{background:var(--ctrl-hi)}
 .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
 /* ---------- Dispositivi touch: bersagli di almeno 44px ---------- */
 @media (pointer:coarse){
@@ -812,138 +657,104 @@ footer.ft{padding:44px 0 54px;border-top:1px solid var(--stroke-2);margin-top:36
   .to-top{width:44px;height:44px}
   .search{min-height:44px}
   .ft-link{display:inline-block;padding:12px 0 1px}
-  table.t.sortable thead th{padding-top:14px;padding-bottom:14px}
-  table.t tr.riga td{padding-top:13px;padding-bottom:13px}
+  table.t.sortable thead th{padding-top:16px;padding-bottom:16px}
+  table.t tr.riga td{padding-top:12px;padding-bottom:12px}
 }
-@media print{#mesh,#grain,header.nav,.to-top{display:none}body{background:#fff;color:#000}}
+@media print{header.nav,.to-top{display:none}body{background:#fff;color:#000}}
 /* ---------- confronto fra giocatori ---------- */
 .cf-pick{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--s3);align-items:end;margin-bottom:var(--s4)}
-.cf-pick label{display:flex;flex-direction:column;gap:6px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.cf-pick label{display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:600}
 .cf-pick label.a{color:var(--red-l)} .cf-pick label.b{color:var(--blue-l)}
-.cf-sel{-webkit-appearance:none;appearance:none;font:inherit;font-size:14px;font-weight:650;color:var(--ink);letter-spacing:0;text-transform:none;
-  padding:10px 34px 10px 14px;border-radius:var(--r-sm);border:1px solid var(--stroke);background:var(--ctrl) no-repeat right 12px center/10px 6px;
+.cf-sel{-webkit-appearance:none;appearance:none;font:inherit;font-size:14px;font-weight:500;color:var(--ink);text-transform:none;
+  padding:12px 36px 12px 16px;border-radius:var(--r-sm);border:1px solid var(--stroke);background:var(--ctrl) no-repeat right 12px center/10px 6px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23999' stroke-width='1.6'/%3E%3C/svg%3E");cursor:pointer;width:100%}
 .cf-pick label.a .cf-sel{border-color:rgba(var(--red-rgb),.55)} .cf-pick label.b .cf-sel{border-color:rgba(var(--blue-rgb),.7)}
 .cf-sel:focus-visible,.cf-swap:focus-visible{outline:2px solid var(--red-l);outline-offset:2px}
 .cf-sel option,.cf-sel optgroup{color:#141924;background:#fff}
-.cf-swap{width:42px;height:42px;border-radius:99px;border:1px solid var(--stroke);background:var(--ctrl);color:var(--ink);font-size:17px;cursor:pointer}
+.cf-swap{display:grid;place-items:center;width:42px;height:42px;border-radius:var(--r-sm);border:1px solid var(--stroke);background:var(--ctrl);color:var(--ink);font-size:16px;cursor:pointer}
 .cf-swap:hover{background:var(--ctrl-hi)}
-.cf-sugg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 var(--s4);font-size:12px;color:var(--ink-3)}
-.cf-sugg button{padding:4px 11px;border-radius:99px;border:1px solid rgba(var(--blue-rgb),.5);background:transparent;color:var(--ink-2);font:inherit;font-size:12px;font-weight:650;cursor:pointer}
-.cf-sugg button:hover{background:rgba(var(--blue-rgb),.18);color:var(--ink)}
+.cf-sugg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 var(--s4);font-size:12px;color:var(--ink-3)}
+.cf-sugg button{padding:4px 12px;border-radius:var(--r-sm);border:1px solid var(--stroke);background:transparent;color:var(--ink-2);font:inherit;font-size:12px;font-weight:500;cursor:pointer}
+.cf-sugg button:hover{background:var(--ctrl);color:var(--ink)}
 .cf-heads{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-bottom:var(--s4)}
-.cf-head{display:flex;gap:14px;align-items:center;padding:var(--s4);border-radius:var(--r-md);border-top:3px solid}
+.cf-head{display:flex;gap:16px;align-items:center;padding:16px;border-top-width:2px}
 .cf-head.a{border-top-color:var(--red)} .cf-head.b{border-top-color:var(--blue)}
-.cf-head .nm{font-family:var(--font-display);font-size:19px;font-weight:800;line-height:1.15;color:var(--ink-strong)}
-.cf-head .rl{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.cf-head .nm{font-family:var(--font-display);font-size:20px;font-weight:600;line-height:1.15;color:var(--ink-strong)}
+.cf-head .rl{font-size:13px;color:var(--ink-3);margin-top:3px}
 .cf-verdetto{padding:var(--s5);border-radius:var(--r-md);margin-bottom:var(--s4)}
 .cf-verdetto p{margin:0 0 8px;font-size:14px;line-height:1.55;color:var(--ink-2)}
 .cf-verdetto p:last-child{margin-bottom:0}
-.cf-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--stroke-2)}
-.cf-score>div{display:flex;align-items:baseline;gap:10px}
+.cf-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--stroke-2)}
+.cf-score>div{display:flex;align-items:baseline;gap:12px}
 .cf-score .sa{justify-content:flex-end;text-align:right} .cf-score .sb{flex-direction:row-reverse;justify-content:flex-end}
-.cf-score .n{font-family:var(--font-display);font-weight:800;font-size:38px;line-height:1}
+.cf-score .n{font-family:var(--font-display);font-weight:600;font-size:32px;line-height:1}
 .cf-score .n.a{color:var(--red-l)} .cf-score .n.b{color:var(--blue-l)}
-.cf-score .lbl{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.2}
-.cf-score .pari{color:var(--ink-4);letter-spacing:.08em}
-.cf-score .cf-x{display:block;white-space:nowrap;font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase;text-align:center;line-height:1.4}
+.cf-score .lbl{font-size:14px;font-weight:600;color:var(--ink-2);line-height:1.2}
+.cf-score .pari{color:var(--ink-3);}
+.cf-score .cf-x{display:block;white-space:nowrap;font-size:12px;font-weight:600;color:var(--ink-3);text-align:center;line-height:1.4}
 .cf-group{padding:var(--s4) var(--s5);border-radius:var(--r-md);margin-bottom:var(--s3)}
-.cf-group h3{margin:0 0 6px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-s);font-weight:800}
-.cf-row{display:grid;grid-template-columns:1fr minmax(150px,1.1fr) 1fr;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--stroke-2)}
+.cf-group h3{margin:0 0 8px;font-size:16px;color:var(--ink);font-weight:600}
+.cf-row{display:grid;grid-template-columns:1fr minmax(150px,1.1fr) 1fr;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--stroke-2)}
 .cf-row:first-of-type{border-top:0}
-.cf-lab{text-align:center;font-size:13px;font-weight:650;color:var(--ink)}
-.cf-lab small{display:block;font-size:11px;font-weight:500;color:var(--ink-4);margin-top:2px}
-.cf-v{display:flex;flex-direction:column;gap:5px}
+.cf-lab{text-align:center;font-size:13px;font-weight:500;color:var(--ink)}
+.cf-lab small{display:block;font-size:12px;font-weight:500;color:var(--ink-3);margin-top:2px}
+.cf-v{display:flex;flex-direction:column;gap:4px}
 .cf-v.a{align-items:flex-end;text-align:right} .cf-v.b{align-items:flex-start}
-.cf-num{font-size:17px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
+.cf-num{font-size:16px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
 .cf-v.a .cf-num{flex-direction:row-reverse}
-.cf-num .w{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:99px}
-.cf-v.a .w{background:rgba(var(--red-rgb),.18);color:var(--red-l)} .cf-v.b .w{background:rgba(var(--blue-rgb),.22);color:var(--blue-l)}
-.cf-v.win .cf-num{color:var(--ink-strong);font-weight:800}
-.cf-v.off .cf-num{font-size:13px;font-weight:550;color:var(--ink-4);font-style:italic}
-.cf-bar{height:7px;width:100%;border-radius:99px;background:var(--stroke-2);overflow:hidden;display:flex}
+.cf-num .w{font-size:12px;font-weight:500}
+.cf-v.a .w{color:var(--red-l)} .cf-v.b .w{color:var(--blue-l)}
+.cf-v.win .cf-num{color:var(--ink-strong);font-weight:600}
+.cf-v.off .cf-num{font-size:13px;font-weight:500;color:var(--ink-3);}
+.cf-bar{height:4px;width:100%;border-radius:2px;background:var(--ctrl-hi);overflow:hidden;display:flex}
 .cf-v.a .cf-bar{justify-content:flex-end}
-.cf-bar i{display:block;height:100%;border-radius:99px;transition:width .5s var(--ease-out)}
+.cf-bar i{display:block;height:100%;border-radius:2px}
 .cf-v.a .cf-bar i{background:rgba(var(--red-rgb),.45)} .cf-v.b .cf-bar i{background:rgba(var(--blue-rgb),.5)}
 .cf-v.a.win .cf-bar i{background:var(--red)} .cf-v.b.win .cf-bar i{background:var(--blue)}
 .cf-row.neutro .cf-bar i{background:var(--stroke-hi)!important}
-.cf-rel{font-size:11px;color:var(--ink-4)}
+.cf-rel{font-size:12px;color:var(--ink-3)}
 .cf-rel .su{color:var(--win)} .cf-rel .giu{color:var(--loss)}
-.cf-key{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:99px;margin:3px 2px 0;border:1px solid}
-.cf-key.a{color:var(--red-l);border-color:rgba(var(--red-rgb),.45)} .cf-key.b{color:var(--blue-l);border-color:rgba(var(--blue-rgb),.55)}
+.cf-key{display:inline-block;font-size:12px;margin:4px 4px 0}
+.cf-key.a{color:var(--red-l)} .cf-key.b{color:var(--blue-l)}
 @media(max-width:640px){
-  .cf-score{gap:10px}.cf-score .n{font-size:32px}.cf-score>div{flex-direction:column-reverse;align-items:flex-end;gap:2px}.cf-score .sb{flex-direction:column-reverse;align-items:flex-start}.cf-score .lbl{font-size:12.5px}
-  .cf-pick{grid-template-columns:1fr;gap:8px}.cf-pick .cf-swap{justify-self:center;width:40px;height:40px;transform:rotate(90deg)}
-  .cf-pick .cf-swap:active{transform:rotate(90deg) scale(.92)}
-  .cf-heads{gap:8px}.cf-head{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}.cf-head .nm{font-size:16px}
+  .cf-score{gap:12px}.cf-score .n{font-size:32px}.cf-score>div{flex-direction:column-reverse;align-items:flex-end;gap:2px}.cf-score .sb{flex-direction:column-reverse;align-items:flex-start}.cf-score .lbl{font-size:13px}
+  .cf-pick{grid-template-columns:1fr;gap:8px}.cf-pick .cf-swap{justify-self:center;width:40px;height:40px}
+  .cf-heads{gap:8px}.cf-head{display:flex;gap:16px;align-items:center;padding:16px;border-top-width:2px}.cf-head .nm{font-size:16px}
   .cf-group{padding:var(--s3) var(--s4)}
-  .cf-row{grid-template-columns:1fr 1fr;grid-template-areas:"l l" "a b";row-gap:6px}
+  .cf-row{grid-template-columns:1fr 1fr;grid-template-areas:"l l" "a b";row-gap:8px}
   .cf-lab{grid-area:l}.cf-v.a{grid-area:a}.cf-v.b{grid-area:b}
 }
 /* ============================================================
-   RIFINITURA E MOVIMENTO (dicembre 2026)
-   Ogni animazione ha un motivo: entrata dei contenuti mentre si scorre,
-   riscontro al tocco, passaggio di stato. Con "riduci movimento" tutto è fermo.
+   RIFINITURA E MOVIMENTO
    ============================================================ */
 /* barra di avanzamento della lettura: solo dove il browser la calcola da sé, senza script */
 #progresso{position:fixed;top:0;left:0;right:0;height:2px;z-index:120;pointer-events:none;
-  background:linear-gradient(90deg,var(--red),var(--red-l));transform-origin:0 50%;transform:scaleX(0);opacity:0}
+  background:var(--ink-3);transform-origin:0 50%;transform:scaleX(0);opacity:0}
 @supports (animation-timeline: scroll()){
   #progresso{opacity:1;animation:progresso linear both;animation-timeline:scroll(root)}
   @keyframes progresso{to{transform:scaleX(1)}}
 }
-/* comparsa delle card mentre si scorre */
-.rv{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .7s var(--ease-out),transform .8s var(--ease-out);transition-delay:var(--rv-d,0s)}
-.rv.rv-in{opacity:1;transform:none}
-/* titolo della hero: le due righe entrano in sequenza, la linea si disegna */
-.wordmark .w1{animation:wmIn .9s var(--ease-out) .08s both}
-.wordmark .w2{animation:wmIn .9s var(--ease-out) .22s both}
-.wordmark::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--red);opacity:.0;pointer-events:none}
-@keyframes wmIn{from{opacity:0;transform:translateY(14px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-.hero-sub{animation:riseIn .8s var(--ease-out) .34s both}
-#heroBadges{animation:riseIn .8s var(--ease-out) .44s both}
-/* indicatore che scivola sotto la voce di menu attiva (solo su schermo largo) */
-nav.links{position:relative;isolation:isolate}
-nav.links .nav-pill{position:absolute;top:4px;left:0;height:calc(100% - 8px);border-radius:99px;background:var(--red-btn);z-index:-1;
-  box-shadow:0 4px 14px rgba(var(--red-rgb),.35);transition:transform .5s var(--ease-out),width .5s var(--ease-out),opacity .3s;opacity:0;pointer-events:none}
+.hero-card{animation:riseIn .5s var(--ease) both}
+/* riga che scivola sotto la voce di menu attiva (solo su schermo largo) */
+nav.links{position:relative}
+nav.links .nav-pill{position:absolute;bottom:-12px;left:0;height:2px;background:var(--red);
+  transition:transform .3s var(--ease);opacity:0;pointer-events:none}
 nav.links.has-pill .nav-pill{opacity:1}
-nav.links.has-pill a.on{background:transparent;box-shadow:none}
-nav.links.has-pill a{position:relative}
-/* luce che segue il puntatore sulle card cliccabili (mouse e trackpad) */
-@media (hover:hover) and (pointer:fine){
-  .glass.link{position:relative}
-  .glass.link::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
-    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(var(--red-rgb),.16),transparent 42%);transition:opacity .35s var(--ease)}
-  .glass.link:hover::after{opacity:1}
-}
-/* pulsanti e chip: piccolo affondo al tocco */
-.chip,.cf-swap,.tgl,.burger,.cal-piu,.to-top{transition:transform .18s var(--ease),background .3s var(--ease),color .2s var(--ease),box-shadow .3s var(--ease)}
-.cf-swap:active,.tgl:active,.burger:active,.cal-piu:active{transform:scale(.94)}
-@media (hover:hover) and (min-width:641px){.cf-swap:hover{transform:rotate(180deg)}}
-.cf-swap{transition:transform .5s var(--ease-out),background .25s}
-/* barre del confronto: crescono dal centro verso l'esterno */
-.cf-bar i{animation:barra .9s var(--ease-out) both;transform-origin:left center}
-.cf-v.a .cf-bar i{transform-origin:right center}
-@keyframes barra{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.cf-row{animation:cardIn .5s var(--ease) both;animation-delay:calc(var(--i,0) * 40ms)}
-/* risultati "le ultime 5": entrano uno alla volta */
-.res{animation:popIn .45s var(--ease-out) both}
-.cf-forma .res:nth-child(2),.cf-res .res:nth-child(2){animation-delay:.05s}
-.cf-res .res:nth-child(3){animation-delay:.1s}.cf-res .res:nth-child(4){animation-delay:.15s}.cf-res .res:nth-child(5){animation-delay:.2s}
-@keyframes popIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+/* pulsanti: piccolo affondo al tocco */
+.chip,.cf-swap,.tgl,.burger,.cal-piu,.to-top,.x,.share,.hero-vai{transition:transform .14s var(--ease),background .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease),opacity .2s var(--ease)}
+.chip:active,.cf-swap:active,.tgl:active,.burger:active,.cal-piu:active,.hero-vai:active{transform:scale(.97)}
 /* calendario: le altre partite si aprono a comando */
-.cal-piu{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:700;
+.cal-piu{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 16px;border-radius:var(--r-sm);font-size:13px;font-weight:500;
   color:var(--ink);background:var(--ctrl);border:1px solid var(--stroke)}
 .cal-piu:hover{background:var(--ctrl-hi)}
-.cal-piu .fr{display:inline-block;transition:transform .4s var(--ease-out)}
+.cal-piu .fr{transition:transform .2s var(--ease)}
 .cal-piu[aria-expanded="true"] .fr{transform:rotate(180deg)}
-.cal-extra{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease-out)}
-.cal-extra>ul{overflow:hidden;min-height:0}
-.cal-extra.open{grid-template-rows:1fr}
-.cal-extra>ul>li:first-child{border-top:1px solid var(--stroke-2);padding-top:11px}
+.cal-extra{display:none}
+.cal-extra.open{display:block;animation:paneIn .3s var(--ease) both}
+.cal-extra>ul>li:first-child{border-top:1px solid var(--stroke-2);padding-top:12px}
 /* cambio tema con una tendina circolare che parte dal pulsante */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-::view-transition-new(root){animation:temaIn .6s var(--ease-out) both}
+::view-transition-new(root){animation:temaIn .4s var(--ease-out) both}
 @keyframes temaIn{from{clip-path:circle(0 at var(--vt-x,100%) var(--vt-y,0))}to{clip-path:circle(var(--vt-r,150vmax) at var(--vt-x,100%) var(--vt-y,0))}}
 
 /* ---------- telefono ---------- */
@@ -952,21 +763,21 @@ nav.links.has-pill a{position:relative}
   .search,.cf-sel,.stag{font-size:16px}
   .search{max-width:none}
   /* la rosa in due colonne: meno scorrimento, stesse informazioni */
-  .roster{grid-template-columns:1fr 1fr;gap:10px}
-  .ply{padding:13px 12px}
-  .ply-top{flex-direction:column;align-items:flex-start;gap:9px;min-height:0}
-  .ply .avatar{width:44px;height:44px;flex:0 0 44px;border-radius:12px}
-  .ply .avatar span{font-size:17px}
+  .roster{grid-template-columns:1fr 1fr;gap:12px}
+  .ply{padding:12px 12px}
+  .ply-top{flex-direction:column;align-items:flex-start;gap:8px;min-height:0}
+  .ply .avatar{width:44px;height:44px;flex:0 0 44px;border-radius:var(--r-md)}
+  .ply .avatar span{font-size:16px}
   .ply-name{font-size:14px}
-  .ply-stats{margin-top:11px;padding-top:10px;gap:2px}
+  .ply-stats{margin-top:12px;padding-top:12px;gap:2px}
   .ply-stats b{font-size:16px}
-  .ply-stats small{font-size:10px;letter-spacing:.04em}
+  .ply-stats small{font-size:12px;}
   /* tabella del confronto fra stagioni: ogni indicatore diventa una riga a tre colonne */
   table.t.cmp-prev{min-width:0;display:block}.cmp-prev thead,.cmp-prev tbody{display:block}
   .cmp-prev th,.cmp-prev td{white-space:normal}
   .cmp-prev thead tr,.cmp-prev tbody tr{display:grid;grid-template-columns:repeat(3,1fr);align-items:baseline}
   .cmp-prev th:first-child{display:none}
-  .cmp-prev td:first-child{grid-column:1/-1;padding-bottom:0;border-bottom:0;font-weight:650;color:var(--ink)}
+  .cmp-prev td:first-child{grid-column:1/-1;padding-bottom:0;border-bottom:0;font-weight:500;color:var(--ink)}
   .cmp-prev th,.cmp-prev td{text-align:left!important}
   .cmp-prev td:not(:first-child){padding-top:4px}
   .tbl-scroll:has(.cmp-prev){overflow:visible}
@@ -975,17 +786,16 @@ nav.links.has-pill a{position:relative}
 }
 /* bersagli più grandi dove si usa il dito */
 @media (pointer:coarse){
-  .chip{padding:9px 14px;min-height:38px}
+  .chip{padding:8px 16px;min-height:38px}
   .cal-mappa{padding:4px 0}
 }
 /* iPhone con notch: niente sotto la barra di sistema */
 .to-top{bottom:calc(18px + env(safe-area-inset-bottom,0px));right:calc(18px + env(safe-area-inset-right,0px))}
 
 @media (prefers-reduced-motion:reduce){
-  .rv{opacity:1!important;transform:none!important;transition:none!important}
-  .wordmark .w1,.wordmark .w2,.hero-sub,#heroBadges,.cf-bar i,.cf-row,.res{animation:none!important}
+  .hero-card{animation:none!important}
   #progresso{display:none}
-  nav.links .nav-pill,.cal-extra,.cf-swap{transition:none!important}
+  nav.links .nav-pill,.cal-piu .fr{transition:none!important}
   ::view-transition-new(root){animation:none}
 }
 
@@ -998,53 +808,46 @@ nav.links.has-pill a{position:relative}
 html.tre[data-scheda="stagione"] #cielo{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
   opacity:0;transition:opacity 1.2s var(--ease-out)}
 html.tre.tre-pronto[data-scheda="stagione"] #cielo{opacity:1}
-html.tre[data-scheda="stagione"] #mesh{opacity:.62}
-:root[data-theme="light"][data-scheda="stagione"].tre #mesh{opacity:.8}
 
-/* la traccia è lunga quattro schermate e mezza: la prima resta ferma mentre si scorre */
-html.tre[data-scheda="stagione"] #traccia{position:relative;height:450vh;height:450svh}
+/* la traccia è lunga tre schermate: la prima resta ferma mentre si scorre (vedi PASSO in tre.js) */
+html.tre[data-scheda="stagione"] #traccia{position:relative;height:300vh;height:300svh}
 html.tre[data-scheda="stagione"] .hero{
   position:sticky;top:0;width:auto;height:100vh;height:100svh;margin:0;padding:0;
   clip:auto;overflow:hidden;white-space:normal;display:flex;align-items:center}
 html.tre[data-scheda="stagione"] .hero>.wrap{width:100%}
-html.tre[data-scheda="stagione"] .hero-card{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+html.tre[data-scheda="stagione"] .hero-card{background:none;border:0;box-shadow:none;
   text-align:left;max-width:540px;padding:0;margin:0;will-change:opacity,transform}
 html.tre[data-scheda="stagione"] .hero-lock{justify-content:flex-start}
 html.tre[data-scheda="stagione"] .peg-hero{display:none}
 html.tre[data-scheda="stagione"] .wordmark .w1{font-size:clamp(48px,7.2vw,104px);letter-spacing:.03em}
 html.tre[data-scheda="stagione"] .wordmark .w2{font-size:clamp(14px,1.7vw,22px)}
-html.tre[data-scheda="stagione"] .hero-sub{margin:26px 0 0;max-width:44ch;font-size:16px}
+html.tre[data-scheda="stagione"] .hero-sub{margin:28px 0 0;max-width:44ch;font-size:16px}
 html.tre[data-scheda="stagione"] .badges{justify-content:flex-start}
 
 /* capitoli del racconto */
 html.tre[data-scheda="stagione"] .cap{display:block;position:absolute;z-index:3;top:50%;margin-top:-120px;
-  left:max(22px, calc((100vw - var(--maxw)) / 2 + 22px));width:min(420px, calc(100vw - 44px));
-  padding:26px 28px;border-radius:var(--r-lg);opacity:0;visibility:hidden;will-change:opacity,transform}
-.cap .eyebrow{color:var(--red-t)}
-.cap-t{margin:0;font-family:var(--font-display);font-stretch:88%;word-spacing:.06em;font-weight:700;
-  font-size:clamp(28px,3.3vw,40px);line-height:1.04;letter-spacing:.005em;color:var(--ink-strong)}
-.cap p{margin:14px 0 0;color:var(--ink-2);font-size:15px}
-.cap .nota{display:block;margin-top:14px;font-size:12px;color:var(--ink-4);letter-spacing:.02em}
-.cap .nota::before{content:"";display:inline-block;width:18px;height:1px;background:var(--hair);vertical-align:middle;margin-right:8px}
+  left:max(var(--lato), calc((100vw - var(--maxw)) / 2 + var(--lato)));width:min(420px, calc(100vw - 2*var(--lato)));
+  padding:28px 28px;border-radius:var(--r-lg);opacity:0;visibility:hidden;will-change:opacity,transform}
+.cap-t{margin:0;font-family:var(--font-display);font-stretch:88%;word-spacing:.06em;font-weight:600;
+  font-size:clamp(28px,3.3vw,40px);line-height:1.04;color:var(--ink-strong)}
+.cap p{margin:16px 0 0;color:var(--ink-2);font-size:15px}
+.cap .nota{display:block;margin-top:16px;font-size:12px;color:var(--ink-3);}
+.cap .nota::before{content:"";display:inline-block;width:18px;height:1px;background:var(--stroke);vertical-align:middle;margin-right:8px}
 
-/* invito a scorrere */
-html.tre[data-scheda="stagione"] .scorri{display:flex;position:absolute;left:50%;bottom:clamp(22px,5vh,44px);transform:translateX(-50%);
-  flex-direction:column;align-items:center;gap:10px;font-size:10.5px;font-weight:700;letter-spacing:.32em;
-  text-transform:uppercase;color:var(--ink-3);text-indent:.32em;pointer-events:none}
-.scorri i{display:block;width:1px;height:42px;background:linear-gradient(var(--ink-3),transparent);
-  transform-origin:top;animation:scorriLinea 2.4s var(--ease) infinite}
-@keyframes scorriLinea{0%{transform:scaleY(0);opacity:1}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+/* invito a scorrere: la barra in alto sposta il palco, quindi sta più su del bordo */
+html.tre[data-scheda="stagione"] .scorri{display:block;position:absolute;left:50%;bottom:88px;transform:translateX(-50%);
+  font-size:13px;color:var(--ink-3);pointer-events:none}
 
 /* etichetta della stella sotto il cursore */
 html.tre[data-scheda="stagione"] .stella-tip{display:block;position:fixed;left:0;top:0;z-index:70;pointer-events:none;opacity:0;
   transition:opacity .25s var(--ease)}
 html.tre[data-scheda="stagione"] .stella-tip.on{opacity:1}
 .stella-tip>div{position:absolute;left:18px;top:-14px;white-space:nowrap;padding:8px 12px;border-radius:var(--r-sm);
-  background:var(--panel-bg);border:1px solid var(--stroke);box-shadow:var(--sh);
+  background:var(--card);border:1px solid var(--stroke);box-shadow:var(--sh);
   transform:translateY(4px);transition:transform .3s var(--ease-out)}
 .stella-tip.on>div{transform:none}
-.stella-tip b{display:block;font-family:var(--font-display);font-stretch:88%;font-size:15px;font-weight:700;color:var(--ink-strong);letter-spacing:.02em}
-.stella-tip span{display:block;margin-top:2px;font-size:11.5px;color:var(--ink-3)}
+.stella-tip b{display:block;font-family:var(--font-display);font-stretch:88%;font-size:15px;font-weight:600;color:var(--ink-strong);}
+.stella-tip span{display:block;margin-top:2px;font-size:12px;color:var(--ink-3)}
 
 /* i contenuti scorrono sopra la scena */
 html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z-index:2}
@@ -1052,27 +855,19 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
 /* schermi stretti o verticali: logo e costellazione in alto, testo in basso */
 @media (max-aspect-ratio:9/10){
   html.tre[data-scheda="stagione"] .hero{align-items:flex-end}
-  html.tre[data-scheda="stagione"] .hero>.wrap{padding-bottom:calc(clamp(86px,13vh,130px) + env(safe-area-inset-bottom,0px))}
+  html.tre[data-scheda="stagione"] .hero>.wrap{padding-bottom:calc(clamp(86px,13vh,132px) + env(safe-area-inset-bottom,0px))}
   html.tre[data-scheda="stagione"] .hero-card{max-width:none;text-align:center;margin:0 auto}
   html.tre[data-scheda="stagione"] .hero-lock,html.tre[data-scheda="stagione"] .badges{justify-content:center}
   html.tre[data-scheda="stagione"] .wordmark{text-align:center}
-  html.tre[data-scheda="stagione"] .hero-sub{margin:18px auto 0;font-size:14.5px}
+  html.tre[data-scheda="stagione"] .hero-sub{margin:20px auto 0;font-size:14px}
   html.tre[data-scheda="stagione"] .wordmark .w1{font-size:clamp(40px,11vw,64px)}
   html.tre[data-scheda="stagione"] .cap{top:auto;margin-top:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:16px;width:auto;right:16px;padding:20px 20px}
   .cap p{font-size:14px}
-  /* sul telefono basta la linea: la scritta finirebbe sopra i badge */
-  html.tre[data-scheda="stagione"] .scorri{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
-  .scorri span{display:none}
-  .scorri i{height:30px}
+  /* sul telefono il posto serve ai testi: la scorciatoia ai numeri basta */
+  html.tre[data-scheda="stagione"] .scorri{display:none}
+  .wordmark .w2{text-indent:.44em}
 }
 @media print{#cielo,.cap,.scorri,.stella-tip{display:none!important}html.tre[data-scheda="stagione"] #traccia{height:auto}}
-
-/* Cambio scheda senza "bagliore in ritardo": se un contenitore sta sfumando (opacity < 1),
-   il browser non può sfocare lo sfondo dietro le card in vetro finché l'animazione non finisce,
-   e il colore arriva dopo. La scheda quindi scivola soltanto; le card sfumano da sole. */
-@keyframes paneMove{from{transform:translateY(18px)}to{transform:none}}
-.tabpane:not([hidden]){animation-name:paneMove}
-#mesh{transition:opacity .6s var(--ease)}
 
 /* ============================================================
    OLOGRAMMI — scheda giocatore e confronto
@@ -1083,10 +878,10 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
     radial-gradient(90% 55% at 50% 92%, rgba(90,150,255,.20), transparent 62%),
     repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px),
     linear-gradient(180deg,#04060c,#0a0f1c 70%,#0c1324);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07), 0 14px 40px rgba(0,0,0,.42)}
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .olo-tela{position:absolute;inset:0;width:100%;height:100%;display:block}
 .olo-num{position:absolute;left:12px;top:10px;z-index:1;font-family:var(--font-display);font-stretch:88%;
-  font-weight:700;font-size:13px;letter-spacing:.14em;color:rgba(170,205,255,.75)}
+  font-weight:600;font-size:13px;color:rgba(170,205,255,.75)}
 .ply-hero.con-olo{align-items:stretch}
 .ply-hero.con-olo .olo-scheda{width:220px;height:286px;flex:0 0 220px}
 .ply-hero.con-olo .ply-id{align-self:center}
@@ -1097,51 +892,38 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
 .cf-olo{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--s3);align-items:center;margin-bottom:var(--s5)}
 .olo-slot{position:relative;min-width:0}
 .olo-slot .olo{height:clamp(300px,34vw,400px)}
-.olo-slot.a .olo{box-shadow:inset 0 3px 0 var(--red),inset 0 0 0 1px rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.42)}
-.olo-slot.b .olo{box-shadow:inset 0 3px 0 var(--blue),inset 0 0 0 1px rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.42)}
-.olo-freccia{position:absolute;top:calc(50% - 22px);z-index:2;width:44px;height:44px;border-radius:99px;
+.olo-slot.a .olo{box-shadow:inset 0 2px 0 var(--red),inset 0 0 0 1px rgba(255,255,255,.07)}
+.olo-slot.b .olo{box-shadow:inset 0 2px 0 var(--blue),inset 0 0 0 1px rgba(255,255,255,.07)}
+.olo-freccia{position:absolute;top:calc(50% - 22px);z-index:2;width:44px;height:44px;border-radius:var(--r-sm);
   display:grid;place-items:center;color:#fff;cursor:pointer;
-  background:rgba(12,16,28,.55);border:1px solid rgba(255,255,255,.16);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  transition:background .25s var(--ease),border-color .25s var(--ease),transform .18s var(--ease)}
+  background:rgba(12,16,28,.8);border:1px solid rgba(255,255,255,.16);
+  
+  transition:background .16s var(--ease),transform .14s var(--ease)}
 .olo-freccia:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32)}
-.olo-freccia:active{transform:scale(.92)}
+.olo-freccia:active{transform:scale(.97)}
 .olo-freccia:focus-visible{outline:2px solid var(--red-l);outline-offset:2px}
-.olo-freccia svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.olo-freccia svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .olo-freccia.prec{left:10px} .olo-freccia.succ{right:10px}
 .olo-nome{margin-top:12px;text-align:center;min-height:44px}
-.olo-nome b{display:block;font-family:var(--font-display);font-stretch:88%;font-size:20px;font-weight:700;letter-spacing:.02em;color:var(--ink-strong)}
-.olo-nome span{display:block;margin-top:3px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.olo-nome b{display:block;font-family:var(--font-display);font-stretch:88%;font-size:20px;font-weight:600;color:var(--ink-strong)}
+.olo-nome span{display:block;margin-top:3px;font-size:12px;font-weight:600;color:var(--ink-3)}
 .olo-slot.a .olo-nome span{color:var(--red-l)} .olo-slot.b .olo-nome span{color:var(--blue-l)}
-.olo-nome.in{animation:riseIn .55s var(--ease-out) both}
-.olo-vs{font-family:var(--font-display);font-stretch:88%;font-weight:700;font-size:15px;letter-spacing:.24em;color:var(--ink-4);text-indent:.24em}
+.olo-nome.in{animation:fadeIn .2s var(--ease-out) both}
+.olo-vs{font-family:var(--font-display);font-stretch:88%;font-weight:600;font-size:15px;color:var(--ink-3);}
 @media(max-width:700px){
-  .cf-olo{grid-template-columns:1fr 1fr;gap:10px}
+  .cf-olo{grid-template-columns:1fr 1fr;gap:12px}
   .olo-vs{display:none}
   .olo-slot .olo{height:250px}
   .olo-freccia{width:36px;height:36px;top:auto;bottom:8px}
   .olo-freccia.prec{left:6px} .olo-freccia.succ{right:6px}
   .olo-nome b{font-size:16px}
-  .olo-nome span{font-size:10px;letter-spacing:.12em}
-}
-
-/* telefono: meno lavoro alla GPU mentre si scorre */
-@media (max-width:820px), (pointer:coarse){
-  /* le macchie di colore sono coperte dalla scena: ferme non si nota, e il vetro non le risfoca a ogni frame */
-  html.tre[data-scheda="stagione"] #mesh .blob{animation-play-state:paused}
-  /* sfocatura del vetro più leggera: il costo cresce col raggio, la differenza a occhio è minima */
-  html.tre{--blur:blur(12px);--sat:saturate(140%)}
-  html.tre[data-scheda="stagione"] .cap{-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
+  .olo-nome span{font-size:12px;}
 }
 </style>
 </head>
 <body>
 
 <div id="progresso" aria-hidden="true"></div>
-<div id="mesh" aria-hidden="true">
-  <div class="blob m1"></div><div class="blob m2"></div><div class="blob m3"></div><div class="blob m4"></div>
-</div>
-<div id="grain" aria-hidden="true"></div>
 <canvas id="cielo" aria-hidden="true"></canvas>
 <div class="stella-tip" id="stellaTip" aria-hidden="true"><div><b></b><span></span></div></div>
 
@@ -1155,7 +937,7 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
        onerror="document.documentElement.classList.add('no-peg')">
       <span class="txt" translate="no"><span class="t1">AD ASTRA</span><span class="t2">Pegasus</span></span>
     </a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks" aria-label="Apri il menu">☰</button>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks" aria-label="Apri il menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <nav class="links" id="navlinks" aria-label="Sezioni del sito">
       <a href="#stagione">Stagione</a>
       <a href="#bacheca">Bacheca</a>
@@ -1167,7 +949,7 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
     </nav>
     <label class="stag-wrap"><span class="sr-only">Stagione</span>
       <select class="stag" id="selStagione"></select></label>
-    <button class="tgl" id="tglTheme" aria-label="Cambia tema" title="Giorno / notte">☀</button>
+    <button class="tgl" id="tglTheme" aria-label="Cambia tema" title="Giorno / notte"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
   </div>
 </header>
 
@@ -1190,24 +972,23 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
       </div>
       <p class="hero-sub" id="heroSub"></p>
       <div class="badges" id="heroBadges"></div>
+      <a class="hero-vai" href="#stagione">Vai ai numeri</a>
     </div>
   </div>
   <div class="glass cap" id="cap1">
-    <span class="eyebrow">Ad astra · verso le stelle</span>
-    <h2 class="cap-t">Il nome viene dal cielo.</h2>
+    <h2 class="cap-t">Il nome viene dal cielo</h2>
     <p>Pegaso è una delle costellazioni più grandi del cielo boreale. Quattro stelle formano il Grande Quadrato,
        facile da trovare a occhio nudo nelle sere d'autunno: Markab, Scheat, Algenib e Alpheratz, che Pegaso divide con Andromeda.</p>
     <span class="nota cap-tocca">Passa il cursore su una stella per leggerne il nome</span>
     <script>if(matchMedia("(hover:none)").matches){document.currentScript.previousElementSibling.textContent="Tocca una stella per leggerne il nome";}</script>
   </div>
   <div class="glass cap" id="cap2">
-    <span class="eyebrow">Profondità</span>
-    <h2 class="cap-t">Vicine solo in apparenza.</h2>
+    <h2 class="cap-t">Vicine solo in apparenza</h2>
     <p>Vista di lato, la figura del cavallo si scompone. Biham dista circa 92 anni luce da noi, Enif quasi 700:
        ogni asta misura quanto una stella è lontana dalla carta del cielo.</p>
     <span class="nota">Distanze reali, profondità in scala compressa</span>
   </div>
-  <div class="scorri" aria-hidden="true"><span>Scorri</span><i></i></div>
+  <div class="scorri" aria-hidden="true">Scorri</div>
 </section>
 </div>
 
@@ -1243,7 +1024,7 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
 
     <div class="glass card" style="margin-bottom:var(--s3)">
       <p class="card-title">Punti di squadra per set giocato</p>
-      <p class="tiny muted" style="margin:-8px 0 14px">Rapportati al set, non alla partita: altrimenti un tie-break sembrerebbe sempre la prestazione migliore.</p>
+      <p class="tiny muted" style="margin:-8px 0 16px">Rapportati al set, non alla partita: altrimenti un tie-break sembrerebbe sempre la prestazione migliore.<span id="notaGrafico" hidden> Il tratteggio salta le partite senza statistiche individuali.</span></p>
       <div class="chart-box"><canvas id="chSeason" role="img"
         aria-label="Grafico a linea dei punti realizzati per set in ciascuna partita. I valori numerici completi sono nella tabella delle partite."></canvas></div>
     </div>
@@ -1277,13 +1058,13 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
             <tr><td>Errori in attacco</td><td>14,3%</td><td class="hl">11,1%</td></tr>
             <tr><td>Muri per partita</td><td class="hl">8,1</td><td>4,8</td></tr>
             <tr><td>Ace per partita</td><td>5,2</td><td class="hl">5,9</td></tr>
-            <tr><td>Ricezione positività</td><td>82%</td><td class="hl">84%</td></tr>
+            <tr><td>Ricezione positiva</td><td>82%</td><td class="hl">84%</td></tr>
             <tr><td>Errori avversario a partita</td><td class="hl">32,2</td><td>26,7</td></tr>
           </tbody>
         </table>
       </div>
       <div class="tbl-scroll" id="cmpAuto" hidden></div>
-      <p data-stagione="2025-2026" class="tiny muted" style="margin:14px 0 0">Il muro racconta la differenza meglio di tutto: <b class="nota-forte">2,08 punti diretti per set nel PGS contro 1,47 nel FIPAV</b>. Un fondamentale che si nutre di scambi lunghi e ricezioni avversarie imperfette — cioè esattamente di quello che il PGS offriva e il FIPAV no.</p>
+      <p data-stagione="2025-2026" class="tiny muted" style="margin:16px 0 0">Il muro racconta la differenza meglio di tutto: <b class="nota-forte">2,08 punti diretti per set nel PGS contro 1,47 nel FIPAV</b>. Un fondamentale che si nutre di scambi lunghi e ricezioni avversarie imperfette — cioè esattamente di quello che il PGS offriva e il FIPAV no.</p>
     </div>
 
     </div><!-- /confronto -->
@@ -1302,25 +1083,25 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
         <p>Il dato più interessante della stagione non è il bilancio complessivo — 19 vittorie e 2 sconfitte, numeri da squadra forte — ma il fatto che il Pegasus abbia giocato due pallavolo completamente diverse nei due campionati.</p>
         <p>Nel PGS ha vinto lottando: partite lunghe, muri a raffica, cinquanta palloni attaccati per set. Nel FIPAV ha vinto controllando: match corti, selezione chirurgica, pochissimi errori. Stessi giocatori, stesso allenatore, due identità.</p>
 
-        <h4><span aria-hidden="true">🏐</span> Campionato PGS · 9 vittorie – 1 sconfitta</h4>
+        <h4>Campionato PGS · 9 vittorie – 1 sconfitta</h4>
         <p>Il PGS è stato il campionato della fatica e del muro. Tre partite su dieci sono finite al quinto set, quattro al quarto: 3,9 set di media, con un volume offensivo enorme — 143 attacchi a partita, con il picco assurdo dei 215 contro la Martesana.</p>
         <p>La conversione si è fermata al 31,9%, il valore più basso delle due competizioni, e gli errori hanno pesato: uno ogni sette palloni attaccati. Ma dove il Pegasus ha vinto il campionato è sopra la rete: 81 muri punto in dieci partite, con tre gare da almeno dieci — 10 contro l'ACLI, 15 contro i Black Bulls, 15 contro il Melzo.</p>
         <p>L'unica sconfitta arriva l'11 gennaio contro la Martesana, al tie-break in casa. È una partita che riassume tutti i limiti: 215 attacchi per soli 62 punti, 32 errori sotto rete, 15 battute sbagliate contro 6 ace, e per la prima volta un break point in rosso. Curiosamente, quella stessa sera la ricezione fu la migliore di tutta la stagione: 87% di positività su 101 palloni.</p>
 
-        <h4><span aria-hidden="true">🏐</span> Campionato FIPAV · 10 vittorie – 1 sconfitta</h4>
+        <h4>Campionato FIPAV · 10 vittorie – 1 sconfitta</h4>
         <p>Il FIPAV è stato il campionato del controllo. 3,3 set di media, sette 3-0 su undici partite, e soprattutto una selezione del pallone di un altro livello: 36,9% di conversione in attacco con appena l'11,1% di errori.</p>
         <p>I due estremi della stagione stanno entrambi qui. Il 7 febbraio a Quarto Oggiaro il Pegasus chiude con 3 attacchi sbagliati su 70 tentativi — uno ogni ventitré — e concede 25 punti in tre set. L'8 aprile contro la Speranza registra il saldo di squadra più alto dell'anno, +39, con 8 errori in tutta la partita.</p>
         <p>L'unica sconfitta è l'8 maggio a Rho, 0-3 contro il Lucernate, ed è la più istruttiva della stagione. Il Pegasus attacca al 40% di conversione con soli 13 errori — uno dei suoi dati offensivi migliori — e riceve all'80%. Ma segna un solo ace su 66 battute, il minimo assoluto dell'anno. Senza pressione al servizio, il Lucernate riceve comodo e produce 41 punti in break point contro 25. Si perde senza sbagliare quasi nulla.</p>
 
-        <h4><span aria-hidden="true">⭐</span> Il giocatore della stagione</h4>
+        <h4>Il giocatore della stagione</h4>
         <p><b>Nicolò Zonta (Centrale).</b> Moscatelli ha segnato di più e Sciarrone ha murato di più, ma il premio va a Zonta per una ragione che i numeri assoluti non catturano: in 19 presenze non ha mai chiuso una partita con un rendimento negativo in attacco. Mai. 182 punti, 30 muri, 13 ace, e una serie di partite — Gate Lime 30/01 con saldo +11, Lucernate 27/02 con +12 e 4 ace, Bresso 15/04 con +10 e il 100% di efficienza — in cui è stato semplicemente il migliore in campo. In una squadra che ha oscillato molto, lui è stato la costante.</p>
 
-        <h4><span aria-hidden="true">🔍</span> I tre temi della stagione</h4>
+        <h4>I tre temi della stagione</h4>
         <p><b>1. Il gioco troppo sbilanciato su posto 4.</b> La distribuzione ha sistematicamente premiato la banda: 45% contro la Martesana, 47% contro la Martesana di novembre, fino al 50,7% contro il Lucernate il 27 febbraio, con il centro sceso al 17,6%. Funziona quando la banda è in giornata — quel giorno Panzani chiuse al 90% di efficienza — ma è un gioco leggibile. Le partite migliori dell'anno sono state quelle con la distribuzione più equilibrata: contro il Bresso a gennaio e contro l'ACLI a dicembre, con posto 3 al 29% e dieci muri punto come conseguenza diretta.</p>
         <p><b>2. La rotazione P1 e il buco in cambio palla.</b> Per gran parte della stagione la rotazione d'apertura è stata sterile in break point: 2% contro l'ACLI, 2% contro il Gate, 0% contro il Bresso, 5% contro la Martesana. Si è sbloccata solo dal 30 gennaio in avanti. Sul fronte opposto, il cambio palla ha avuto buchi ricorrenti in P5 — 40% dei punti concessi contro l'ACLI a ottobre, 42% contro il Bresso a gennaio — e in P6, fino al 50% contro il Gate a dicembre.</p>
         <p><b>3. Il servizio come interruttore.</b> È il fondamentale che ha deciso le due sconfitte e le vittorie più larghe. Contro la Martesana: 15 errori e 6 ace, sconfitta. A Rho: 1 ace in tutta la partita, sconfitta. A Quarto Oggiaro: 9 ace e break point a 0,8 punti per battuta, 25 punti concessi in tre set. Contro la Speranza: 8 ace e 5 errori, saldo +39. Quando il Pegasus ha servito con aggressività e giudizio insieme, non ha mai perso.</p>
 
-        <h4><span aria-hidden="true">📈</span> In sintesi</h4>
+        <h4>In sintesi</h4>
         <p>Una stagione da 19 vittorie su 21 partite documentate, con 59 set vinti e 16 persi. Due sconfitte, entrambe spiegabili con la stessa causa: il servizio che smette di fare male. Due campionati affrontati con due identità diverse e vinti entrambi con ampio margine.</p>
         <p>Il margine di crescita è tutto in una riga: nel PGS la squadra ha sbagliato un attacco ogni sette palloni, nel FIPAV uno ogni nove. Quando ha giocato come a Quarto Oggiaro — uno ogni ventitré — non c'è stata partita.</p>
       </div>
@@ -1338,7 +1119,7 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
     <div class="filters">
       <div class="fgroup" role="group" aria-label="Filtra per ruolo" id="fRuolo"></div>
       <div class="fgroup" role="group" aria-label="Filtra per campionato" id="fCamp"></div>
-      <input class="search" id="fSearch" name="search" type="search" autocomplete="off" spellcheck="false" placeholder="Cerca un giocatore…" aria-label="Cerca un giocatore">
+      <input class="search" id="fSearch" name="search" type="search" autocomplete="off" spellcheck="false" placeholder="Cerca giocatore" aria-label="Cerca un giocatore">
       <button class="chip reset" id="fReset" hidden>Azzera</button>
       <span class="count" id="rosterCount"></span>
     </div>
@@ -1368,7 +1149,7 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
       </div>
     </div>
 
-    <div class="grid podi" style="margin-bottom:13px">
+    <div class="grid podi" style="margin-bottom:12px">
       <div class="glass card"><p class="card-title">Punti</p><div class="podium anim" id="podPunti"></div></div>
       <div class="glass card"><p class="card-title">Muri punto</p><div class="podium anim" id="podMuri"></div></div>
       <div class="glass card"><p class="card-title">Ace</p><div class="podium anim" id="podAce"></div></div>
@@ -1411,12 +1192,12 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
     <div id="cfDati">
       <div class="cf-olo" id="cfOlo" hidden>
         <div class="olo-slot a"><div class="olo" id="oloA"><button class="olo-freccia prec" type="button" data-lato="a" data-dir="-1" aria-label="Riferimento: giocatore precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="olo-freccia succ" type="button" data-lato="a" data-dir="1" aria-label="Riferimento: giocatore successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="olo-nome" id="oloNomeA" aria-live="polite"></div></div>
-        <div class="olo-vs" aria-hidden="true">VS</div>
+        <div class="olo-vs" aria-hidden="true">contro</div>
         <div class="olo-slot b"><div class="olo" id="oloB"><button class="olo-freccia prec" type="button" data-lato="b" data-dir="-1" aria-label="Confronto: giocatore precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="olo-freccia succ" type="button" data-lato="b" data-dir="1" aria-label="Confronto: giocatore successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="olo-nome" id="oloNomeB" aria-live="polite"></div></div>
       </div>
       <div class="cf-pick">
         <label class="a">Riferimento<select class="cf-sel" id="cfA"></select></label>
-        <button class="cf-swap" id="cfSwap" type="button" aria-label="Scambia i due giocatori" title="Scambia">⇄</button>
+        <button class="cf-swap" id="cfSwap" type="button" aria-label="Scambia i due giocatori" title="Scambia"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg></button>
         <label class="b">Confronta con<select class="cf-sel" id="cfB"></select></label>
       </div>
       <div class="cf-sugg" id="cfSugg"></div>
@@ -1431,14 +1212,14 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
   <div class="wrap">
     <div class="sec-head">
       <h2 class="sec-title" id="pt-h">Le <em>partite</em></h2>
-      <p class="sec-lead">Il tabellone della stagione, ordinabile per qualsiasi colonna. Clicca una riga per il referto statistico completo. Per il racconto e le pagelle vai alla <a href="#gazzetta" style="color:var(--red-l);text-decoration:none;border-bottom:1px solid currentColor">Gazzetta</a>.</p>
+      <p class="sec-lead">Il tabellone della stagione, ordinabile per qualsiasi colonna. Clicca una riga per il referto statistico completo. Per il racconto e le pagelle vai alla <a href="#gazzetta" >Gazzetta</a>.</p>
     </div>
     <div id="ptDati">
     <div class="filters">
       <div class="fgroup" role="group" aria-label="Filtra per campionato" id="mCamp"></div>
       <div class="fgroup" role="group" aria-label="Filtra per campo" id="mCampo"></div>
       <div class="fgroup" role="group" aria-label="Filtra per esito" id="mEsito"></div>
-      <input class="search" id="mSearch" name="search" type="search" autocomplete="off" spellcheck="false" placeholder="Cerca un avversario…" aria-label="Cerca un avversario">
+      <input class="search" id="mSearch" name="search" type="search" autocomplete="off" spellcheck="false" placeholder="Cerca avversario" aria-label="Cerca un avversario">
       <button class="chip reset" id="mReset" hidden>Azzera</button>
       <span class="count" id="matchCount"></span>
     </div>
@@ -1476,7 +1257,7 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
     </div>
     <div class="filters">
       <div class="fgroup" role="group" aria-label="Filtra per campionato" id="gCamp"></div>
-      <input class="search" id="gSearch" name="search" type="search" autocomplete="off" spellcheck="false" placeholder="Cerca avversario o giocatore…" aria-label="Cerca negli articoli">
+      <input class="search" id="gSearch" name="search" type="search" autocomplete="off" spellcheck="false" placeholder="Cerca avversario o giocatore" aria-label="Cerca negli articoli">
       <button class="chip reset" id="gReset" hidden>Azzera</button>
       <span class="count" id="gzCount"></span>
     </div>
@@ -1529,7 +1310,7 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
 
 <footer class="ft">
   <div class="wrap">
-    <div class="ft-mark" translate="no">✦ Ad Astra ✦</div>
+    <div class="ft-mark" translate="no">Ad Astra</div>
     <p class="ft-sub">
       Ad Astra Pegasus · Stagione <span id="ftStagione"></span><br>
       <span id="ftPartite"></span>Scout: Fabi, Max · Analisi: Max Grillo®<br>
@@ -1541,7 +1322,7 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
   </div>
 </footer>
 
-<button class="to-top" id="toTop" aria-label="Torna su">↑</button>
+<button class="to-top" id="toTop" aria-label="Torna su"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button>
 
 <dialog class="modal" id="modal" aria-labelledby="modalTitle">
   <div class="modal-head">
@@ -1550,7 +1331,7 @@ html.tre[data-scheda="stagione"] .shell>main>section.tabpane{position:relative;z
       <p id="modalSub"></p>
     </div>
     <button class="share" id="modalShare" type="button">Copia link</button>
-    <button class="x" id="modalClose" aria-label="Chiudi" autofocus>✕</button>
+    <button class="x" id="modalClose" aria-label="Chiudi" autofocus><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <span class="sr-only" id="shareEsito" role="status" aria-live="polite"></span>
   </div>
   <div class="modal-body" id="modalBody"></div>
@@ -4678,7 +4459,7 @@ $("#board").innerHTML = EVENTI.length
     + (EV_PARTITE.length ? `<section class="glass card evp-box" aria-labelledby="evp-h">
         <h3 class="card-title" id="evp-h">Dalle partite</h3>
         <div class="evp-list">${EV_PARTITE.map(evRiga).join("")}</div>
-        <a class="evp-more" href="#gazzetta">Tutte le cronache nella Gazzetta →</a>
+        <a class="evp-more" href="#gazzetta">Tutte le cronache nella Gazzetta</a>
       </section>` : "")
   : `<div class="glass empty" style="grid-column:1/-1">Nessun evento in bacheca per questa stagione, per ora.</div>`;
 
@@ -4702,7 +4483,7 @@ function campCard(el, titolo, sub, B, T, accent, k){
     <p class="card-title">${titolo}</p>
     <div class="camp-head">
       <div>
-        <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
           <span class="camp-bil ${accent}">${B.v}–${B.s}</span>
           <span class="tiny muted">${B.n} partite · set ${B.sv}–${B.sp}</span>
         </div>
@@ -4713,8 +4494,8 @@ function campCard(el, titolo, sub, B, T, accent, k){
     <div class="kv-grid">
       ${[["Punti",it(T.punti)],["Attacchi vincenti",it(T.attPt)+" / "+it(T.attTot)],
          ["Conversione attacco",pct(T.attPt,T.attTot)],["Errori in attacco",pct(T.attErr,T.attTot)],
-         ["Ace",T.ace+" ("+dec(T.ace/B.n,1)+" a partita)"],["Muri punto",T.muri+" ("+dec(T.muri/B.n,1)+" a partita)"],
-         ["Ricezione positività",pct(T.ricPosN,T.ricTot)],["Palloni ricevuti",it(T.ricTot)]]
+         ["Ace",T.ace+" ("+dec(B.nStat?T.ace/B.nStat:0,1)+" a partita)"],["Muri punto",T.muri+" ("+dec(B.nStat?T.muri/B.nStat:0,1)+" a partita)"],
+         ["Ricezione positiva",pct(T.ricPosN,T.ricTot)],["Palloni ricevuti",it(T.ricTot)]]
         .map(x=>`<div class="kv-cell"><div class="kk">${x[0]}</div><div class="vv">${x[1]}</div></div>`).join("")}
     </div>`;
 }
@@ -4754,7 +4535,7 @@ if(CATTIVI.length>=2 && !$("#confronto .cmp-tbl")){
     ["Errori in attacco",     k=>q(CT[k].attErr,CT[k].attTot)*100, -1, v=>dec(v,1)+"%"],
     ["Muri per partita",      k=>q(CT[k].muri,CB[k].nStat), 1, v=>dec(v,1)],
     ["Ace per partita",       k=>q(CT[k].ace,CB[k].nStat), 1, v=>dec(v,1)],
-    ["Ricezione positività",  k=>q(CT[k].ricPosN,CT[k].ricTot)*100, 1, v=>Math.round(v)+"%"]
+    ["Ricezione positiva",  k=>q(CT[k].ricPosN,CT[k].ricTot)*100, 1, v=>Math.round(v)+"%"]
   ];
   $("#cmpAuto").innerHTML = `<table class="t cmp-tbl"><thead><tr><th>Indicatore</th>${ks.map(k=>`<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>`+
     righe.map(([nome,val,verso,fmt])=>{
@@ -4780,7 +4561,7 @@ if(PRECEDENTE && BTOT.n){
     ["Ace a partita","ace",1,v=>dec(v,1)],["Muri a partita","muri",1,v=>dec(v,1)],["Ricezione positiva","ric",1,v=>Math.round(v)+"%"]];
   const el = $("#vsPrec");
   el.innerHTML = `<p class="card-title">Rispetto alla stagione ${esc(PRECEDENTE.etichetta)}</p>
-    <p class="tiny muted" style="margin:-8px 0 14px">Valori per partita o in percentuale, così due stagioni di lunghezza diversa restano confrontabili.${a.n<5?" Con "+nPartite(a.n)+" giocate il confronto è ancora indicativo.":""}</p>
+    <p class="tiny muted" style="margin:-8px 0 16px">Valori per partita o in percentuale, così due stagioni di lunghezza diversa restano confrontabili.${a.n<5?" Con "+nPartite(a.n)+" giocate il confronto è ancora indicativo.":""}</p>
     <div class="tbl-scroll"><table class="t cmp-prev"><thead><tr><th>Indicatore</th><th>${esc(S.etichetta)}</th><th>${esc(PRECEDENTE.etichetta)}</th><th>Differenza</th></tr></thead><tbody>`+
     voci.map(([nome,k,verso,f])=>{
       const d = a[k]-b[k], zero = Math.abs(d)<1e-9;
@@ -4810,8 +4591,8 @@ function calendarioHTML(P=PROSSIME, A=ATTESA){
   return (P.length ? `<p class="card-title">${P.length===1?"La prossima partita":"Le prossime partite"}</p><ul class="cal">`+
       prime.map(partitaCal).join("")+`</ul>`+
       (resto.length ? `<div class="cal-extra${calAperto?" open":""}" id="${id}"${calAperto?"":" inert"}><ul class="cal">${resto.map(partitaCal).join("")}</ul></div>
-        <button type="button" class="cal-piu" aria-controls="${id}" aria-expanded="${calAperto}" data-chiuso="${esc(chiuso)}"><span class="tx">${calAperto?"Mostra meno":esc(chiuso)}</span><span class="fr" aria-hidden="true">▾</span></button>` : "") : "")
-    + (A.length ? `<p class="card-title"${P.length?' style="margin-top:22px"':""}>Giocate, referto in arrivo</p><ul class="cal cal-attesa">`+
+        <button type="button" class="cal-piu" aria-controls="${id}" aria-expanded="${calAperto}" data-chiuso="${esc(chiuso)}"><span class="tx">${calAperto?"Mostra meno":esc(chiuso)}</span><svg class="ico fr" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>` : "") : "")
+    + (A.length ? `<p class="card-title"${P.length?' style="margin-top:24px"':""}>Giocate, referto in arrivo</p><ul class="cal cal-attesa">`+
       A.map(partitaCal).join("")+`</ul>` : "");
 }
 /* stagione non ancora iniziata: al posto dei numeri, il calendario */
@@ -4889,13 +4670,14 @@ renderRoster();
 /* ============================================================
    8 · CLASFICHE
    ============================================================ */
-const MED=["🥇","🥈","🥉","4","5"];
+/* stella a quattro punte: solo accanto a primi posti ed MVP */
+const STELLA=`<svg class="stella" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.7 5.3 2.7 7.3 8 8-5.3.7-7.3 2.7-8 8-.7-5.3-2.7-7.3-8-8 5.3-.7 7.3-2.7 8-8Z"/></svg>`;
 function podio(el, key, fmt){
   const list = PLAYERS.slice().sort((a,b)=> b[key]-a[key]).filter(p=>p[key]>0).slice(0,5);
   $(el).innerHTML = list.length ? list.map((p,i)=>`
     <div class="pod ${i===0?"p1":""}">
-      <span class="rk">${MED[i]}</span>
-      <span class="nm">${esc(p.nome)}<small>${esc(p.ruoloLabel)}</small></span>
+      <span class="rk">${i+1}</span>
+      <span class="nm">${esc(p.nome)}${i===0?STELLA:""}<small>${esc(p.ruoloLabel)}</small></span>
       <span class="vl">${fmt?fmt(p[key]):p[key]}</span>
     </div>`).join("") : `<div class="empty tiny">Nessun dato</div>`;
 }
@@ -5076,7 +4858,7 @@ function parseGazzetta(testo){
     if(/^⭐/.test(l)){ mode="pagelle"; continue; }
     if(/^📊 FOCUS/i.test(l)){ mode="focus"; continue; }
     if(mode==="corpo"){
-      if(/^["“]/.test(l)) a.quote = l.replace(/^["“]\s*/,"").replace(/["”]\s*([—–-]\s*)/,"$1").replace(/["”]\s*$/,"");
+      if(/^["“]/.test(l)) a.quote = l.replace(/^["“]\s*/,"").replace(/["”]\s*([—–-]\s*)/," $1").replace(/["”]\s*$/,"");
       else a.corpo.push(l);
     }
     else if(mode==="referto"){ a.referto.push(l.replace(/^\*\s*/,"")); }
@@ -5133,27 +4915,28 @@ function renderArticolo(d){
   a.corpo.forEach(p=> h += `<p>${rt(p)}</p>`);
   if(a.quote) h += `<div class="quote">${rt(a.quote)}</div>`;
   if(a.referto.length){
-    h += `<h4><span aria-hidden="true">📋</span> Il referto</h4><ul class="referto">` + a.referto.map(r=>{
+    h += `<h4>Il referto</h4><ul class="referto">` + a.referto.map(r=>{
       const i=r.indexOf(":");
       return i>0 ? `<li>${esc(r.slice(0,i))}<b>${esc(r.slice(i+1).trim())}</b></li>` : `<li>${esc(r)}</li>`;
     }).join("") + `</ul>`;
   }
   if(a.topper.length){
-    h += `<h4><span aria-hidden="true">⚡</span> Top performer</h4><ul class="top-list">` + a.topper.map(t=>{
+    h += `<h4>Top performer</h4><ul class="top-list">` + a.topper.map(t=>{
+      t = t.replace(/^[🥇🥈🥉]\uFE0F?\s*/u,"");   /* le medaglie servono al messaggio WhatsApp, non alla pagina */
       const i = t.search(/\s[—–]\s/);
       return i>0 ? `<li><span>${esc(t.slice(0,i))}</span><span class="m">${esc(t.slice(i+3))}</span></li>` : `<li>${esc(t)}</li>`;
     }).join("") + `</ul>`;
   }
   if(a.pagelle.length){
-    h += `<h4><span aria-hidden="true">⭐</span> Le pagelle</h4>` + a.pagelle.map(p=>`
+    h += `<h4>Le pagelle</h4>` + a.pagelle.map(p=>`
       <div class="pagella ${p.mvp?"mvp":""}">
         <div class="ph"><span class="pnm">${esc(p.nome)}</span><span class="prl">${esc(p.ruolo)}</span>
-          <span class="pvt">${esc(p.voto)}${p.mvp?' <span style="font-size:11px;letter-spacing:.1em">MVP</span>':""}</span></div>
+          <span class="pvt">${esc(p.voto)}${p.mvp?' '+STELLA+'<span class="prl">MVP</span>':""}</span></div>
         ${p.testo?`<p>${rt(p.testo)}</p>`:""}
       </div>`).join("");
   }
-  if(a.focus) h += `<h4><span aria-hidden="true">📊</span> Focus tattico</h4><p>${rt(a.focus)}</p>`;
-  h += `<h4><span aria-hidden="true">📈</span> Il referto statistico</h4>` + tabellaPartita(d);
+  if(a.focus) h += `<h4>Focus tattico</h4><p>${rt(a.focus)}</p>`;
+  h += `<h4>Il referto statistico</h4>` + tabellaPartita(d);
   return `<div class="art">${h}</div>`;
 }
 function tabellaPartita(d){
@@ -5190,8 +4973,8 @@ function renderGazzetta(){
     return `<button class="glass link gz-card" data-match="${esc(m.d)}">
       <span class="gz-kicker"><span class="pip k${campIdx(m.camp)}"></span>${esc(m.camp)} · ${dataEstesa(m.d)}</span>
       <span class="gz-score">${esc(m.label)} <span class="${m.win?"c-win":"c-red"}">${m.display}</span></span>
-      ${a&&a.occhiello?`<span class="gz-title">${esc(a.occhiello)}</span>`:`<span class="gz-title muted">Referto statistico disponibile</span>`}
-      ${mvp?`<span class="gz-mvp">⭐ MVP <b>${esc(mvp.nome)}</b> · voto ${esc(mvp.voto)}</span>`
+      ${a&&a.occhiello?`<span class="gz-title">${esc(a.occhiello).replace(/(\d)-(\d)/g,"$1\u2011$2")}</span>`:`<span class="gz-title muted">Referto statistico disponibile</span>`}
+      ${mvp?`<span class="gz-mvp">${STELLA}MVP <b>${esc(mvp.nome)}</b> · voto ${esc(mvp.voto)}</span>`
            :`<span class="gz-mvp">${a&&a.sets?esc(parzialiTesto(Object.assign({},m,{parziali:a.sets}))):"Apri il referto"}</span>`}
     </button>`;
   }).join("");
@@ -5202,7 +4985,7 @@ function renderGazzetta(){
       <span class="gz-kicker">Speciale, nella sezione Stagione</span>
       <span class="gz-score">${esc(sp.titolo)}</span>
       <span class="gz-title">${esc(sp.testo)}</span>
-      ${sp.giocatore?`<span class="gz-mvp">⭐ Giocatore della stagione: <b>${esc(sp.giocatore)}</b> →</span>`:""}
+      ${sp.giocatore?`<span class="gz-mvp">${STELLA}Giocatore della stagione: <b>${esc(sp.giocatore)}</b></span>`:""}
     </a>` : "") + (cards || `<div class="glass empty" style="grid-column:1/-1">${MATCHES.length?"Nessun articolo corrisponde ai filtri.":"Nessun articolo ancora pubblicato per questa stagione."}</div>`);
 }
 if(CK_G.length>=2) chips($("#gCamp"), [["all","Tutti"]].concat(CK_G.map(k=>[k,k])), ()=>gCamp, v=>{gCamp=v;renderGazzetta();});
@@ -5554,7 +5337,7 @@ function carriera(p){
       (Math.abs(d)>=0.05 ? ` (<span class="${d>0?"c-win":"c-red"}">${d>0?"+":"−"}${dec(Math.abs(d),1)}</span>)` : "")+`.</p>`;
   }
   return `<h4 class="sub-h" style="margin-bottom:4px">Stagione per stagione</h4>${frase}
-    <div class="tbl-scroll" style="margin-bottom:22px"><table class="t"><thead><tr><th>Stagione</th><th>PG</th><th>Punti</th><th>A partita</th>
+    <div class="tbl-scroll" style="margin-bottom:24px"><table class="t"><thead><tr><th>Stagione</th><th>PG</th><th>Punti</th><th>A partita</th>
     <th>Muri</th><th>Ace</th><th>Att. %</th><th>Ric. pos.</th></tr></thead><tbody>`+
     righe.map(({st,q})=>`<tr${st===S?' class="qui"':""}><td class="lead">${esc(st.etichetta)}${st===S?' <span class="tiny muted">(questa)</span>':""}</td>
       <td>${q.pres}</td><td class="lead">${q.punti}</td><td>${dec(q.ppg,1)}</td><td>${q.muri}</td><td>${q.ace}</td>
@@ -5586,7 +5369,7 @@ function schedaGiocatore(p){
     </div>
   </div>`;
   if(p.pres && PLAYERS.filter(q=>q.pres>0).length>=2)
-    h += `<p style="margin:-6px 0 20px"><button type="button" class="chip" style="border:1px solid var(--stroke)" data-confronta="${esc(p.nome)}">⇄ Confronta con un altro giocatore</button></p>`;
+    h += `<p style="margin:-8px 0 20px"><button type="button" class="chip" style="border:1px solid var(--stroke)" data-confronta="${esc(p.nome)}">Confronta con un altro giocatore</button></p>`;
   /* ancora nessuna partita in questa stagione: solo intestazione e stagioni passate */
   if(!p.pres) return h + `<div class="note" style="margin-bottom:20px">Nessuna partita con referto in questa stagione, per ora.</div>` + carriera(p);
   h += `<div class="kv-grid big">
@@ -5604,10 +5387,10 @@ function schedaGiocatore(p){
       <span><i class="sotto"></i>Sotto la media</span>
       <span class="nota">Sotto la media non vuol dire male: un libero non attacca.</span>
     </div>
-    <div class="chart-box sq" style="margin-bottom:22px"><canvas id="chPly" role="img"
+    <div class="chart-box sq" style="margin-bottom:24px"><canvas id="chPly" role="img"
       aria-label="Barre orizzontali dello scarto di ${esc(p.nome)} rispetto alla media di squadra. I valori esatti sono nella tabella delle partite qui sotto."></canvas></div>`;
   h += `<h4 class="sub-h">Punti partita per partita</h4>
-    <div class="chart-box" style="margin-bottom:22px"><canvas id="chPlyTrend" role="img"
+    <div class="chart-box" style="margin-bottom:24px"><canvas id="chPlyTrend" role="img"
       aria-label="Istogramma dei punti realizzati da ${esc(p.nome)} in ogni partita. Gli stessi dati sono nella tabella qui sotto."></canvas></div>`;
   h += `<h4 class="sub-h">Tutte le partite</h4>`;
   h += `<div class="tbl-scroll"><table class="t"><thead><tr>
@@ -5637,7 +5420,7 @@ function chartTheme(){
   if(!OK) return;
   GRID = cvar("--stroke-2"); TICK = cvar("--ink-3");
   Chart.defaults.font.family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
-  Chart.defaults.font.size=11;
+  Chart.defaults.font.size=12;
   /* animazioni ridotte: i grafici compaiono già disegnati */
   Chart.defaults.animation = matchMedia("(prefers-reduced-motion: reduce)").matches ? false : Chart.defaults.animation;
   Chart.defaults.color=TICK;
@@ -5696,8 +5479,8 @@ function chartsGiocatore(p){
     plyCharts.push(new Chart(cv,{
       type:"bar",
       data:{labels:voci.map(x=>x.k),
-        datasets:[{label:"Scarto sulla media",data:scarti,borderRadius:4,borderWidth:1,
-          backgroundColor:scarti.map(s=> s>=0 ? "rgba(231,76,80,.70)" : "rgba(76,116,176,.55)"),
+        datasets:[{label:"Scarto sulla media",data:scarti,borderRadius:3,borderWidth:0,
+          backgroundColor:scarti.map(s=> s>=0 ? "#E74C50" : "#4C74B0"),
           borderColor:scarti.map(s=> s>=0 ? "#E74C50" : "#4C74B0")}]},
       options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,
         plugins:{legend:{display:false},
@@ -5708,28 +5491,28 @@ function chartsGiocatore(p){
             afterLabel:ctx=>(scarti[ctx.dataIndex]>=0?"+":"")+Math.round(scarti[ctx.dataIndex])+"% sulla media"}}},
         scales:{
           x:{grid:{color:GRID,drawTicks:false},border:{display:false},min:-100,max:100,
-             ticks:{callback:v=>(v>0?"+":"")+v+"%",font:{size:9.5}}},
-          y:{grid:{display:false},border:{display:false},ticks:{font:{size:10.5},autoSkip:false}}}}
+             ticks:{callback:v=>(v>0?"+":"")+v+"%",font:{size:12}}},
+          y:{grid:{display:false},border:{display:false},ticks:{font:{size:12},autoSkip:false}}}}
     }));
   }
   const cv2=$("#chPlyTrend"); if(cv2) pronto(cv2), plyCharts.push(new Chart(cv2,{
     type:"bar",
     data:{labels:p.match.map(r=>{const m=MBY[r.data];return m?m.opp:r.data;}),
-      datasets:[{label:"Punti",data:p.match.map(r=>r.punti),borderRadius:5,
+      datasets:[{label:"Punti",data:p.match.map(r=>r.punti),borderRadius:3,
         backgroundColor:p.match.map(r=>BAR[campIdx(r.camp)].backgroundColor),
         borderColor:p.match.map(r=>BAR[campIdx(r.camp)].borderColor),borderWidth:1}]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
       tooltip:{callbacks:{afterLabel:ctx=>{const r=p.match[ctx.dataIndex];return "Saldo "+(r.saldo>0?"+":"")+r.saldo+" · "+r.camp;}}}},
-      scales:axes({x:{grid:{display:false},border:{display:false},ticks:{maxRotation:60,minRotation:0,font:{size:9.5}}}})}
+      scales:axes({x:{grid:{display:false},border:{display:false},ticks:{maxRotation:60,minRotation:0,font:{size:12}}}})}
   }));
 }
 let seasonCharts=[];
 const legenda = {position:"top",labels:{boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:"circle",padding:14}};
 /* stile delle barre per campionato: primo rosso, secondo blu, altri grigi */
 const BAR = [
-  {backgroundColor:"rgba(231,76,80,.72)",borderColor:"#E74C50",borderWidth:1,borderRadius:5},
-  {backgroundColor:"rgba(76,116,176,.78)",borderColor:"#4C74B0",borderWidth:1,borderRadius:5},
-  {backgroundColor:"rgba(140,146,160,.6)",borderColor:"#8C92A0",borderWidth:1,borderRadius:5}
+  {backgroundColor:"#E74C50",borderColor:"#E74C50",borderWidth:0,borderRadius:3},
+  {backgroundColor:"#4C74B0",borderColor:"#4C74B0",borderWidth:0,borderRadius:3},
+  {backgroundColor:"#8C92A0",borderColor:"#8C92A0",borderWidth:0,borderRadius:3}
 ];
 const q100 = (a,b)=> b ? a/b*100 : 0;
 
@@ -5745,14 +5528,14 @@ function graficiStagione(){
     const set = m.mySets + m.hisSets;
     return set && m.stat ? t.punti/set : null;   /* referto parziale: niente punto sul grafico */
   });
+  $("#notaGrafico").hidden = !perSet.includes(null);
   seasonCharts.push(new Chart($("#chSeason"),{
     type:"line",
     data:{labels:MATCHES_CRONO.map(m=> innerWidth<640 ? m.opp.split(" ")[0] : m.opp),
       datasets:[{label:"Punti per set",data:perSet,spanGaps:true,
-        borderColor:"#E74C50",borderWidth:2.5,tension:.35,fill:true,
-        backgroundColor:(c)=>{const {ctx,chartArea}=c.chart; if(!chartArea) return "rgba(231,76,80,.15)";
-          const g=ctx.createLinearGradient(0,chartArea.top,0,chartArea.bottom);
-          g.addColorStop(0,"rgba(231,76,80,.34)"); g.addColorStop(1,"rgba(231,76,80,0)"); return g;},
+        borderColor:"#E74C50",borderWidth:2,tension:.35,fill:false,
+        /* tratteggio dove una partita non ha statistiche individuali */
+        segment:{borderDash:c=> c.p1DataIndex-c.p0DataIndex>1 || c.p0.skip || c.p1.skip ? [4,4] : undefined},
         pointRadius:MATCHES_CRONO.map(m=>m.win?3.5:6),
         pointBackgroundColor:MATCHES_CRONO.map(m=>m.win?"#E74C50":cvar("--bg")),
         pointBorderColor:"#E74C50",pointBorderWidth:2}]},
@@ -5762,7 +5545,7 @@ function graficiStagione(){
         label:ctx=>dec(ctx.raw,1)+" punti per set",
         afterLabel:ctx=>{const m=MATCHES_CRONO[ctx.dataIndex];
           return m.camp+" · "+dataEstesa(m.d)+" · "+(m.mySets+m.hisSets)+" set"+(m.win?"":" · sconfitta");}}}},
-      scales:axes({x:{grid:{display:false},border:{display:false},ticks:{maxRotation:innerWidth<640?0:60,autoSkip:true,font:{size:innerWidth<640?10:9.5}}}})}
+      scales:axes({x:{offset:true,grid:{display:false},border:{display:false},ticks:{maxRotation:innerWidth<640?0:60,autoSkip:true,font:{size:12}}}})}
   }));
 
   if(!confronto) return;
@@ -5775,7 +5558,7 @@ function graficiStagione(){
           return Object.assign({label:c.k, data:[q100(T.attPt,T.attTot), q100(T.attErr,T.attTot), q100(T.ricPosN,T.ricTot)]}, BAR[campIdx(c.k)]); })]},
     options:{responsive:true,maintainAspectRatio:false,
       plugins:{legend:legenda,tooltip:{callbacks:{label:ctx=>ctx.dataset.label+": "+dec(ctx.raw,1)+"%"}}},
-      scales:axes({x:{grid:{display:false},border:{display:false},ticks:{font:{size:9.5}}},
+      scales:axes({x:{grid:{display:false},border:{display:false},ticks:{font:{size:12}}},
         y:{grid:{color:GRID,drawTicks:false},border:{display:false},beginAtZero:true,max:100,
            ticks:{callback:v=>v+"%"}}})}
   }));
@@ -5783,11 +5566,11 @@ function graficiStagione(){
     type:"bar",
     data:{labels:["Attacchi","Muri punto","Ace"],
       datasets:[
-        ...CATTIVI.map(c=>{ const T=CT[c.k], n=CB[c.k].n;
+        ...CATTIVI.map(c=>{ const T=CT[c.k], n=CB[c.k].nStat||1;
           return Object.assign({label:c.k, data:[T.attTot/n, T.muri/n, T.ace/n]}, BAR[campIdx(c.k)]); })]},
     options:{responsive:true,maintainAspectRatio:false,
       plugins:{legend:legenda,tooltip:{callbacks:{label:ctx=>ctx.dataset.label+": "+dec(ctx.raw,1)+" a partita"}}},
-      scales:{x:{grid:{display:false},border:{display:false},ticks:{font:{size:9.5}}},
+      scales:{x:{grid:{display:false},border:{display:false},ticks:{font:{size:12}}},
         /* asse logaritmico: 143 attacchi e 5 ace stanno insieme senza schiacciarsi */
         y:{type:"logarithmic",grid:{color:GRID,drawTicks:false},border:{display:false},
            ticks:{callback:v=>[1,3,10,30,100].includes(v)?v:""}}}}
@@ -5821,15 +5604,21 @@ function applicaLogo(t){
     `<img src="${esc(f)}" alt="Ritratto di Nicolò Zonta" width="320" height="480" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.remove()">`); } })();
 
 /* ---------- tema giorno / notte ---------- */
+const ICO = {
+  luna:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+  sole:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+  menu:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+  chiudi:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+};
 const fatto = {};        /* schede i cui grafici sono già stati costruiti */
 let apertoOra = null;    /* giocatore attualmente aperto nella scheda */
 const tgl=$("#tglTheme"), TEMA_KEY="pegasus-tema";
 function applicaTema(t, salva){
   document.documentElement.setAttribute("data-theme", t);
-  tgl.textContent = t==="light" ? "☾" : "☀";
+  tgl.innerHTML = t==="light" ? ICO.luna : ICO.sole;
   tgl.setAttribute("aria-label", t==="light" ? "Passa al tema notte" : "Passa al tema giorno");
   applicaLogo(t);
-  const tc=$('meta[name="theme-color"]'); if(tc) tc.content = t==="light" ? "#F2F5FC" : "#0B0D14";
+  const tc=$('meta[name="theme-color"]'); if(tc) tc.content = t==="light" ? "#F4F6FA" : "#0B0D14";
   if(salva){ try{ localStorage.setItem(TEMA_KEY, t); }catch(e){} }
   if(!OK) return;
   chartTheme();
@@ -5860,7 +5649,7 @@ const burger=$("#burger"), links=$("#navlinks");
 burger.addEventListener("click",()=>{
   const o=links.classList.toggle("open");
   burger.setAttribute("aria-expanded",o);
-  burger.textContent = o ? "✕" : "☰";
+  burger.innerHTML = o ? ICO.chiudi : ICO.menu;
   burger.setAttribute("aria-label", o ? "Chiudi il menu" : "Apri il menu");
 });
 
@@ -5912,7 +5701,7 @@ $("nav.links").addEventListener("click", e=>{
   const id = a.getAttribute("href").slice(1);
   vaiA(id); apriScheda(id, true);
   links.classList.remove("open");
-  burger.setAttribute("aria-expanded","false"); burger.textContent="☰";
+  burger.setAttribute("aria-expanded","false"); burger.innerHTML=ICO.menu;
 });
 $(".brand").addEventListener("click", e=>{
   e.preventDefault(); vaiA(PANES[0]); apriScheda(PANES[0], true);
@@ -5989,62 +5778,9 @@ tt.addEventListener("click",()=>window.scrollTo({top:0,behavior:liscio()}));
 /* ============================================================
    MOVIMENTO
    ============================================================ */
-const FERMO = matchMedia("(prefers-reduced-motion: reduce)").matches;
+new MutationObserver(()=>posaPillola()).observe(document.documentElement, {attributes:true, attributeFilter:["data-scheda"]});
 
-/* 1 · le card entrano mentre si scorre: solo quelle ancora sotto la piega,
-   così ciò che si vede subito non lampeggia due volte */
-const RV_SEL = ".tabpane .glass.card, .tabpane .cf-group, .tabpane .cf-verdetto, .tabpane .cf-heads, .tabpane .glass.gz-card, .tabpane .ev, .tabpane .evp-box";
-const ioRv = (!FERMO && "IntersectionObserver" in window) ? new IntersectionObserver(es=>{
-  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("rv-in"); ioRv.unobserve(e.target); } });
-}, {rootMargin:"0px 0px -6% 0px", threshold:.06}) : null;
-function cercaRivelazioni(){
-  if(!ioRv) return;
-  const pane = document.getElementById(schedaAperta||""); if(!pane) return;
-  let n = 0;
-  $$(RV_SEL, pane).forEach(el=>{
-    if(el.dataset.rv || el.closest(".anim")) return;
-    el.dataset.rv = "1";
-    const r = el.getBoundingClientRect();
-    if(r.top < innerHeight*0.92) return;          /* già in vista: resta com'è */
-    el.style.setProperty("--rv-d", (n++%3)*70+"ms");
-    el.classList.add("rv"); ioRv.observe(el);
-  });
-}
-
-/* 2 · i numeri grandi contano fino al loro valore la prima volta che si vedono */
-const CONTA_SEL = ".stat .v, .cf-score .n, .ply-id .kv b";
-function conta(el){
-  if(FERMO || el.dataset.contato) return;
-  el.dataset.contato = "1";
-  const nodi = [];
-  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-  while(w.nextNode()){ const t=w.currentNode; if(/^\s*[+−-]?\d{1,3}(\.\d{3})*\s*$/.test(t.nodeValue)) nodi.push(t); }
-  if(!nodi.length) return;
-  const dati = nodi.map(t=>{ const s=t.nodeValue, m=s.match(/[+−-]/); return {t, pre:m?m[0]:"", v:parseInt(s.replace(/\D/g,""),10)}; });
-  const t0 = performance.now(), D = 900;
-  const passo = now=>{
-    const k = Math.min(1,(now-t0)/D), e = 1-Math.pow(1-k,3);
-    dati.forEach(d=>{ d.t.nodeValue = d.pre + Math.round(d.v*e).toLocaleString("it-IT"); });
-    if(k<1) requestAnimationFrame(passo);
-  };
-  requestAnimationFrame(passo);
-}
-const ioConta = (!FERMO && "IntersectionObserver" in window) ? new IntersectionObserver(es=>{
-  es.forEach(e=>{ if(e.isIntersecting){ conta(e.target); ioConta.unobserve(e.target); } });
-}, {threshold:.4}) : null;
-function cercaNumeri(){ if(ioConta) $$(CONTA_SEL).forEach(el=>{ if(!el.dataset.osservato){ el.dataset.osservato="1"; ioConta.observe(el); } }); }
-
-/* 3 · righe del confronto in cascata */
-function cascataConfronto(){ $$("#cfOut .cf-row").forEach((r,i)=> r.style.setProperty("--i", Math.min(i,14))); }
-
-/* tutto ciò che il sito ridisegna (filtri, confronto, finestre) passa di qui */
-let attesaMov = 0;
-const dopoCambio = ()=>{ cancelAnimationFrame(attesaMov); attesaMov = requestAnimationFrame(()=>{ cercaRivelazioni(); cercaNumeri(); cascataConfronto(); }); };
-new MutationObserver(dopoCambio).observe(document.body, {childList:true, subtree:true});
-new MutationObserver(()=>{ dopoCambio(); posaPillola(); }).observe(document.documentElement, {attributes:true, attributeFilter:["data-scheda"]});
-dopoCambio();
-
-/* 4 · la voce attiva del menu scivola invece di saltare */
+/* 1 · la voce attiva del menu scivola invece di saltare */
 const navEl = $("nav.links");
 const pill = document.createElement("span"); pill.className = "nav-pill"; pill.setAttribute("aria-hidden","true");
 navEl.prepend(pill);
@@ -6062,16 +5798,7 @@ posaPillola();
 addEventListener("resize", ()=> requestAnimationFrame(posaPillola), {passive:true});
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(posaPillola);
 
-/* 5 · luce che segue il puntatore sulle card cliccabili */
-if(matchMedia("(hover:hover) and (pointer:fine)").matches){
-  document.addEventListener("pointermove", e=>{
-    const c = e.target.closest && e.target.closest(".glass.link"); if(!c) return;
-    const r = c.getBoundingClientRect();
-    c.style.setProperty("--mx", (e.clientX-r.left)+"px"); c.style.setProperty("--my", (e.clientY-r.top)+"px");
-  }, {passive:true});
-}
-
-/* 6 · calendario: le partite oltre le prime quattro si aprono a comando */
+/* 2 · calendario: le partite oltre le prime quattro si aprono a comando */
 document.addEventListener("click", e=>{
   const b = e.target.closest(".cal-piu"); if(!b) return;
   const box = document.getElementById(b.getAttribute("aria-controls")); if(!box) return;
@@ -6083,7 +5810,7 @@ document.addEventListener("click", e=>{
   b.querySelector(".tx").textContent = ap ? "Mostra meno" : b.dataset.chiuso;
 });
 
-/* 7 · il pulsante "torna su" compare oltre la prima schermata, senza ascoltare lo scorrimento */
+/* 3 · il pulsante "torna su" compare oltre la prima schermata, senza ascoltare lo scorrimento */
 (function(){
   const sentinella = document.createElement("div");
   sentinella.style.cssText = "position:absolute;top:700px;left:0;width:1px;height:1px;pointer-events:none";
@@ -6587,9 +6314,11 @@ function avvia(THREE){
   const clamp01 = x=> x<0?0:x>1?1:x;
   const tra = (x,a,b)=> clamp01((x-a)/(b-a));
   const morb = x=> x*x*(3-2*x);
+  /* la traccia (tre.css) è di tre schermate: due di scorrimento coprono tutto il racconto, da 0 a 3,5 */
+  const PASSO = 1.75;
   function progresso(){
     /* niente getBoundingClientRect a ogni frame: forzerebbe il ricalcolo del layout */
-    return Math.max(0, scrollY - tracciaTop)/H;
+    return Math.max(0, scrollY - tracciaTop)/H*PASSO;
   }
 
   /* ---------- stato animato ---------- */
@@ -6689,7 +6418,8 @@ function avvia(THREE){
     U.uP.value = st.p;
     U.uIn.value = Math.min(1, (now-avvioIn)/2600);
     soffia(dt);
-    U.uFade.value = 1 - 0.35*clamp01(st.p-1);
+    /* dietro ai contenuti resta solo un cielo appena accennato: il testo non deve avere puntini dietro */
+    U.uFade.value = (1 - 0.35*clamp01(st.p-1)) * (1 - 0.8*tra(s, 3.1, 3.5));
 
     cosmo.scale.setScalar(scala);
     cosmo.position.set(st.ox, st.oy, 0);

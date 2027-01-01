@@ -484,9 +484,11 @@ function avvia(THREE){
   const clamp01 = x=> x<0?0:x>1?1:x;
   const tra = (x,a,b)=> clamp01((x-a)/(b-a));
   const morb = x=> x*x*(3-2*x);
+  /* la traccia (tre.css) è di tre schermate: due di scorrimento coprono tutto il racconto, da 0 a 3,5 */
+  const PASSO = 1.75;
   function progresso(){
     /* niente getBoundingClientRect a ogni frame: forzerebbe il ricalcolo del layout */
-    return Math.max(0, scrollY - tracciaTop)/H;
+    return Math.max(0, scrollY - tracciaTop)/H*PASSO;
   }
 
   /* ---------- stato animato ---------- */
@@ -586,7 +588,8 @@ function avvia(THREE){
     U.uP.value = st.p;
     U.uIn.value = Math.min(1, (now-avvioIn)/2600);
     soffia(dt);
-    U.uFade.value = 1 - 0.35*clamp01(st.p-1);
+    /* dietro ai contenuti resta solo un cielo appena accennato: il testo non deve avere puntini dietro */
+    U.uFade.value = (1 - 0.35*clamp01(st.p-1)) * (1 - 0.8*tra(s, 3.1, 3.5));
 
     cosmo.scale.setScalar(scala);
     cosmo.position.set(st.ox, st.oy, 0);
